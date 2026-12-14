@@ -133,6 +133,33 @@
       .btn.block { display: flex; width: 100%; }
       .btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
       .btn.small { min-height: 44px; padding: 8px 14px; font-size: 14.5px; }
+      .btn.danger { background: var(--bad); color: #fff; }
+      .btn.danger-ghost { background: transparent; color: var(--bad); border: 2px solid var(--bad); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+      /* ---------- Quản lý / xóa đề ---------- */
+      .manage-bar {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 14px 16px; margin: 16px 0 4px;
+      }
+      .manage-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .manage-head strong { font-size: 15.5px; font-weight: 900; }
+      .manage-count { color: var(--muted); font-size: 13.5px; font-weight: 700; }
+      .manage-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .manage-actions .btn { flex: 1 1 auto; }
+      @media (min-width: 720px) { .manage-actions .btn { flex: 0 1 auto; } }
+      .exam-card.is-selected { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg), var(--shadow); }
+      .exam-card .card-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 10px; }
+      #exam-list .exam-card .card-actions .btn { margin-top: 0; }
+      .exam-card .card-actions .btn-main { flex: 1 1 160px; }
+      .select-btn.sel { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); font-weight: 900; }
+      .selected-note { display: none; margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--bad); }
+      .exam-card.is-selected .selected-note { display: block; }
+      .empty-state {
+        background: var(--surface); border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 28px 18px; margin: 16px 0; text-align: center;
+      }
+      .empty-state h2 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: var(--brand); }
+      .empty-state p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: 14.5px; }
       .steps {
         background: var(--surface); border: 2px dashed var(--line); border-radius: var(--radius);
         padding: 16px 18px; margin: 20px 0 6px;
@@ -309,13 +336,27 @@
         <h1 class="brand-name">THẦY DŨNG TOÁN PĐL</h1>
         <p class="brand-sub">App ôn tập Toán 12 · Đề 9+ và đề thi thử cuối HK1</p>
         <div class="brand-tags">
-          <span class="tag">7 đề ôn tập</span>
+          <span class="tag" id="tag-exam-count">7 đề ôn tập</span>
           <span class="tag">Chấm điểm thang 10</span>
           <span class="tag">Bấm giờ như thi thật</span>
         </div>
       </header>
       <main class="wrap">
-        <p class="home-intro">Chọn một đề bên dưới để bắt đầu làm bài ngay trên điện thoại — không cần tải file. App có <b>7 đề</b>: 3 đề 9+ ôn thi tốt nghiệp 2027 và 4 đề thi thử cuối HK1 của <b>Trường TH-THCS-THPT Phan Chu Trinh (TP.HCM)</b>. Mỗi đề gồm <b>22 câu</b>: Phần I trắc nghiệm, Phần II Đúng/Sai, Phần III trả lời ngắn.</p>
+        <p class="home-intro">Chọn một đề bên dưới để bắt đầu làm bài ngay trên điện thoại — không cần tải file. App có <b id="intro-exam-count">7 đề</b>: 3 đề 9+ ôn thi tốt nghiệp 2027 và 4 đề thi thử cuối HK1 của <b>Trường TH-THCS-THPT Phan Chu Trinh (TP.HCM)</b>. Mỗi đề gồm <b>22 câu</b>: Phần I trắc nghiệm, Phần II Đúng/Sai, Phần III trả lời ngắn.</p>
+        <section class="manage-bar" aria-label="Quản lý đề">
+          <div class="manage-head">
+            <strong>Quản lý đề</strong>
+            <span class="manage-count" id="manage-count"></span>
+          </div>
+          <div class="manage-actions">
+            <button class="btn ghost small" id="btn-toggle-select" type="button">Chọn nhiều đề để xóa</button>
+            <button class="btn ghost small hidden" id="btn-select-all" type="button">Chọn tất cả</button>
+            <button class="btn ghost small hidden" id="btn-clear-select" type="button">Bỏ chọn</button>
+            <button class="btn danger small hidden" id="btn-delete-selected" type="button" disabled>Xóa các đề đã chọn (0)</button>
+            <button class="btn danger-ghost small" id="btn-delete-all" type="button">Xóa tất cả đề</button>
+            <button class="btn ghost small hidden" id="btn-restore-all" type="button">Khôi phục tất cả đề</button>
+          </div>
+        </section>
         <div id="exam-list"></div>
         <section class="steps">
           <h3>Cách làm bài</h3>
@@ -399,27 +440,81 @@
         var remainSec = 0;
         var timerId = null;
         var modalCb = null;
+        var deletedIds = {};   // id de da xoa (chi trong phien nay)
+        var selectedIds = {};  // id de dang chon de xoa hang loat
+        var selectMode = false;
 
         var $ = function (id) { return document.getElementById(id); };
 
         /* ---------- Home ---------- */
+        function visibleExams() {
+          return EXAMS.filter(function (ex) { return !deletedIds[ex.id]; });
+        }
+        function selectedCount() {
+          return Object.keys(selectedIds).length;
+        }
+        function updateManageBar() {
+          var vis = visibleExams().length;
+          var total = EXAMS.length;
+          var deleted = total - vis;
+          var sel = selectedCount();
+          $('manage-count').textContent = 'Đang hiển thị ' + vis + ' / ' + total + ' đề' + (deleted ? ' · đã xóa ' + deleted + ' đề' : '') + (selectMode ? ' · đã chọn ' + sel + ' đề' : '');
+          var tag = $('tag-exam-count');
+          if (tag) tag.textContent = vis + ' đề ôn tập';
+          var intro = $('intro-exam-count');
+          if (intro) intro.textContent = vis + ' đề';
+          $('btn-toggle-select').textContent = selectMode ? 'Hủy chọn nhiều' : 'Chọn nhiều đề để xóa';
+          $('btn-select-all').classList.toggle('hidden', !selectMode);
+          $('btn-clear-select').classList.toggle('hidden', !selectMode);
+          var delSel = $('btn-delete-selected');
+          delSel.classList.toggle('hidden', !selectMode);
+          delSel.disabled = sel === 0;
+          delSel.textContent = 'Xóa các đề đã chọn (' + sel + ')';
+          $('btn-delete-all').disabled = vis === 0;
+          $('btn-restore-all').classList.toggle('hidden', deleted === 0);
+        }
         function renderHome() {
           var html = '';
-          EXAMS.forEach(function (ex, idx) {
-            html += '<section class="exam-card">'
-              + '<h2>' + ex.title + '</h2>'
-              + '<p class="exam-sub">' + ex.sub + '</p>'
-              + '<div class="chips">'
-              + '<span class="chip">22 câu</span>'
-              + '<span class="chip">Phần I: 12 trắc nghiệm</span>'
-              + '<span class="chip">Phần II: 4 Đúng/Sai</span>'
-              + '<span class="chip">Phần III: 6 trả lời ngắn</span>'
-              + '<span class="chip gold">Thang điểm 10</span>'
-              + '</div>'
-              + '<button class="btn block" data-open-exam="' + idx + '">Vào làm bài</button>'
-              + '</section>';
-          });
+          var vis = visibleExams();
+          if (!vis.length) {
+            html = '<section class="empty-state"><h2>Chưa có đề nào</h2>'
+              + '<p>Tất cả đề đã được xóa khỏi danh sách. Bấm khôi phục để hiện lại toàn bộ đề.</p>'
+              + '<button class="btn" data-restore-all="1" type="button">Khôi phục tất cả đề</button></section>';
+          } else {
+            EXAMS.forEach(function (ex, idx) {
+              if (deletedIds[ex.id]) return;
+              var isSel = !!selectedIds[ex.id];
+              html += '<section class="exam-card' + (isSel ? ' is-selected' : '') + '">'
+                + '<p class="selected-note">Đã chọn để xóa</p>'
+                + '<h2>' + ex.title + '</h2>'
+                + '<p class="exam-sub">' + ex.sub + '</p>'
+                + '<div class="chips">'
+                + '<span class="chip">22 câu</span>'
+                + '<span class="chip">Phần I: 12 trắc nghiệm</span>'
+                + '<span class="chip">Phần II: 4 Đúng/Sai</span>'
+                + '<span class="chip">Phần III: 6 trả lời ngắn</span>'
+                + '<span class="chip gold">Thang điểm 10</span>'
+                + '</div>'
+                + '<button class="btn block btn-main" data-open-exam="' + idx + '">Vào làm bài</button>'
+                + '<div class="card-actions">'
+                + (selectMode ? '<button class="btn ghost small select-btn' + (isSel ? ' sel' : '') + '" data-select-exam="' + ex.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" type="button">' + (isSel ? '✓ Đã chọn' : 'Chọn đề này') + '</button>' : '')
+                + '<button class="btn danger-ghost small" data-delete-exam="' + ex.id + '" data-exam-title="' + ex.title.replace(/"/g, '&quot;') + '" type="button">Xóa đề này</button>'
+                + '</div>'
+                + '</section>';
+            });
+          }
           $('exam-list').innerHTML = html;
+          updateManageBar();
+        }
+        function deleteExamsByIds(ids) {
+          ids.forEach(function (id) { deletedIds[id] = true; delete selectedIds[id]; });
+          if (!visibleExams().length) { selectMode = false; selectedIds = {}; }
+          renderHome();
+          window.scrollTo(0, 0);
+        }
+        function restoreAllExams() {
+          deletedIds = {}; selectedIds = {}; selectMode = false;
+          renderHome();
         }
 
         /* ---------- Exam setup ---------- */
@@ -576,6 +671,22 @@
 
         /* ---------- Interactions (delegation) ---------- */
         document.addEventListener('click', function (e) {
+          var restoreBtn = e.target.closest('[data-restore-all]');
+          if (restoreBtn) { restoreAllExams(); return; }
+          var delBtn = e.target.closest('[data-delete-exam]');
+          if (delBtn) {
+            var delId = +delBtn.getAttribute('data-delete-exam');
+            var delTitle = delBtn.getAttribute('data-exam-title') || 'đề này';
+            showModal('Xóa ' + delTitle + '?', 'Đề sẽ bị xóa khỏi danh sách ở trang chủ. Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa đề', function () { deleteExamsByIds([delId]); }, 'Hủy bỏ');
+            return;
+          }
+          var selBtn = e.target.closest('[data-select-exam]');
+          if (selBtn) {
+            var selId = +selBtn.getAttribute('data-select-exam');
+            if (selectedIds[selId]) { delete selectedIds[selId]; } else { selectedIds[selId] = true; }
+            renderHome();
+            return;
+          }
           var openBtn = e.target.closest('[data-open-exam]');
           if (openBtn) { openExam(parseInt(openBtn.getAttribute('data-open-exam'), 10)); return; }
 
@@ -728,10 +839,11 @@
         }
 
         /* ---------- Modal + footer buttons ---------- */
-        function showModal(title, text, okLabel, cb) {
+        function showModal(title, text, okLabel, cb, cancelLabel) {
           $('modal-title').textContent = title;
           $('modal-text').textContent = text;
           $('modal-ok').textContent = okLabel;
+          $('modal-cancel').textContent = cancelLabel || 'Ở lại làm tiếp';
           modalCb = cb;
           $('modal').classList.add('on');
         }
@@ -760,6 +872,31 @@
           window.scrollTo(0, 0);
         });
         $('btn-home-2').addEventListener('click', goHome);
+
+        $('btn-toggle-select').addEventListener('click', function () {
+          selectMode = !selectMode;
+          if (!selectMode) selectedIds = {};
+          renderHome();
+        });
+        $('btn-select-all').addEventListener('click', function () {
+          visibleExams().forEach(function (ex) { selectedIds[ex.id] = true; });
+          renderHome();
+        });
+        $('btn-clear-select').addEventListener('click', function () {
+          selectedIds = {};
+          renderHome();
+        });
+        $('btn-delete-selected').addEventListener('click', function () {
+          var ids = Object.keys(selectedIds).map(function (k) { return +k; }).filter(function (id) { return !deletedIds[id]; });
+          if (!ids.length) return;
+          showModal('Xóa ' + ids.length + ' đề đã chọn?', 'Các đề đã chọn sẽ bị xóa khỏi danh sách ở trang chủ. Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa ' + ids.length + ' đề', function () { selectMode = false; deleteExamsByIds(ids); }, 'Hủy bỏ');
+        });
+        $('btn-delete-all').addEventListener('click', function () {
+          var ids = visibleExams().map(function (ex) { return ex.id; });
+          if (!ids.length) return;
+          showModal('Xóa tất cả ' + ids.length + ' đề?', 'Toàn bộ đề đang hiển thị sẽ bị xóa khỏi danh sách ở trang chủ. Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa tất cả', function () { selectMode = false; selectedIds = {}; deleteExamsByIds(ids); }, 'Hủy bỏ');
+        });
+        $('btn-restore-all').addEventListener('click', restoreAllExams);
 
         renderHome();
       })();
