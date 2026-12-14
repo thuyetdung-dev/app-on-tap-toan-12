@@ -106,6 +106,51 @@
 
       /* ---------- Home ---------- */
       .home-intro { margin: 20px 2px 6px; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+      /* ---------- Bộ chọn Khối → Loại ôn thi ---------- */
+      .crumb { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 14px 2px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+      .crumb .crumb-here { color: var(--brand); font-weight: 900; }
+      @media (prefers-color-scheme: dark) { .crumb .crumb-here { color: #6fd3a0; } }
+      .crumb .crumb-sep { opacity: 0.6; }
+      .picker { margin: 14px 0 4px; }
+      .picker-title { margin: 0 2px 12px; font-size: 19px; font-weight: 900; }
+      .picker-title .picker-sub { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+      .grade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      @media (max-width: 560px) { .grade-grid { grid-template-columns: 1fr; } }
+      .grade-btn {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px 14px 16px; text-align: center; color: var(--ink);
+        display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 118px;
+      }
+      .grade-btn .grade-name { font-size: clamp(21px, 5.4vw, 26px); font-weight: 900; color: var(--brand); line-height: 1.15; }
+      @media (prefers-color-scheme: dark) { .grade-btn .grade-name { color: #6fd3a0; } }
+      .grade-btn .grade-count { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+      .grade-btn .grade-cta { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--brand); }
+      @media (prefers-color-scheme: dark) { .grade-btn .grade-cta { color: #6fd3a0; } }
+      .grade-btn:active { transform: scale(0.98); }
+      .grade-btn.is-empty { opacity: 0.72; box-shadow: none; }
+      .grade-btn.is-empty .grade-name { color: var(--muted); }
+      .cat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      @media (min-width: 900px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .cat-btn {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px 16px; text-align: left; color: var(--ink);
+        display: flex; flex-direction: column; gap: 3px; min-height: 118px; width: 100%;
+      }
+      .cat-btn .cat-name { font-size: 19px; font-weight: 900; color: var(--brand); line-height: 1.25; }
+      @media (prefers-color-scheme: dark) { .cat-btn .cat-name { color: #6fd3a0; } }
+      .cat-btn .cat-desc { font-size: 13.5px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+      .cat-btn .cat-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .cat-btn .cat-count { background: var(--surface-2); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 800; }
+      .cat-btn .cat-go { font-size: 14px; font-weight: 900; color: var(--brand); white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .cat-btn .cat-go { color: #6fd3a0; } }
+      .cat-btn:active { transform: scale(0.98); }
+      .cat-btn.is-empty { opacity: 0.75; box-shadow: none; }
+      .cat-btn.is-empty .cat-name { color: var(--muted); }
+      .picker-back { margin: 2px 0 4px; }
+      .exam-section-head { margin: 6px 2px 0; }
+      .exam-section-head h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--brand); }
+      @media (prefers-color-scheme: dark) { .exam-section-head h2 { color: #6fd3a0; } }
+      .exam-section-head p { margin: 3px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
       .exam-card {
         background: var(--surface);
         border: 2px solid var(--line);
@@ -370,7 +415,7 @@
     <div id="view-home">
       <header class="brand-band">
         <h1 class="brand-name">THẦY DŨNG TOÁN PĐL</h1>
-        <p class="brand-sub">App ôn tập Toán 12 · Đề 9+ và đề thi thử cuối HK1</p>
+        <p class="brand-sub">App ôn tập Toán · Chọn theo khối, ôn theo kỳ</p>
         <div class="brand-tags">
           <span class="tag" id="tag-exam-count">7 đề ôn tập</span>
           <span class="tag">Chấm điểm thang 10</span>
@@ -378,26 +423,46 @@
         </div>
       </header>
       <main class="wrap">
-        <p class="home-intro">Chọn một đề bên dưới để bắt đầu làm bài ngay trên điện thoại — không cần tải file. App có <b id="intro-exam-count">7 đề</b>: 3 đề 9+ ôn thi tốt nghiệp 2027 và 4 đề thi thử cuối HK1 của <b>Trường TH-THCS-THPT Phan Chu Trinh (TP.HCM)</b>. Mỗi đề gồm <b>22 câu</b>: Phần I trắc nghiệm, Phần II Đúng/Sai, Phần III trả lời ngắn.</p>
-        <section class="manage-bar" aria-label="Quản lý đề">
-          <div class="manage-head">
-            <strong>Quản lý đề</strong>
-            <span class="manage-count" id="manage-count"></span>
-          </div>
-          <div class="manage-actions">
-            <button class="btn ghost small" id="btn-toggle-select" type="button">Chọn nhiều đề để xóa</button>
-            <button class="btn ghost small hidden" id="btn-select-all" type="button">Chọn tất cả</button>
-            <button class="btn ghost small hidden" id="btn-clear-select" type="button">Bỏ chọn</button>
-            <button class="btn danger small hidden" id="btn-delete-selected" type="button" disabled>Xóa các đề đã chọn (0)</button>
-            <button class="btn danger-ghost small" id="btn-delete-all" type="button">Xóa tất cả đề</button>
-            <button class="btn ghost small hidden" id="btn-restore-all" type="button">Khôi phục tất cả đề</button>
-          </div>
+        <p class="home-intro">Làm bài ngay trên điện thoại — không cần tải file. Chọn <b>khối</b> trước, rồi chọn <b>loại ôn thi</b> để mở bộ đề. App hiện có <b id="intro-exam-count">7 đề</b> Khối 12, mỗi đề <b>22 câu</b>: Phần I trắc nghiệm, Phần II Đúng/Sai, Phần III trả lời ngắn.</p>
+        <nav class="crumb" id="crumb" aria-label="Đang chọn"></nav>
+
+        <section class="picker" id="grade-picker" aria-label="Chọn khối">
+          <h2 class="picker-title">Chọn khối<span class="picker-sub">Bộ đề được xếp theo từng khối lớp.</span></h2>
+          <div class="grade-grid" id="grade-grid"></div>
         </section>
-        <div id="exam-list"></div>
+
+        <section class="picker hidden" id="cat-picker" aria-label="Chọn loại ôn thi">
+          <button class="back-link picker-back" id="btn-back-grade" type="button">‹ Chọn lại khối</button>
+          <h2 class="picker-title" id="cat-picker-title">Chọn loại ôn thi</h2>
+          <div class="cat-grid" id="cat-grid"></div>
+        </section>
+
+        <section class="hidden" id="exam-section" aria-label="Danh sách đề">
+          <button class="back-link picker-back" id="btn-back-cat" type="button">‹ Chọn lại loại ôn thi</button>
+          <div class="exam-section-head">
+            <h2 id="exam-section-title"></h2>
+            <p id="exam-section-sub"></p>
+          </div>
+          <section class="manage-bar" aria-label="Quản lý đề">
+            <div class="manage-head">
+              <strong>Quản lý đề</strong>
+              <span class="manage-count" id="manage-count"></span>
+            </div>
+            <div class="manage-actions">
+              <button class="btn ghost small" id="btn-toggle-select" type="button">Chọn nhiều đề để xóa</button>
+              <button class="btn ghost small hidden" id="btn-select-all" type="button">Chọn tất cả</button>
+              <button class="btn ghost small hidden" id="btn-clear-select" type="button">Bỏ chọn</button>
+              <button class="btn danger small hidden" id="btn-delete-selected" type="button" disabled>Xóa các đề đã chọn (0)</button>
+              <button class="btn danger-ghost small" id="btn-delete-all" type="button">Xóa tất cả đề</button>
+              <button class="btn ghost small hidden" id="btn-restore-all" type="button">Khôi phục tất cả đề</button>
+            </div>
+          </section>
+          <div id="exam-list"></div>
+        </section>
         <section class="steps">
           <h3>Cách làm bài</h3>
           <ol>
-            <li>Chọn đề, chọn thời gian <b>45 / 60 / 90 phút</b> rồi bấm <b>Phát đề</b>.</li>
+            <li>Chọn <b>khối</b> → chọn <b>loại ôn thi</b> → chọn đề, chọn thời gian <b>45 / 60 / 90 phút</b> rồi bấm <b>Phát đề</b>.</li>
             <li>App hiện <b>mỗi lần 1 câu</b>: bấm <b>Câu trước / Câu sau</b> hoặc chạm số câu ở hàng số để chuyển câu.</li>
             <li>Trả lời xong câu nào, bấm <b>Xem lời giải</b> ở câu đó để tự kiểm tra.</li>
             <li>Đáp số Phần III chỉ nhập tối đa <b>4 ký tự</b> (ví dụ: 12,3 hoặc 1400).</li>
@@ -481,6 +546,33 @@
         var selectedIds = {};  // id de dang chon de xoa hang loat
         var selectMode = false;
         var curIdx = 0;        // chi so cau dang hien (0..21) - moi lan chi hien 1 cau
+        var selGrade = null;   // khoi dang chon: 10 | 11 | 12 | null (chua chon)
+        var selCat = null;     // loai on thi dang chon: 'totnghiep' | 'giuaky' | 'cuoiky' | null
+        var GRADES = [10, 11, 12];
+        var CATS = [
+          { key: 'totnghiep', name: 'Ôn thi tốt nghiệp', desc: 'Bộ đề 9+ bám sát cấu trúc đề thi tốt nghiệp THPT.' },
+          { key: 'giuaky', name: 'Ôn thi giữa học kỳ', desc: 'Bộ đề ôn tập, kiểm tra giữa HK1 và giữa HK2.' },
+          { key: 'cuoiky', name: 'Ôn thi cuối kỳ', desc: 'Đề thi thử và đề tổng hợp về đích cuối HK1, cuối HK2.' }
+        ];
+        function gradeOf(ex) { return ex.grade ? ex.grade : 12; }
+        function catOf(ex) {
+          if (ex.cat) return ex.cat;
+          if (ex.id === 1 || ex.id === 2 || ex.id === 3) return 'totnghiep';
+          if (ex.id === 4 || ex.id === 5 || ex.id === 6 || ex.id === 7) return 'cuoiky';
+          var s = (ex.title + ' ' + ex.sub).toLowerCase();
+          if (s.indexOf('giữa') >= 0) return 'giuaky';
+          if (s.indexOf('tốt nghiệp') >= 0) return 'totnghiep';
+          return 'cuoiky';
+        }
+        function catName(key) {
+          for (var i = 0; i < CATS.length; i++) { if (CATS[i].key === key) return CATS[i].name; }
+          return '';
+        }
+        function examsIn(grade, cat) {
+          return visibleExams().filter(function (ex) {
+            return gradeOf(ex) === grade && (cat === null || catOf(ex) === cat);
+          });
+        }
 
         var $ = function (id) { return document.getElementById(id); };
 
@@ -512,34 +604,92 @@
           $('btn-restore-all').classList.toggle('hidden', deleted === 0);
         }
         function renderHome() {
-          var html = '';
-          var vis = visibleExams();
-          if (!vis.length) {
-            html = '<section class="empty-state"><h2>Chưa có đề nào</h2>'
-              + '<p>Tất cả đề đã được xóa khỏi danh sách. Bấm khôi phục để hiện lại toàn bộ đề.</p>'
-              + '<button class="btn" data-restore-all="1" type="button">Khôi phục tất cả đề</button></section>';
-          } else {
-            EXAMS.forEach(function (ex, idx) {
-              if (deletedIds[ex.id]) return;
-              var isSel = !!selectedIds[ex.id];
-              html += '<section class="exam-card' + (isSel ? ' is-selected' : '') + '">'
-                + '<p class="selected-note">Đã chọn để xóa</p>'
-                + '<h2>' + ex.title + '</h2>'
-                + '<p class="exam-sub">' + ex.sub + '</p>'
-                + '<div class="chips">'
-                + '<span class="chip">22 câu</span>'
-                + '<span class="chip">Phần I: 12 trắc nghiệm</span>'
-                + '<span class="chip">Phần II: 4 Đúng/Sai</span>'
-                + '<span class="chip">Phần III: 6 trả lời ngắn</span>'
-                + '<span class="chip gold">Thang điểm 10</span>'
-                + '</div>'
-                + '<button class="btn block btn-main" data-open-exam="' + idx + '">Vào làm bài</button>'
-                + '<div class="card-actions">'
-                + (selectMode ? '<button class="btn ghost small select-btn' + (isSel ? ' sel' : '') + '" data-select-exam="' + ex.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" type="button">' + (isSel ? '✓ Đã chọn' : 'Chọn đề này') + '</button>' : '')
-                + '<button class="btn danger-ghost small" data-delete-exam="' + ex.id + '" data-exam-title="' + ex.title.replace(/"/g, '&quot;') + '" type="button">Xóa đề này</button>'
-                + '</div>'
-                + '</section>';
+          /* --- Breadcrumb --- */
+          var crumb = '<span class="' + (selGrade === null ? 'crumb-here' : '') + '">Chọn khối</span>';
+          if (selGrade !== null) {
+            crumb += '<span class="crumb-sep">›</span><span class="' + (selCat === null ? 'crumb-here' : '') + '">Khối ' + selGrade + '</span>';
+          }
+          if (selGrade !== null && selCat !== null) {
+            crumb += '<span class="crumb-sep">›</span><span class="crumb-here">' + catName(selCat) + '</span>';
+          }
+          $('crumb').innerHTML = crumb;
+
+          /* --- Cap 1: nut chon theo khoi --- */
+          var gHtml = '';
+          GRADES.forEach(function (g) {
+            var n = examsIn(g, null).length;
+            gHtml += '<button type="button" class="grade-btn' + (n ? '' : ' is-empty') + '" data-grade="' + g + '">'
+              + '<span class="grade-name">Khối ' + g + '</span>'
+              + '<span class="grade-count">' + (n ? n + ' đề ôn tập' : 'Chưa có đề') + '</span>'
+              + '<span class="grade-cta">' + (n ? 'Xem bộ đề ›' : 'Đang cập nhật') + '</span>'
+              + '</button>';
+          });
+          $('grade-grid').innerHTML = gHtml;
+          $('grade-picker').classList.toggle('hidden', selGrade !== null);
+
+          /* --- Cap 2: nut chon loai on thi (nam trong khoi da chon) --- */
+          var gradeHasExams = selGrade !== null && examsIn(selGrade, null).length > 0;
+          $('cat-picker').classList.toggle('hidden', !(selGrade !== null && selCat === null));
+          if (selGrade !== null && selCat === null) {
+            $('cat-picker-title').innerHTML = 'Khối ' + selGrade + ' — Chọn loại ôn thi'
+              + '<span class="picker-sub">' + (gradeHasExams ? 'Mỗi loại là một bộ đề riêng, bấm để mở danh sách đề.' : 'Khối này chưa có bộ đề nào.') + '</span>';
+            var cHtml = '';
+            CATS.forEach(function (c) {
+              var n = examsIn(selGrade, c.key).length;
+              cHtml += '<button type="button" class="cat-btn' + (n ? '' : ' is-empty') + '" data-cat="' + c.key + '">'
+                + '<span class="cat-name">' + c.name + '</span>'
+                + '<span class="cat-desc">' + c.desc + '</span>'
+                + '<span class="cat-foot"><span class="cat-count">' + (n ? n + ' đề' : 'Chưa có đề') + '</span>'
+                + '<span class="cat-go">' + (n ? 'Mở bộ đề ›' : 'Đang cập nhật') + '</span></span>'
+                + '</button>';
             });
+            $('cat-grid').innerHTML = cHtml;
+          }
+
+          /* --- Cap 3: danh sach de cua bo da chon --- */
+          var showExams = selGrade !== null && selCat !== null;
+          $('exam-section').classList.toggle('hidden', !showExams);
+          var html = '';
+          if (showExams) {
+            $('exam-section-title').textContent = 'Khối ' + selGrade + ' · ' + catName(selCat);
+            var inCat = examsIn(selGrade, selCat);
+            var totalInCat = EXAMS.filter(function (ex) { return gradeOf(ex) === selGrade && catOf(ex) === selCat; }).length;
+            $('exam-section-sub').textContent = inCat.length + ' đề đang hiển thị' + (totalInCat !== inCat.length ? ' (đã xóa ' + (totalInCat - inCat.length) + ' đề)' : '') + ' · mỗi đề 22 câu · thang điểm 10';
+            if (!visibleExams().length) {
+              html = '<section class="empty-state"><h2>Chưa có đề nào</h2>'
+                + '<p>Tất cả đề đã được xóa khỏi danh sách. Bấm khôi phục để hiện lại toàn bộ đề.</p>'
+                + '<button class="btn" data-restore-all="1" type="button">Khôi phục tất cả đề</button></section>';
+            } else if (!inCat.length && totalInCat > 0) {
+              html = '<section class="empty-state"><h2>Các đề trong mục này đã bị xóa</h2>'
+                + '<p>Bấm khôi phục để hiện lại toàn bộ đề.</p>'
+                + '<button class="btn" data-restore-all="1" type="button">Khôi phục tất cả đề</button></section>';
+            } else if (!inCat.length) {
+              html = '<section class="empty-state"><h2>Chưa có đề trong mục này</h2>'
+                + '<p>Bộ đề “' + catName(selCat) + '” của Khối ' + selGrade + ' đang được cập nhật. Em chọn loại ôn thi khác hoặc quay lại sau nhé.</p></section>';
+            } else {
+              EXAMS.forEach(function (ex, idx) {
+                if (deletedIds[ex.id]) return;
+                if (gradeOf(ex) !== selGrade || catOf(ex) !== selCat) return;
+                var isSel = !!selectedIds[ex.id];
+                html += '<section class="exam-card' + (isSel ? ' is-selected' : '') + '">'
+                  + '<p class="selected-note">Đã chọn để xóa</p>'
+                  + '<h2>' + ex.title + '</h2>'
+                  + '<p class="exam-sub">' + ex.sub + '</p>'
+                  + '<div class="chips">'
+                  + '<span class="chip">22 câu</span>'
+                  + '<span class="chip">Phần I: 12 trắc nghiệm</span>'
+                  + '<span class="chip">Phần II: 4 Đúng/Sai</span>'
+                  + '<span class="chip">Phần III: 6 trả lời ngắn</span>'
+                  + '<span class="chip gold">Thang điểm 10</span>'
+                  + '</div>'
+                  + '<button class="btn block btn-main" data-open-exam="' + idx + '">Vào làm bài</button>'
+                  + '<div class="card-actions">'
+                  + (selectMode ? '<button class="btn ghost small select-btn' + (isSel ? ' sel' : '') + '" data-select-exam="' + ex.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" type="button">' + (isSel ? '✓ Đã chọn' : 'Chọn đề này') + '</button>' : '')
+                  + '<button class="btn danger-ghost small" data-delete-exam="' + ex.id + '" data-exam-title="' + ex.title.replace(/"/g, '&quot;') + '" type="button">Xóa đề này</button>'
+                  + '</div>'
+                  + '</section>';
+              });
+            }
           }
           $('exam-list').innerHTML = html;
           updateManageBar();
@@ -747,6 +897,23 @@
           if (navBtn && !navBtn.disabled) { showQuestion(curIdx + (navBtn.getAttribute('data-nav') === 'next' ? 1 : -1)); return; }
           var gotoBtn = e.target.closest('[data-goto]');
           if (gotoBtn) { showQuestion(+gotoBtn.getAttribute('data-goto')); return; }
+          var gradeBtn = e.target.closest('[data-grade]');
+          if (gradeBtn) {
+            selGrade = +gradeBtn.getAttribute('data-grade');
+            selCat = null;
+            selectMode = false; selectedIds = {};
+            renderHome();
+            window.scrollTo(0, 0);
+            return;
+          }
+          var catBtn = e.target.closest('[data-cat]');
+          if (catBtn) {
+            selCat = catBtn.getAttribute('data-cat');
+            selectMode = false; selectedIds = {};
+            renderHome();
+            window.scrollTo(0, 0);
+            return;
+          }
           var restoreBtn = e.target.closest('[data-restore-all]');
           if (restoreBtn) { restoreAllExams(); return; }
           var delBtn = e.target.closest('[data-delete-exam]');
@@ -962,7 +1129,8 @@
           renderHome();
         });
         $('btn-select-all').addEventListener('click', function () {
-          visibleExams().forEach(function (ex) { selectedIds[ex.id] = true; });
+          var scope = (selGrade !== null && selCat !== null) ? examsIn(selGrade, selCat) : visibleExams();
+          scope.forEach(function (ex) { selectedIds[ex.id] = true; });
           renderHome();
         });
         $('btn-clear-select').addEventListener('click', function () {
@@ -975,11 +1143,23 @@
           showModal('Xóa ' + ids.length + ' đề đã chọn?', 'Các đề đã chọn sẽ bị xóa khỏi danh sách ở trang chủ. Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa ' + ids.length + ' đề', function () { selectMode = false; deleteExamsByIds(ids); }, 'Hủy bỏ');
         });
         $('btn-delete-all').addEventListener('click', function () {
-          var ids = visibleExams().map(function (ex) { return ex.id; });
+          var inSection = selGrade !== null && selCat !== null;
+          var ids = (inSection ? examsIn(selGrade, selCat) : visibleExams()).map(function (ex) { return ex.id; });
           if (!ids.length) return;
-          showModal('Xóa tất cả ' + ids.length + ' đề?', 'Toàn bộ đề đang hiển thị sẽ bị xóa khỏi danh sách ở trang chủ. Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa tất cả', function () { selectMode = false; selectedIds = {}; deleteExamsByIds(ids); }, 'Hủy bỏ');
+          var scopeText = inSection ? 'Toàn bộ đề trong mục “' + catName(selCat) + '” của Khối ' + selGrade + ' sẽ bị xóa khỏi danh sách.' : 'Toàn bộ đề đang hiển thị sẽ bị xóa khỏi danh sách ở trang chủ.';
+          showModal('Xóa tất cả ' + ids.length + ' đề?', scopeText + ' Thầy/cô vẫn có thể khôi phục lại bằng nút “Khôi phục tất cả đề”.', 'Xóa tất cả', function () { selectMode = false; selectedIds = {}; deleteExamsByIds(ids); }, 'Hủy bỏ');
         });
         $('btn-restore-all').addEventListener('click', restoreAllExams);
+        $('btn-back-grade').addEventListener('click', function () {
+          selGrade = null; selCat = null; selectMode = false; selectedIds = {};
+          renderHome();
+          window.scrollTo(0, 0);
+        });
+        $('btn-back-cat').addEventListener('click', function () {
+          selCat = null; selectMode = false; selectedIds = {};
+          renderHome();
+          window.scrollTo(0, 0);
+        });
 
         renderHome();
       })();
