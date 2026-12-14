@@ -208,37 +208,66 @@
         font-size: 15px; font-weight: 700; padding: 10px 6px; min-height: 44px;
       }
 
-      /* ---------- Questions ---------- */
+      /* ---------- Questions: 1 câu / màn hình ---------- */
       .part-head { margin: 26px 2px 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
       .part-head h2 { margin: 0; font-size: 20px; font-weight: 900; }
       .part-head .part-note { color: var(--muted); font-size: 13px; font-weight: 600; }
+      .single-top { margin: 16px 0 10px; }
+      .single-counter { font-size: 20px; font-weight: 900; color: var(--brand); line-height: 1.25; }
+      @media (prefers-color-scheme: dark) { .single-counter { color: #6fd3a0; } }
+      .single-part { margin-top: 3px; font-size: 14.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+      .q-palette { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
+      .q-dot {
+        width: 40px; height: 40px; min-height: 40px; border-radius: 11px; border: 2px solid var(--line);
+        background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 800; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .q-dot.answered { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+      @media (prefers-color-scheme: dark) { .q-dot.answered { color: #6fd3a0; } }
+      .q-dot.current { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .q-dot.is-correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+      .q-dot.is-wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+      .single-nav {
+        display: flex; align-items: center; gap: 10px; margin: 14px 0 4px;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .single-nav .btn { flex: 1; }
+      .single-nav .nav-pos { flex: 0 0 auto; font-size: 15px; font-weight: 900; color: var(--muted); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
       .q-card {
         background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
-        box-shadow: var(--shadow); padding: 17px 16px; margin: 13px 0;
+        box-shadow: var(--shadow); padding: 20px 18px; margin: 13px 0; display: none;
       }
+      .q-card.active { display: block; }
       .q-card.answered { border-color: var(--brand); }
       .q-card.correct { border-color: var(--ok); }
       .q-card.wrong { border-color: var(--bad); }
-      .q-head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+      .q-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; flex-wrap: wrap; }
       .q-badge {
-        background: var(--brand); color: #fff; font-weight: 800; font-size: 13.5px;
-        border-radius: 9px; padding: 4px 11px; white-space: nowrap;
+        background: var(--brand); color: #fff; font-weight: 800; font-size: 15px;
+        border-radius: 9px; padding: 5px 12px; white-space: nowrap;
       }
-      .q-state { margin-left: auto; font-size: 13px; font-weight: 800; }
+      .q-part-label { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+      .q-state { margin-left: auto; font-size: 14px; font-weight: 800; }
       .q-state.ok { color: var(--ok); }
       .q-state.bad { color: var(--bad); }
-      .q-text { font-size: 16px; line-height: 1.62; overflow-wrap: break-word; }
-      .q-text .fig { text-align: center; margin: 10px 0; overflow-x: auto; }
-      .q-text img, .q-text svg {
-        max-width: 100%; height: auto; background: #fff; border-radius: 10px; padding: 6px;
+      .q-text { font-size: 19px; line-height: 1.72; overflow-wrap: break-word; }
+      @media (max-width: 480px) { .q-text { font-size: 18.5px; } }
+      .q-text .fig { text-align: center; margin: 12px 0; overflow-x: auto; }
+      .q-text .fig img, .q-text img, .q-text svg {
+        display: block; margin: 0 auto; width: auto; height: auto;
+        max-width: min(460px, 100%); max-height: 260px; object-fit: contain;
+        background: #fff; border-radius: 10px; padding: 6px;
       }
-      .q-text table { border-collapse: collapse; margin: 10px auto; font-size: 14.5px; max-width: 100%; }
-      .q-text td, .q-text th { border: 1px solid var(--muted); padding: 5px 9px; text-align: center; }
-      .opts { margin-top: 12px; display: grid; gap: 9px; }
+      @media (max-width: 640px) {
+        .q-text .fig img, .q-text img, .q-text svg { max-width: 100%; max-height: 210px; }
+      }
+      .q-text table { border-collapse: collapse; margin: 10px auto; font-size: 16.5px; max-width: 100%; }
+      .q-text td, .q-text th { border: 1px solid var(--muted); padding: 6px 10px; text-align: center; }
+      .opts { margin-top: 14px; display: grid; gap: 10px; }
       .opt-btn {
         display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
         background: var(--bg); border: 2px solid var(--line); border-radius: 13px;
-        padding: 12px 13px; font-size: 15.5px; line-height: 1.5; color: var(--ink); min-height: 48px;
+        padding: 14px 14px; font-size: 17.5px; line-height: 1.6; color: var(--ink); min-height: 52px;
       }
       .opt-btn .letter {
         flex: 0 0 auto; width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--muted);
@@ -257,7 +286,7 @@
       }
       .tf-row.is-correct { border-color: var(--ok); }
       .tf-row.is-wrong { border-color: var(--bad); }
-      .tf-stmt { font-size: 15.5px; line-height: 1.55; }
+      .tf-stmt { font-size: 17.5px; line-height: 1.65; }
       .tf-stmt .tf-letter { font-weight: 900; color: var(--brand); }
       @media (prefers-color-scheme: dark) { .tf-stmt .tf-letter { color: #6fd3a0; } }
       .tf-btns { display: flex; gap: 9px; margin-top: 10px; }
@@ -289,8 +318,8 @@
       }
       .sol-toggle:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
       .sol-box {
-        display: none; background: var(--brand-soft); border-radius: 12px; padding: 13px 14px;
-        margin-top: 11px; font-size: 15px; line-height: 1.62;
+        display: none; background: var(--brand-soft); border-radius: 12px; padding: 14px 15px;
+        margin-top: 11px; font-size: 16.5px; line-height: 1.7;
       }
       .sol-box.open { display: block; }
       .sol-box .ans-line { font-weight: 800; margin-bottom: 6px; }
@@ -362,6 +391,7 @@
           <h3>Cách làm bài</h3>
           <ol>
             <li>Chọn đề, chọn thời gian <b>45 / 60 / 90 phút</b> rồi bấm <b>Phát đề</b>.</li>
+            <li>App hiện <b>mỗi lần 1 câu</b>: bấm <b>Câu trước / Câu sau</b> hoặc chạm số câu ở hàng số để chuyển câu.</li>
             <li>Trả lời xong câu nào, bấm <b>Xem lời giải</b> ở câu đó để tự kiểm tra.</li>
             <li>Đáp số Phần III chỉ nhập tối đa <b>4 ký tự</b> (ví dụ: 12,3 hoặc 1400).</li>
             <li>Bấm <b>Nộp bài</b> để chấm điểm thang 10 — hết giờ bài tự nộp.</li>
@@ -443,6 +473,7 @@
         var deletedIds = {};   // id de da xoa (chi trong phien nay)
         var selectedIds = {};  // id de dang chon de xoa hang loat
         var selectMode = false;
+        var curIdx = 0;        // chi so cau dang hien (0..21) - moi lan chi hien 1 cau
 
         var $ = function (id) { return document.getElementById(id); };
 
@@ -585,16 +616,45 @@
           window.scrollTo(0, 0);
         }
 
+        function showQuestion(idx) {
+          if (!curExam) return;
+          var total = curExam.questions.length;
+          curIdx = Math.max(0, Math.min(total - 1, idx));
+          curExam.questions.forEach(function (_, qi) {
+            var c = $('qcard-' + qi);
+            if (c) c.classList.toggle('active', qi === curIdx);
+          });
+          var q = curExam.questions[curIdx];
+          var counter = $('single-counter');
+          if (counter) counter.textContent = 'Câu ' + (curIdx + 1) + ' / ' + total;
+          var partEl = $('single-part');
+          if (partEl) partEl.textContent = PART_NAMES[q.part] + ' · Câu ' + q.num + ' của phần · ' + PART_NOTES[q.part];
+          var pos = $('nav-pos');
+          if (pos) pos.textContent = (curIdx + 1) + ' / ' + total;
+          var prev = $('btn-prev-q'); if (prev) prev.disabled = curIdx === 0;
+          var next = $('btn-next-q'); if (next) next.disabled = curIdx === total - 1;
+          document.querySelectorAll('.q-dot').forEach(function (d, di) { d.classList.toggle('current', di === curIdx); });
+          window.scrollTo(0, 0);
+        }
+        function updatePalette() {
+          if (!curExam) return;
+          document.querySelectorAll('.q-dot').forEach(function (d, di) {
+            if (!submitted) d.classList.toggle('answered', isAnswered(di));
+          });
+        }
         function renderQuestions() {
-          var html = '';
-          var lastPart = 0;
+          curIdx = 0;
+          var total = curExam.questions.length;
+          var html = '<div class="single-top"><div class="single-counter" id="single-counter">Câu 1 / ' + total + '</div>'
+            + '<div class="single-part" id="single-part"></div>'
+            + '<div class="q-palette" id="q-palette" aria-label="Chọn câu">';
+          curExam.questions.forEach(function (_, qi) {
+            html += '<button type="button" class="q-dot" data-goto="' + qi + '" aria-label="Đến câu ' + (qi + 1) + '">' + (qi + 1) + '</button>';
+          });
+          html += '</div></div>';
           curExam.questions.forEach(function (q, qi) {
-            if (q.part !== lastPart) {
-              lastPart = q.part;
-              html += '<div class="part-head"><h2>' + PART_NAMES[q.part] + '</h2><span class="part-note">' + PART_NOTES[q.part] + '</span></div>';
-            }
-            html += '<article class="q-card" id="qcard-' + qi + '">'
-              + '<div class="q-head"><span class="q-badge">Câu ' + q.num + '</span><span class="q-state" id="qstate-' + qi + '"></span></div>'
+            html += '<article class="q-card' + (qi === 0 ? ' active' : '') + '" id="qcard-' + qi + '">'
+              + '<div class="q-head"><span class="q-badge">Câu ' + q.num + '</span><span class="q-part-label">' + PART_NAMES[q.part] + '</span><span class="q-state" id="qstate-' + qi + '"></span></div>'
               + '<div class="q-text">' + q.text + '</div>';
             if (q.part === 1) {
               html += '<div class="opts">';
@@ -625,8 +685,12 @@
               + '<div class="sol-box" id="solbox-' + qi + '"></div>'
               + '</article>';
           });
+          html += '<div class="single-nav"><button type="button" class="btn ghost" id="btn-prev-q" data-nav="prev">‹ Câu trước</button>'
+            + '<span class="nav-pos" id="nav-pos">1 / ' + total + '</span>'
+            + '<button type="button" class="btn" id="btn-next-q" data-nav="next">Câu sau ›</button></div>';
           $('questions-zone').innerHTML = html;
           typeset($('questions-zone'));
+          showQuestion(0);
         }
 
         function typeset(el) {
@@ -658,6 +722,7 @@
           card.classList.toggle('answered', isAnswered(qi) && !submitted);
           var btn = $('solbtn-' + qi);
           if (btn) btn.disabled = !(isAnswered(qi) || submitted);
+          updatePalette();
         }
         function updateTimer() {
           var s = Math.max(0, remainSec);
@@ -671,6 +736,10 @@
 
         /* ---------- Interactions (delegation) ---------- */
         document.addEventListener('click', function (e) {
+          var navBtn = e.target.closest('[data-nav]');
+          if (navBtn && !navBtn.disabled) { showQuestion(curIdx + (navBtn.getAttribute('data-nav') === 'next' ? 1 : -1)); return; }
+          var gotoBtn = e.target.closest('[data-goto]');
+          if (gotoBtn) { showQuestion(+gotoBtn.getAttribute('data-goto')); return; }
           var restoreBtn = e.target.closest('[data-restore-all]');
           if (restoreBtn) { restoreAllExams(); return; }
           var delBtn = e.target.closest('[data-delete-exam]');
@@ -820,6 +889,13 @@
             var sb = $('solbtn-' + qi);
             if (sb) { sb.disabled = true; sb.textContent = 'Đã hiện lời giải'; }
           });
+          document.querySelectorAll('.q-dot').forEach(function (d, di) {
+            var dd = g.detail[di];
+            d.classList.remove('answered');
+            d.classList.toggle('is-correct', !!dd.ok);
+            d.classList.toggle('is-wrong', !dd.ok);
+          });
+          showQuestion(curIdx);
           $('submit-zone').classList.add('hidden');
           $('timer-pill').classList.remove('low');
           var msg;
