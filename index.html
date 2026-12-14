@@ -68,7 +68,15 @@
       }
       button, select, input { font-family: inherit; }
       button { min-height: 44px; cursor: pointer; }
-      .wrap { max-width: 860px; margin: 0 auto; padding: 0 14px 40px; }
+      .wrap { width: 100%; max-width: none; margin: 0; padding: 0 clamp(14px, 2.5vw, 32px) 40px; }
+      @media (min-width: 1024px) {
+        #exam-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+        #exam-list .exam-card { margin: 0; display: flex; flex-direction: column; }
+        #exam-list .exam-card .btn { margin-top: auto; }
+      }
+      @media (min-width: 1600px) {
+        #exam-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
 
       /* ---------- Header ---------- */
       .brand-band {
@@ -137,11 +145,11 @@
       .exam-topbar {
         position: sticky; top: 0; z-index: 20;
         background: var(--brand-deep); color: #fff;
-        margin: 0 -14px; padding: 10px 14px calc(10px);
+        margin: 0 calc(-1 * clamp(14px, 2.5vw, 32px)); padding: 10px clamp(14px, 2.5vw, 32px);
         display: none;
       }
       .exam-topbar.on { display: block; }
-      .topbar-row { display: flex; align-items: center; gap: 10px; max-width: 860px; margin: 0 auto; }
+      .topbar-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: none; margin: 0; }
       .topbar-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .timer-pill {
         margin-left: auto; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.5);
