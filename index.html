@@ -145,15 +145,9 @@
     .question img, .question svg { max-width: 100%; height: auto; vertical-align: middle; }
     .question mjx-container[display="true"] { max-width: 100%; overflow: auto hidden; }
     .opts { display: grid; gap: 8px; margin: 15px 0; }
-    .option { display: flex; align-items: center; text-align: left; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 11px; overflow: auto; }
-    .letter { min-width: 29px; min-height: 29px; display: grid; place-items: center; border-radius: 7px; background: #edf2fa; font-weight: 800; color: var(--navy); font-size: 13px; }
-    .option[aria-pressed="true"], .tf-option[aria-pressed="true"] { background: #eef3ff; border-color: var(--blue); }
-    .option.correct, .tf-option.correct { border-color: #62a78a; background: #e8f7ef; }
-    .option.wrong, .tf-option.wrong { border-color: #c67b70; background: #fff1ed; }
-    .tf-row { border-bottom: 1px solid var(--line); padding: 9px 0; }
+    .option { display: flex; align-items: center; text-align: left; gap: 10px; width: 100%; overflow: auto; }
+    .letter { min-height: 29px; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
     .tf-row p { margin-bottom: 8px; }
-    .tf-options { display: flex; gap: 7px; }
-    .tf-option { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); }
     .sa { margin: 15px 0; }
     .sa label { display: block; font-weight: 700; margin-bottom: 6px; }
     .sa input { min-height: 46px; width: min(100%, 220px); padding: 7px 10px; border: 1px solid #9babca; color: var(--ink); background: white; border-radius: 9px; }
@@ -223,8 +217,6 @@
     [data-screen="work"] .question-title h2 { margin-top: 3px; }
     [data-screen="work"] .question-copy { line-height: 1.55; }
     [data-screen="work"] .question-stem { display: flow-root; margin-bottom: 6px; }
-    [data-screen="work"] .tf-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; padding-block: 6px; }
-    [data-screen="work"] .tf-option { min-width: 45px; padding-inline: 10px; }
     [data-screen="work"] .opts { gap: 6px; margin: 8px 0; }
     [data-screen="work"] .solution-controls { margin-top: 8px; }
     [data-screen="work"] .exam-footer {
@@ -247,10 +239,81 @@
     }
     @media (max-width: 520px) {
       [data-screen="work"] .exam-bar { padding: 6px 9px; }
-      [data-screen="work"] .tf-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-      [data-screen="work"] .tf-option { min-height: 40px; }
       [data-screen="work"] .exam-footer .btn { padding-inline: 9px; font-size: 12px; }
       [data-screen="work"] .compact-figure { width: min(37%, 135px); margin-left: 7px; }
+    }
+
+    /* Cream and green rounded cards adapted from the printed exam layout. */
+    .exam-layout {
+      --sheet-green: #14634c;
+      --sheet-deep: #104636;
+      --sheet-cream: #fff8ea;
+      --sheet-mint: #e2f0e8;
+      --sheet-border: #c9dbd0;
+      --sheet-ink: #1e2a26;
+    }
+    .exam-layout .question { border-color: var(--sheet-border); color: var(--sheet-ink); }
+    .exam-layout .question-title {
+      align-items: center; gap: 6px 10px; padding: 7px 10px;
+      border: 1px solid #e3d6b8; border-left: 4px solid var(--sheet-green);
+      border-radius: 12px; background: var(--sheet-cream); margin-bottom: 10px;
+    }
+    .question-heading { min-width: 0; }
+    .question-section { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; color: var(--sheet-deep); font-size: 12px; font-weight: 700; }
+    .question-section > span { padding: 3px 7px; border-radius: 5px; background: var(--sheet-green); color: white; }
+    .exam-layout .question-title h2 { margin: 3px 0 0; color: var(--sheet-deep); }
+    .question-title h2 small { color: #4b655b; font-size: .68em; font-weight: 600; }
+    .question-title [data-action="mark"] { color: var(--sheet-deep); border-color: #c8dbcc; background: #f7fbf8; min-height: 40px; padding: 5px 9px; }
+    .question-title [data-action="mark"]:hover, .question-title [data-action="mark"][aria-pressed="true"] { background: var(--sheet-mint); border-color: var(--sheet-green); }
+    .question-result { padding: 5px 8px; border-radius: 7px; background: #f5efdf; color: #56492e; font-size: 12px; font-weight: 800; }
+    .question-result.correct { background: var(--sheet-mint); color: var(--sheet-deep); }
+    .question-result.wrong { background: #fcebe7; color: var(--red); }
+    .exam-layout .option {
+      padding: 5px 9px; min-height: 45px; border: 1px solid var(--sheet-border);
+      border-radius: 10px; background: #fbfdfb; color: var(--sheet-ink);
+    }
+    .exam-layout .option-text { min-width: 0; overflow-wrap: anywhere; }
+    .exam-layout .letter { flex: 0 0 30px; border-radius: 7px; background: var(--sheet-mint); color: var(--sheet-deep); }
+    .exam-layout .option:not(:disabled):hover, .exam-layout .tf-option:not(:disabled):hover { border-color: var(--sheet-green); background: #f0f7f2; }
+    .exam-layout .option[aria-pressed="true"], .exam-layout .tf-option[aria-pressed="true"] {
+      border-color: var(--sheet-green); background: var(--sheet-mint); box-shadow: inset 0 0 0 1px var(--sheet-green);
+    }
+    .exam-layout .option[aria-pressed="true"] .letter { background: var(--sheet-green); color: white; }
+    .exam-layout .tf-sheet { display: grid; gap: 4px; margin-block: 7px; }
+    .exam-layout .tf-head, .exam-layout .tf-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 9px;
+    }
+    .tf-head { border-radius: 8px; padding: 5px 7px; background: var(--sheet-green); color: white; font-size: 12px; font-weight: 700; }
+    .tf-head > div, .exam-layout .tf-options { display: grid; grid-template-columns: repeat(2, 50px); gap: 4px; text-align: center; }
+    .exam-layout .tf-row { padding: 4px 7px; border: 1px solid var(--sheet-border); border-radius: 8px; background: #fbfdfb; }
+    .tf-statement { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px; min-width: 0; }
+    .tf-letter { color: var(--sheet-deep); line-height: 1.55; }
+    .exam-layout .tf-option { min-width: 0; min-height: 42px; padding: 4px 2px; font-size: 13px; border: 1px solid var(--sheet-border); border-radius: 7px; background: white; color: var(--sheet-deep); }
+    .exam-layout .option.correct, .exam-layout .tf-option.correct { border-color: #62a78a; background: #e8f7ef; }
+    .exam-layout .option.wrong, .exam-layout .tf-option.wrong { border-color: #c67b70; background: #fff1ed; }
+    .exam-layout .option.wrong[aria-pressed="true"], .exam-layout .tf-option.wrong[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--red); }
+    .exam-layout .option.wrong .letter { background: var(--red); color: white; }
+    .exam-layout .sa { width: fit-content; max-width: 100%; padding: 9px 12px; border: 1px solid #e3d6b8; border-radius: 10px; background: var(--sheet-cream); }
+    .exam-layout .sa label { color: var(--sheet-deep); }
+    .exam-layout .sa input { color: var(--sheet-deep); border-color: #7f9f8c; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .exam-layout .solution { border-left-color: var(--sheet-green); background: #edf6f0; }
+    .solution-key { display: block; margin-bottom: 4px; color: var(--sheet-deep); }
+    .exam-layout .palette { border-color: var(--sheet-border); }
+    .exam-layout .palette summary, .exam-layout .palette-part h3 { color: var(--sheet-deep); }
+    .exam-layout .palette-part h3 { background: var(--sheet-cream); padding: 3px 5px; border-radius: 5px; }
+    .exam-layout .dot { border-color: var(--sheet-border); }
+    .exam-layout .dot[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--sheet-green); }
+    .exam-layout .dot.marked { border-color: #a96e04; }
+    @media (min-width: 620px) {
+      .opts-paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .exam-layout .question-title { padding: 6px 7px; }
+      .exam-layout .tf-head { grid-template-columns: minmax(0, 1fr); }
+      .exam-layout .tf-head > div { display: none; }
+      .exam-layout .tf-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .exam-layout .tf-options { grid-template-columns: repeat(2, 52px); }
+      .exam-layout .tf-option { min-height: 40px; }
     }
   </style>
 </head>
@@ -642,9 +705,11 @@
         const node = app.querySelector('.question');
         window.MathJax?.typesetClear?.([node]);
         node.innerHTML = `<div class="question-title">
-          <div><span class="tag">Phần ${roman[question.part - 1]} · ${parts[question.part - 1]}</span>
-          <h2 id="active-question-title">Câu ${index + 1} <small class="muted">/ ${activeExam.questions.length}</small></h2></div>
-          ${review ? `<span class="tag">${result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'} · +${scoreText(result.points)} đ</span>` :
+          <div class="question-heading">
+            <span class="question-section"><span>Phần ${roman[question.part - 1]}</span> ${parts[question.part - 1]}</span>
+            <h2 id="active-question-title">Câu ${index + 1} <small>/ ${activeExam.questions.length}</small></h2>
+          </div>
+          ${review ? `<span class="question-result ${result.correct ? 'correct' : result.complete ? 'wrong' : ''}">${result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'} · +${scoreText(result.points)} đ</span>` :
             `<button class="btn secondary" data-action="mark" aria-pressed="${marked}">${marked ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>`}
         </div>
         <div class="question-copy question-stem">${question.text}</div>
@@ -691,19 +756,22 @@
 
       function answerForm(question, value, review) {
         if (question.part === 1) {
-          return `<div class="opts" role="group" aria-label="Chọn một phương án">${question.opts.map((option, i) =>
+          const paired = question.opts.every(option => option.length <= 90 && !/<(?:img|svg|table|div|br|p)\b/i.test(option));
+          return `<div class="opts${paired ? ' opts-paired' : ''}" role="group" aria-label="Chọn một phương án">${question.opts.map((option, i) =>
             `<button class="option ${review ? (question.ans === i ? 'correct' : value === i ? 'wrong' : '') : ''}"
               data-action="mc" data-index="${i}" aria-pressed="${value === i}"${review ? ' disabled' : ''}>
-              <span class="letter">${letters[i]}</span><span>${option}</span></button>`).join('')}</div>`;
+              <span class="letter">${letters[i]}</span><span class="option-text">${option}</span></button>`).join('')}</div>`;
         }
         if (question.part === 2) {
-          return question.opts.map((option, i) => `<section class="tf-row" aria-label="Ý ${'abcd'[i]}">
-            <div class="question-copy"><strong>${'abcd'[i]})</strong> ${option}</div>
+          return `<div class="tf-sheet" role="group" aria-label="Đúng hoặc sai cho từng phát biểu">
+            <div class="tf-head" aria-hidden="true"><span>Phát biểu</span><div><span>Đúng</span><span>Sai</span></div></div>
+            ${question.opts.map((option, i) => `<section class="tf-row" aria-label="Ý ${'abcd'[i]}">
+            <div class="tf-statement"><strong class="tf-letter">${'abcd'[i]})</strong><div class="question-copy">${option}</div></div>
             <div class="tf-options">${[true, false].map(choice =>
               `<button class="tf-option ${review ? (question.ans[i] === choice ? 'correct' : value?.[i] === choice ? 'wrong' : '') : ''}"
                data-action="tf" data-index="${i}" data-value="${choice}" aria-label="Ý ${'abcd'[i]} ${choice ? 'Đúng' : 'Sai'}"
                aria-pressed="${value?.[i] === choice}"${review ? ' disabled' : ''}>${choice ? 'Đúng' : 'Sai'}</button>`).join('')}</div>
-          </section>`).join('');
+          </section>`).join('')}</div>`;
         }
         return `<div class="sa"><label for="short-answer">Đáp số của em</label>
           <input id="short-answer" type="text" inputmode="text" autocomplete="off" spellcheck="false"
@@ -726,7 +794,7 @@
         let key = question.ans;
         if (question.part === 1) key = letters[key];
         if (question.part === 2) key = key.map((right, i) => `${'abcd'[i]}) ${right ? 'Đúng' : 'Sai'}`).join(' · ');
-        slot.innerHTML = `<div class="solution"><strong>Đáp án: ${esc(key)}</strong><div><strong>Lời giải.</strong> ${question.sol}</div></div>`;
+        slot.innerHTML = `<div class="solution"><strong class="solution-key">Đáp án: ${esc(key)}</strong><div><strong>Lời giải.</strong> ${question.sol}</div></div>`;
         refreshMath(slot);
       }
 
