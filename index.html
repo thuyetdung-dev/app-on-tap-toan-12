@@ -197,6 +197,61 @@
       .time-choices .choice { gap: 5px; padding: 9px 7px; font-size: 13px; }
       .history-row { flex-wrap: wrap; }
     }
+
+    /* The question scrolls independently when it exceeds the available height. */
+    body:has(#app[data-screen="work"]) {
+      display: flex; flex-direction: column;
+      height: 100vh; height: 100dvh; min-height: 0; overflow: hidden;
+    }
+    body:has(#app[data-screen="work"]) .site-header { flex: 0 0 auto; }
+    body:has(#app[data-screen="work"]) .header-inner { min-height: 52px; }
+    body:has(#app[data-screen="work"]) .site-footer { display: none; }
+    #app[data-screen="work"] {
+      display: flex; flex-direction: column; flex: 1 1 0;
+      min-height: 0; gap: 8px; padding-block: 8px max(8px, env(safe-area-inset-bottom));
+    }
+    [data-screen="work"] .exam-bar { flex: 0 0 auto; margin: 0; padding: 7px 13px; border-radius: 13px; }
+    [data-screen="work"] .exam-bar > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+    [data-screen="work"] .exam-bar h1 { margin: 0; }
+    [data-screen="work"] .exam-layout { flex: 1 1 0; min-height: 0; gap: 10px; grid-template-rows: minmax(0, 1fr); align-items: start; }
+    [data-screen="work"] .question {
+      align-self: stretch; min-height: 0; padding: clamp(12px, 2vw, 20px);
+      overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+    }
+    [data-screen="work"] .palette { position: static; max-height: 100%; overflow: auto; padding: 8px 12px; }
+    [data-screen="work"] .question-title { margin-bottom: 8px; gap: 5px; align-items: center; }
+    [data-screen="work"] .question-title h2 { margin-top: 3px; }
+    [data-screen="work"] .question-copy { line-height: 1.55; }
+    [data-screen="work"] .question-stem { display: flow-root; margin-bottom: 6px; }
+    [data-screen="work"] .tf-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; padding-block: 6px; }
+    [data-screen="work"] .tf-option { min-width: 45px; padding-inline: 10px; }
+    [data-screen="work"] .opts { gap: 6px; margin: 8px 0; }
+    [data-screen="work"] .solution-controls { margin-top: 8px; }
+    [data-screen="work"] .exam-footer {
+      flex: 0 0 auto; justify-content: space-between; margin: 0; padding: 6px 9px;
+      border: 1px solid var(--line); border-radius: 13px; background: var(--surface);
+    }
+    .work-navigation { display: flex; gap: 7px; }
+    [data-screen="work"] .exam-footer .btn { min-height: 44px; }
+    [data-screen="work"] .compact-figure { float: right; width: min(30%, 215px); margin: 0 0 4px 12px; }
+    .figure-preview { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: zoom-in; overflow: hidden; }
+    .figure-preview img { width: auto; max-height: 145px; object-fit: contain; }
+    #figure-dialog { width: min(880px, calc(100% - 28px)); }
+    #figure-dialog h2 { margin: 0; font-size: 18px; }
+    .figure-full { display: grid; justify-items: center; margin-top: 10px; }
+    .figure-full img { max-width: 100%; max-height: 75dvh; object-fit: contain; }
+    @media (max-width: 850px) {
+      [data-screen="work"] .exam-layout { grid-template-rows: auto minmax(0, 1fr); gap: 7px; }
+      [data-screen="work"] .palette { max-height: 29dvh; padding-block: 0; }
+      [data-screen="work"] .palette summary { padding-block: 6px; min-height: 35px; }
+    }
+    @media (max-width: 520px) {
+      [data-screen="work"] .exam-bar { padding: 6px 9px; }
+      [data-screen="work"] .tf-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      [data-screen="work"] .tf-option { min-height: 40px; }
+      [data-screen="work"] .exam-footer .btn { padding-inline: 9px; font-size: 12px; }
+      [data-screen="work"] .compact-figure { width: min(37%, 135px); margin-left: 7px; }
+    }
   </style>
 </head>
 <body>
@@ -225,6 +280,15 @@
         <button class="btn secondary" value="cancel" id="confirm-cancel" autofocus>Quay lại</button>
         <button class="btn primary" value="ok" id="confirm-ok">Đồng ý</button>
       </div>
+    </form>
+  </dialog>
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <form method="dialog">
+      <div class="actions">
+        <h2 id="figure-title">Hình minh họa</h2>
+        <button class="btn secondary" autofocus>Đóng</button>
+      </div>
+      <div class="figure-full"></div>
     </form>
   </dialog>
   <template id="hero-template">
@@ -346,6 +410,7 @@
       function display(nextScreen, html, {top = true, focus = true} = {}) {
         window.MathJax?.typesetClear?.([app]);
         screen = nextScreen;
+        app.dataset.screen = nextScreen;
         app.innerHTML = html;
         document.querySelectorAll('.site-header .nav-btn').forEach(button => {
           if ((button.dataset.action === 'home' && screen === 'home') ||
@@ -521,10 +586,10 @@
         display('work', `<div class="exam-bar"><div><span class="tag">${modeText(attempt.mode)}</span><h1>${esc(activeExam.title)}</h1></div>${timerHtml}</div>
           ${notice()}<div class="exam-layout">
             <details class="palette" ${paletteOpen ? 'open' : ''}><summary>Phiếu câu hỏi</summary><div class="palette-inner"></div></details>
-            <article class="question"></article>
+            <article class="question" aria-labelledby="active-question-title" tabindex="0"></article>
           </div>
-          <div class="exam-footer">
-            <button class="btn secondary" data-action="home">Về bộ đề</button>
+          <div class="exam-footer" role="group" aria-label="Điều khiển bài làm">
+            <div class="work-navigation"></div>
             <button class="btn primary" data-action="submit">Nộp bài</button>
           </div>`);
         drawPalette();
@@ -578,24 +643,50 @@
         window.MathJax?.typesetClear?.([node]);
         node.innerHTML = `<div class="question-title">
           <div><span class="tag">Phần ${roman[question.part - 1]} · ${parts[question.part - 1]}</span>
-          <h2>Câu ${index + 1} <small class="muted">/ ${activeExam.questions.length}</small></h2></div>
+          <h2 id="active-question-title">Câu ${index + 1} <small class="muted">/ ${activeExam.questions.length}</small></h2></div>
           ${review ? `<span class="tag">${result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'} · +${scoreText(result.points)} đ</span>` :
             `<button class="btn secondary" data-action="mark" aria-pressed="${marked}">${marked ? '★ Đã đánh dấu' : '☆ Đánh dấu'}</button>`}
         </div>
-        <div class="question-copy">${question.text}</div>
+        <div class="question-copy question-stem">${question.text}</div>
         ${answerForm(question, value, review)}
         <div class="solution-controls">${solutionControls(canSee, review)}</div>
-        <div class="solution-slot"></div>
-        <div class="actions question-nav">
+        <div class="solution-slot"></div>`;
+        const navigation = `
           <button class="btn secondary" data-action="question" data-index="${previous ?? ''}"${previous === undefined ? ' disabled' : ''}>‹ Câu trước</button>
-          <button class="btn primary" data-action="question" data-index="${next ?? ''}"${next === undefined ? ' disabled' : ''}>Câu sau ›</button>
-        </div>`;
+          <button class="btn secondary" data-action="question" data-index="${next ?? ''}"${next === undefined ? ' disabled' : ''}>Câu sau ›</button>`;
+        if (review) {
+          node.insertAdjacentHTML('beforeend', '<div class="actions question-nav">' + navigation + '</div>');
+        } else {
+          app.querySelector('.work-navigation').innerHTML = navigation;
+          node.scrollTop = 0;
+          compactIllustration(node.querySelector('.question-stem'));
+        }
         updateSolution(canSee && (review || solutionOpen));
         refreshMath(node);
         if (focus) {
           focusHeading(node.querySelector('h2'));
-          node.scrollIntoView({block: 'start'});
+          if (review) node.scrollIntoView({block: 'start'});
         }
+      }
+
+      function compactIllustration(stem) {
+        const figure = stem.querySelector(':scope > .fig:last-child');
+        const image = figure?.querySelector('img:only-child');
+        if (!image || figure.children.length !== 1 || figure.textContent.trim()) return;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'figure-preview';
+        button.setAttribute('aria-label', 'Phóng to hình' + (image.alt ? ': ' + image.alt : ''));
+        button.addEventListener('click', () => {
+          const viewer = document.querySelector('#figure-dialog');
+          viewer.querySelector('.figure-full').replaceChildren(image.cloneNode());
+          viewer.showModal();
+        });
+        figure.classList.add('compact-figure');
+        figure.append(button);
+        button.append(image);
+        stem.prepend(figure);
       }
 
       function answerForm(question, value, review) {
@@ -665,6 +756,7 @@
           attempt.index = index;
           saveDraft();
           solutionOpen = false;
+          if (window.matchMedia('(max-width: 850px)').matches) app.querySelector('.palette').open = false;
         }
         drawPalette();
         drawQuestion({focus: true});
