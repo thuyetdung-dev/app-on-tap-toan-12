@@ -350,6 +350,26 @@
       content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px;
       border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg);
     }
+
+    .manage-toolbar, .manage-exam { display: flex; align-items: center; gap: 10px; }
+    .manage-toolbar { flex-wrap: wrap; margin-bottom: 8px; }
+    .manage-heading h2, .manage-removed-title { font-size: 17px; margin-bottom: 8px; }
+    .manage-select-all { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 700; cursor: pointer; }
+    .manage-toolbar input, .manage-list input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--blue); }
+    .manage-delete { background: #9e352d; color: white; }
+    .manage-delete:not(:disabled):hover { background: #832b24; }
+    .manage-list { display: grid; gap: 6px; padding: 0; margin: 0; }
+    .manage-exam {
+      min-height: 51px; padding: 8px 10px; border: 1px solid var(--line);
+      border-radius: 9px; background: var(--surface); overflow-wrap: anywhere;
+    }
+    label.manage-exam { cursor: pointer; }
+    label.manage-exam:hover, label.manage-exam:has(input:checked) { background: #f1f5ff; border-color: #9cb4ec; }
+    .manage-exam small { display: block; color: var(--muted); margin-top: 3px; }
+    .manage-archive .manage-exam { justify-content: space-between; }
+    .manage-archive .btn { flex: none; }
+    .manage-removed-title { margin-top: 20px; }
+    .manage-status-empty { margin: 0; }
   </style>
 </head>
 <body>
@@ -430,6 +450,7 @@
       const categories = {all: 'Tất cả', graduation: 'Tốt nghiệp THPT', semester: 'Cuối học kỳ'};
       const storagePrefix = 'pdl-toan12-v2:';
       const fallback = new Map();
+      const selectedExamIds = new Set();
       const examsById = new Map(EXAMS.map(exam => [exam.id, exam]));
       const esc = value => String(value).replace(/[&<>"']/g, char =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char]);
@@ -482,6 +503,91 @@
           '>Trình duyệt đang chặn hoặc đã đầy bộ nhớ lưu bài. Tiến độ có thể mất khi tải lại.</p>';
       }
 
+      function removedExamIds() {
+        const saved = read('removed-exams', []);
+        return new Set(Array.isArray(saved) ? saved : []);
+      }
+
+      function listedExams() {
+        const removed = removedExamIds();
+        return EXAMS.filter(exam => !removed.has(exam.id));
+      }
+
+      function showManage(message = '', focus = true) {
+        clearTimer();
+        route('#quan-ly-de');
+        const removed = removedExamIds();
+        const listed = EXAMS.filter(exam => !removed.has(exam.id));
+        const archived = EXAMS.filter(exam => removed.has(exam.id));
+        if (focus) selectedExamIds.clear();
+        for (const id of selectedExamIds) {
+          if (removed.has(id)) selectedExamIds.delete(id);
+        }
+        display('manage', `<div class="check-wrap manage-wrap">
+          <button class="back" data-action="home">‹ Bộ đề</button>
+          <section class="panel">
+            <h1>Quản lý đề</h1>
+            <p class="muted">Bấm vào tên đề hoặc ô chọn để đánh dấu các đề cần xóa. Thay đổi chỉ áp dụng trên trình duyệt này.</p>
+            ${notice()}
+            <p id="manage-feedback" role="status"${message ? '' : ' class="manage-status-empty"'}>${esc(message)}</p>
+            <div class="manage-heading"><h2 id="manage-listed">Đề đang hiển thị (${listed.length})</h2></div>
+            ${listed.length ? `<div class="manage-toolbar">
+              <label class="manage-select-all"><input type="checkbox" id="manage-all"> Chọn tất cả</label>
+              <button class="btn manage-delete" data-action="delete-exams" disabled>Xóa đề đã chọn</button>
+              <span id="manage-count" class="muted" role="status"></span>
+            </div>
+            <div class="manage-list" role="group" aria-labelledby="manage-listed">${listed.map(exam =>
+              `<label class="manage-exam"><input type="checkbox" name="manage-exam" value="${exam.id}"${selectedExamIds.has(exam.id) ? ' checked' : ''}>
+                <span><strong>${esc(exam.title)}</strong><small>${categories[categoryOf(exam)]}</small></span>
+              </label>`).join('')}</div>` : '<p class="muted">Danh sách bộ đề đang trống.</p>'}
+            <h2 class="manage-removed-title">Đề đã xóa khỏi danh sách (${archived.length})</h2>
+            ${archived.length ? `<ul class="manage-list manage-archive">${archived.map(exam =>
+              `<li class="manage-exam"><strong>${esc(exam.title)}</strong>
+                <button class="btn secondary" data-action="restore-exam" data-id="${exam.id}" aria-label="Khôi phục ${esc(exam.title)}">Khôi phục</button>
+              </li>`).join('')}</ul>` : '<p class="muted">Chưa có đề nào được xóa khỏi danh sách.</p>'}
+          </section>
+        </div>`, {top: focus, focus});
+        updateManageSelection();
+      }
+
+      function updateManageSelection() {
+        const entries = [...app.querySelectorAll('[name="manage-exam"]')];
+        const selectAll = app.querySelector('#manage-all');
+        if (!selectAll) return;
+        entries.forEach(input => { input.checked = selectedExamIds.has(Number(input.value)); });
+        const selected = entries.filter(input => input.checked).length;
+        selectAll.checked = selected === entries.length;
+        selectAll.indeterminate = selected > 0 && selected < entries.length;
+        app.querySelector('#manage-count').textContent = `Đã chọn ${selected} đề`;
+        app.querySelector('[data-action="delete-exams"]').disabled = selected === 0;
+      }
+
+      function removeSelectedExams() {
+        const selected = listedExams().filter(exam => selectedExamIds.has(exam.id));
+        if (!selected.length) return;
+        confirm(
+          `Xóa ${selected.length} đề đã chọn?`,
+          selected.map(exam => exam.title).join(' · ') + '. Các đề sẽ được chuyển vào danh sách có thể khôi phục. Bài đang làm và kết quả đã lưu vẫn được giữ.',
+          'Xóa khỏi danh sách',
+          () => {
+            const removed = removedExamIds();
+            selected.forEach(exam => removed.add(exam.id));
+            write('removed-exams', [...removed]);
+            selectedExamIds.clear();
+            showManage(`Đã xóa ${selected.length} đề khỏi danh sách.`, false);
+            focusHeading(app.querySelector('#manage-feedback'));
+          }
+        );
+      }
+
+      function restoreExam(id) {
+        const removed = removedExamIds();
+        if (!removed.delete(id)) return;
+        write('removed-exams', [...removed]);
+        showManage(`Đã khôi phục ${examsById.get(id).title}.`, false);
+        focusHeading(app.querySelector('#manage-feedback'));
+      }
+
       function draft(examId) {
         const saved = read('draft:' + examId);
         return saved && saved.examId === examId && saved.answers && Array.isArray(saved.marked) ? saved : null;
@@ -496,7 +602,7 @@
       }
 
       function latestDraft() {
-        return EXAMS.map(exam => draft(exam.id)).filter(Boolean)
+        return listedExams().map(exam => draft(exam.id)).filter(Boolean)
           .sort((a, b) => b.startedAt - a.startedAt)[0];
       }
 
@@ -546,7 +652,8 @@
         route(anchor ? '#bo-de' : '');
         const saved = latestDraft();
         const hero = document.querySelector('#hero-template').innerHTML;
-        const visible = category === 'all' ? EXAMS : EXAMS.filter(exam => categoryOf(exam) === category);
+        const listed = listedExams();
+        const visible = category === 'all' ? listed : listed.filter(exam => categoryOf(exam) === category);
         const resume = saved ? `<section class="resume-card">
           <div><strong>${saved.deadline && secondsLeft(saved) === 0 ? 'Lượt thi đã hết giờ' : 'Bài đang làm'}</strong>
           <p>${esc(examsById.get(saved.examId).title)} · ${modeText(saved.mode)}</p></div>
@@ -559,6 +666,7 @@
               <div class="filters" role="group" aria-label="Lọc bộ đề">
                 ${Object.entries(categories).map(([key, label]) => pill('category', key, label, key === category)).join('')}
                 <button class="btn secondary" data-action="check">Kiểm tra đề</button>
+                <button class="btn secondary" data-action="manage">Quản lý đề</button>
               </div>
             </div>
             <div class="card-grid">${visible.map(exam => {
@@ -572,8 +680,9 @@
                 </button>
               </article>`;
             }).join('')}</div>
+            ${visible.length ? '' : '<p class="panel muted">Danh sách này đang trống. Thầy có thể xem hoặc khôi phục đề trong mục Quản lý đề.</p>'}
           </section>`, {top, focus});
-        app.querySelector('#bank-count').textContent = EXAMS.length;
+        app.querySelector('#bank-count').textContent = listed.length;
       }
 
       function pill(action, value, label, pressed) {
@@ -583,7 +692,8 @@
       function setup(examId) {
         clearTimer();
         activeExam = examsById.get(examId);
-        const blocked = checkExam(activeExam).some(item => item.level === 'error');
+        const removed = removedExamIds().has(examId);
+        const blocked = removed || checkExam(activeExam).some(item => item.level === 'error');
         route();
         display('setup', `<div class="narrow">
           <button class="back" data-action="home">‹ Bộ đề</button>
@@ -605,10 +715,11 @@
               </fieldset>
               <p class="muted">22 câu · 3 phần · thang điểm 10</p>
               ${notice()}
-              ${blocked ? '<p class="notice" role="status">Đề có lỗi cần sửa trước khi phát.</p>' : ''}
+              ${blocked ? `<p class="notice" role="status">${removed ? 'Đề đã được xóa khỏi danh sách trên trình duyệt này.' : 'Đề có lỗi cần sửa trước khi phát.'}</p>` : ''}
               <div class="setup-actions">
                 <button class="btn primary" type="submit"${blocked ? ' disabled' : ''}>Phát đề <span aria-hidden="true">→</span></button>
-                <button class="btn secondary" type="button" data-action="check" data-id="${examId}">Kiểm tra đề</button>
+                ${removed ? '<button class="btn secondary" type="button" data-action="manage">Quản lý đề</button>' :
+                  `<button class="btn secondary" type="button" data-action="check" data-id="${examId}">Kiểm tra đề</button>`}
               </div>
             </form>
           </section>
@@ -672,7 +783,7 @@
       function resume(examId) {
         activeExam = examsById.get(examId);
         attempt = draft(examId);
-        if (checkExam(activeExam).some(item => item.level === 'error')) { setup(examId); return; }
+        if (removedExamIds().has(examId) || checkExam(activeExam).some(item => item.level === 'error')) { setup(examId); return; }
         if (!attempt) { setup(examId); return; }
         solutionOpen = false;
         route('#bai-' + examId);
@@ -1135,9 +1246,10 @@
 
       function showCheck(examId = null) {
         clearTimer();
-        const selected = examsById.get(examId);
+        const listed = listedExams();
+        const selected = listed.find(exam => exam.id === examId);
         route('#kiem-tra' + (selected ? '-' + selected.id : ''));
-        const reports = (selected ? [selected] : EXAMS).map(exam => ({exam, issues: checkExam(exam)}));
+        const reports = (selected ? [selected] : listed).map(exam => ({exam, issues: checkExam(exam)}));
         const errors = reports.reduce((total, item) => total + item.issues.filter(issue => issue.level === 'error').length, 0);
         const reviews = reports.reduce((total, item) => total + item.issues.filter(issue => issue.level === 'review').length, 0);
         const questionCount = reports.reduce((total, item) => total + (item.exam.questions?.length || 0), 0);
@@ -1148,7 +1260,7 @@
             <p class="muted">Rà cấu trúc, công thức, đáp án và bảng biến thiên. Các kiểm tra tự động chỉ áp dụng cho dữ liệu mà ứng dụng đọc được.</p>
             <div class="check-filters"><label for="check-exam">Chọn đề cần rà</label>
               <select id="check-exam"><option value="">Tất cả đề</option>
-                ${EXAMS.map(exam => `<option value="${exam.id}"${selected?.id === exam.id ? ' selected' : ''}>${esc(exam.title)}</option>`).join('')}
+                ${listed.map(exam => `<option value="${exam.id}"${selected?.id === exam.id ? ' selected' : ''}>${esc(exam.title)}</option>`).join('')}
               </select>
               ${selected ? `<label for="check-question">Xem trước câu</label>
                 <select id="check-question" data-exam="${selected.id}"><option value="">Chọn câu hỏi</option>
@@ -1212,16 +1324,21 @@
         </section></div>`);
       }
 
+      function confirm(title, copy, label, action) {
+        document.querySelector('#confirm-title').textContent = title;
+        document.querySelector('#confirm-copy').textContent = copy;
+        document.querySelector('#confirm-ok').textContent = label;
+        confirmAction = action;
+        modal.returnValue = '';
+        modal.showModal();
+      }
+
       function confirmSubmit() {
         const remaining = activeExam.questions.filter((question, i) => !answered(question, attempt.answers[i])).length;
-        document.querySelector('#confirm-title').textContent = 'Nộp bài?';
-        document.querySelector('#confirm-copy').textContent = remaining > 0 ?
+        const copy = remaining > 0 ?
           `Em còn ${remaining} câu chưa hoàn thành. Hệ thống sẽ chấm những đáp án em đã chọn.` :
           'Em đã hoàn thành tất cả các câu. Nộp bài để xem điểm và lời giải.';
-        document.querySelector('#confirm-ok').textContent = 'Nộp và xem điểm';
-        confirmAction = () => finish(Boolean(attempt.deadline && secondsLeft(attempt) === 0));
-        modal.returnValue = "";
-        modal.showModal();
+        confirm('Nộp bài?', copy, 'Nộp và xem điểm', () => finish(Boolean(attempt.deadline && secondsLeft(attempt) === 0)));
       }
 
       modal.addEventListener('close', () => {
@@ -1243,6 +1360,9 @@
         switch (action) {
           case 'home': home(); break;
           case 'history': showHistory(); break;
+          case 'manage': showManage(); break;
+          case 'delete-exams': removeSelectedExams(); break;
+          case 'restore-exam': restoreExam(Number(id)); break;
           case 'check': showCheck(id ? Number(id) : null); break;
           case 'check-question': previewCheckQuestion(Number(id), Number(index)); break;
           case 'category':
@@ -1291,6 +1411,17 @@
       });
 
       app.addEventListener('change', event => {
+        if (event.target.name === 'manage-exam') {
+          const id = Number(event.target.value);
+          if (event.target.checked) selectedExamIds.add(id);
+          else selectedExamIds.delete(id);
+          updateManageSelection();
+        }
+        if (event.target.id === 'manage-all') {
+          selectedExamIds.clear();
+          if (event.target.checked) listedExams().forEach(exam => selectedExamIds.add(exam.id));
+          updateManageSelection();
+        }
         if (event.target.id === 'check-exam') showCheck(Number(event.target.value) || null);
         if (event.target.id === 'check-question') previewCheckQuestion(Number(event.target.dataset.exam), Number(event.target.value));
         if (event.target.name === 'mode') app.querySelector('#time-options').hidden = event.target.value !== 'timed';
@@ -1299,6 +1430,7 @@
         if (event.target.id !== 'exam-setup') return;
         event.preventDefault();
         const form = new FormData(event.target);
+        if (removedExamIds().has(activeExam.id)) { setup(activeExam.id); return; }
         if (!checkExam(activeExam).some(item => item.level === 'error')) {
           start(activeExam, form.get('mode'), Number(form.get('minutes')));
         }
@@ -1316,6 +1448,11 @@
         if (!document.hidden) updateClock();
       });
       window.addEventListener('storage', event => {
+        if (event.key === storagePrefix + 'removed-exams') {
+          if (screen === 'home') home({anchor: location.hash === '#bo-de', top: false, focus: false});
+          if (screen === 'manage' && !modal.open) showManage('', false);
+          return;
+        }
         if (screen !== 'work' || event.key !== storagePrefix + 'draft:' + attempt.examId) return;
         const saved = draft(attempt.examId);
         if (saved?.id === attempt.id) {
@@ -1335,6 +1472,7 @@
       if (draftId && examsById.has(draftId) && draft(draftId)) resume(draftId);
       else if (savedResult) review(savedResult);
       else if (hash === '#lich-su') showHistory();
+      else if (hash === '#quan-ly-de') showManage();
       else if (/^#kiem-tra(?:-\d+)?$/.test(hash)) showCheck(Number(hash.split('-')[2]) || null);
       else home({anchor: hash === '#bo-de', focus: false});
     })();
