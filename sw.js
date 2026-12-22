@@ -1,5 +1,5 @@
 // Cho app mở được khi mất mạng. Trang và đề: ưu tiên bản mới trên mạng; thư viện: dùng bản đã lưu.
-const CACHE = 'on-tap-12-v2';
+const CACHE = 'on-tap-12-v3';
 const PAGES = ['./', 'de-them.js'];
 const ASSETS = ['mathjax/tex-mml-chtml.js', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/lexend-latin-wght-normal.woff2', 'fonts/lexend-vietnamese-wght-normal.woff2',
@@ -44,8 +44,9 @@ self.addEventListener('fetch', event => {
   const library = /\/(mathjax|icons|fonts)\//.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const key = request.mode === 'navigate' ? './' : request;
-    const saved = await cache.match(key, {ignoreSearch: request.mode === 'navigate'});
+    const page = request.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
+    const key = page ? './' : request;
+    const saved = await cache.match(key, {ignoreSearch: page});
     if (library && saved) return saved;
     try {
       const fresh = await fetch(request);

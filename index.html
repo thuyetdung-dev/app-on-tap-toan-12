@@ -472,12 +472,14 @@
     .nav-btn[aria-current] { background: #ece6ff; color: var(--accent-deep); font-weight: 600; }
 
     /* Đầu trang: vở ô ly với đồ thị kéo được */
-    .hero { --o: 24px; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: white; width: 100vw; margin: 0 calc(50% - 50vw); }
+    :root { --vw: 100vw; }
+    body { overflow-x: clip; }
+    .hero { --o: 24px; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: white; width: var(--vw); margin: 0 calc(50% - var(--vw) / 2); }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
       background-image: linear-gradient(#d3d6f2 1px, transparent 1px), linear-gradient(90deg, #d3d6f2 1px, transparent 1px), linear-gradient(#ecedf9 1px, transparent 1px), linear-gradient(90deg, #ecedf9 1px, transparent 1px);
       background-size: calc(4 * var(--o)) calc(4 * var(--o)), calc(4 * var(--o)) calc(4 * var(--o)), var(--o) var(--o), var(--o) var(--o);
       background-position: var(--gx, 0) var(--gy, 0);
-      mask-image: linear-gradient(90deg, transparent calc(var(--gx, 50vw) - 5 * var(--o)), black var(--gx, 50vw)); -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--gx, 50vw) - 5 * var(--o)), black var(--gx, 50vw)); }
+      mask-image: linear-gradient(90deg, transparent calc(var(--gx, calc(var(--vw) / 2)) - 5 * var(--o)), black var(--gx, calc(var(--vw) / 2))); -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--gx, calc(var(--vw) / 2)) - 5 * var(--o)), black var(--gx, calc(var(--vw) / 2))); }
     .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding-block: 40px 34px; }
     .hero h1 { font-size: clamp(33px, 4.5vw, 54px); line-height: 1.12; color: var(--accent-deep); margin: 0 0 18px; }
     .hero .lead { max-width: 40ch; margin: 0 0 26px; font-size: 18px; line-height: 1.6; color: var(--ink); }
@@ -680,7 +682,7 @@
       .nav-btn[aria-current] { background: none; }
       .nav-btn[aria-current] svg { fill: #ddd2ff; }
       body:has(#app[data-screen="work"]) .site-header { display: none; }
-      .hero { --o: calc((100vw - 32px) / 20); }
+      .hero { --o: calc((var(--vw) - 32px) / 20); }
       .hero .lead { font-size: 17px; }
       .hero-actions .btn { flex: 1 1 auto; }
       .shelf .tiles, .shelf:last-child .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -735,6 +737,14 @@
       #print-area .pkey { break-before: page; }
     }
   </style>
+  <script>
+    // Bề ngang thật của trang, không tính thanh cuộn (100vw tính cả thanh cuộn nên trang bị lệch).
+    (() => {
+      const root = document.documentElement;
+      const set = () => root.style.setProperty('--vw', root.clientWidth + 'px');
+      new ResizeObserver(set).observe(root); set();
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
