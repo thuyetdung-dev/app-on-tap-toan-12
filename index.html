@@ -1721,9 +1721,9 @@
         node.style.removeProperty('--fit');
         node.style.removeProperty('--figure');
         if (document.body.dataset.view !== 'computer') return;
-        const scale = textScales[textSizeIndex()];
-        // Màn hình cao thì chữ to hơn: khoảng 19px trên laptop, 23px trên màn hình lớn
-        const ideal = Math.round(2 * Math.min(23, Math.max(18, 12 + window.innerHeight / 88))) / 2 * scale;
+        const scale = textScales[textSizeIndex()] / textScales[1];  // so với cỡ chữ mặc định
+        // Màn hình cao thì chữ to hơn: khoảng 20px trên laptop, 24px trên màn hình lớn
+        const ideal = Math.round(2 * Math.min(24, Math.max(19, 13 + window.innerHeight / 88))) / 2 * scale;
         node.style.setProperty('--fit', ideal);
         if (screen !== 'work') return;
         const ask = node.querySelector('.q-ask');
