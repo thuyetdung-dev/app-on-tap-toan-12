@@ -52,3 +52,7 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 4. Dán địa chỉ có đuôi `/exec` vào `cau-hinh.js`.
 
 Điểm chỉ được gửi khi học sinh đánh dấu đồng ý trước khi làm bài. Link điền sẵn lớp: `?lop=12A05`.
+
+## Đề đổi số
+
+`doi-so.js` chứa 22 câu mẫu theo cú pháp của Xưởng Đề Đổi Số. Mỗi lần bấm **Tạo đề mới**, app sinh một đề 12 - 4 - 6 với số mới và tự tính lại đáp án, lời giải. Câu sai trong đề đổi số được luyện lại với số khác.

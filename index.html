@@ -508,6 +508,10 @@
     .tiles { display: grid; gap: 12px; }
     .shelf:last-child .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .shelves:has(.shelf:only-child) { grid-template-columns: minmax(0, 1fr); }
+    .renew { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-top: 34px; padding: 20px 22px; background: #fff; border: 1px solid #cfc9ea; border-left: 6px solid var(--mark); border-radius: 10px; }
+    .renew h2 { margin: 0 0 4px; font-size: 22px; }
+    .renew p { margin: 0; color: var(--muted); max-width: 62ch; line-height: 1.55; }
+    .renew .tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .tile { display: grid; gap: 12px; align-content: space-between; min-height: 132px; padding: 16px; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid #cfc9ea; border-radius: 10px; }
     .tile:hover { border-color: var(--accent); background: #fbfaff; }
     .tile:active { background: #f1edff; }
@@ -691,6 +695,8 @@
       .shelf:first-child .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .shelf:first-child .tile-name { font-size: 17px; }
       .tile { min-height: 118px; padding: 13px; }
+      .renew { grid-template-columns: minmax(0, 1fr); margin-top: 26px; padding: 16px; }
+      .renew .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .shelf:first-child .ticks { flex-wrap: wrap; }
       .shelf:first-child .ticks i { flex: 0 0 5px; }
       .result-summary { grid-template-columns: minmax(0, 1fr); justify-items: start; }
@@ -891,6 +897,7 @@
   </script>
   <script src="de-them.js"></script>
   <script src="cau-hinh.js"></script>
+  <script src="doi-so.js"></script>
   <script>
     (() => {
       'use strict';
@@ -980,6 +987,26 @@
       function removedExamIds() {
         const saved = read('removed-exams', []);
         return new Set(Array.isArray(saved) ? saved : []);
+      }
+
+      // ---------- đề đổi số ----------
+      // Mỗi đề đã bắt đầu làm được giữ trên máy để xem lại và đưa vào sổ câu sai; giữ 12 đề gần nhất.
+      const generatedExams = () => (read('doi-so') || []).filter(exam => exam?.doiSo && exam.questions?.length === 22);
+      const loadGenerated = () => generatedExams().forEach(exam => examsById.set(exam.id, exam));
+
+      function newGenerated() {
+        let id;
+        do { id = 700000 + 1000 + Math.floor(Math.random() * 9000); } while (examsById.has(id));
+        const exam = window.DoiSo?.de(id);
+        if (!exam) return;
+        examsById.set(id, exam);
+        setup(id);
+      }
+
+      function keepGenerated(exam) {
+        const kept = generatedExams().filter(item => item.id !== exam.id);
+        write('doi-so', [exam, ...kept].slice(0, 12));
+        kept.slice(11).forEach(item => { examsById.delete(item.id); write('draft:' + item.id, null); });
       }
 
       function listedExams() {
@@ -1078,7 +1105,7 @@
       }
 
       function latestDraft() {
-        return listedExams().map(exam => draft(exam.id)).filter(Boolean)
+        return [...listedExams(), ...generatedExams()].map(exam => draft(exam.id)).filter(Boolean)
           .sort((a, b) => b.startedAt - a.startedAt)[0];
       }
 
@@ -1266,6 +1293,7 @@
         const listed = listedExams();
         const history = results();
         const wrongCount = wrongPool().length;
+        const generated = generatedExams().slice(0, 4);
         const best = new Map();
         for (const item of history) {
           const score = grade(examsById.get(item.examId), item.answers).total;
@@ -1301,6 +1329,10 @@
               ${history.length || saved ? '' : `<p class="hero-note">Miễn phí, không cần đăng ký. ${collectUrl ? 'Bài làm lưu trên máy của em; điểm chỉ gửi cho thầy khi em đồng ý.' : 'Bài làm chỉ lưu trên máy của em.'}</p>`}</div>
             ${graphHtml()}</div></section>
           ${notice()}
+          ${window.DoiSo ? `<section class="renew" aria-labelledby="renew-title"><div><h2 id="renew-title">Đề đổi số</h2>
+            <p>Cùng dạng, mỗi lần một bộ số mới. Câu sai được luyện lại với số khác, nên phải hiểu cách làm mới đúng.</p></div>
+            <button class="btn primary" data-action="new-numbers">Tạo đề mới</button>
+            ${generated.length ? `<div class="tiles">${generated.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div>` : ''}</section>` : ''}
           <div class="shelves" id="bo-de">${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
           ${listed.length ? '' : '<p class="panel muted">Danh sách đề đang trống. Mở mục Cho thầy cô, vào Quản lý đề để khôi phục.</p>'}`, {top, focus});
         startGraph();
@@ -1538,7 +1570,7 @@
         const data = grade(activeExam, result.answers);
         const numbers = test => data.detail.flatMap((item, i) => test(item) ? [i + 1] : []);
         write('outbox', [...(read('outbox') || []), {
-          id: result.id, ten: result.student.name, lop: result.student.cls, de: shortTitle(activeExam), thi: result.mode === 'timed',
+          id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.doiSo ? 'Đề đổi số' : shortTitle(activeExam), thi: result.mode === 'timed',
           diem: data.total, p1: data.per[0], p2: data.per[1], p3: data.per[2],
           phut: Math.max(1, Math.round((result.finishedAt - result.startedAt) / 60000)),
           sai: numbers(item => item.attempted && !item.correct), trong: numbers(item => !item.attempted)
@@ -1607,6 +1639,7 @@
           resume(exam.id);
           return;
         }
+        if (exam.doiSo) keepGenerated(exam);
         const now = Date.now();
         attempt = {
           id: crypto.randomUUID?.() || String(now) + '-' + Math.random().toString(36).slice(2),
@@ -2044,6 +2077,7 @@
             <div class="meter"><div style="width:${Math.round(data.per[i] / limits[i] * 100)}%"></div></div></div>`).join('')}</div>
           <div class="actions"><button class="btn primary" data-action="card" data-id="${esc(result.id)}">${collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
           ${wrongHere.length ? `<button class="btn secondary" data-action="drill" data-id="${activeExam.id}">Luyện lại ${Math.min(DRILL_SIZE, wrongHere.length)} câu sai</button>` : ''}
+          ${activeExam.doiSo ? '<button class="btn secondary" data-action="new-numbers">Tạo đề số khác</button>' : ''}
           <button class="btn secondary" data-action="setup" data-id="${activeExam.id}">Làm lại đề</button>
           <button class="btn secondary" data-action="home">Chọn đề khác</button></div>
           ${notice()}
@@ -2557,7 +2591,12 @@
           examsById.get(a.examId).questions[a.index].part - examsById.get(b.examId).questions[b.index].part);
         drillExam = {
           id: examId ?? 0, title: 'Luyện lại câu sai', refs, scope: examId,
-          questions: refs.map(ref => ({...examsById.get(ref.examId).questions[ref.index], source: `${shortTitle(examsById.get(ref.examId))}, câu ${ref.index + 1}`}))
+          questions: refs.map(ref => {
+            const exam = examsById.get(ref.examId);
+            const old = exam.questions[ref.index];
+            const other = exam.doiSo ? window.DoiSo?.cau(old.mau) : null;  // câu đổi số: luyện lại cùng dạng với số khác
+            return {...old, ...other, source: `${shortTitle(exam)}, câu ${ref.index + 1}${other ? ', số mới' : ''}`};
+          })
         };
         clearTimer();
         activeExam = drillExam;
@@ -3004,6 +3043,7 @@
             break;
           case 'setup': setup(Number(id)); break;
           case 'resume': resume(Number(id)); break;
+          case 'new-numbers': newGenerated(); break;
           case 'submit': confirmSubmit(); break;
           case 'question': changeQuestion(Number(index)); break;
           case 'mark': {
@@ -3115,6 +3155,7 @@
       sendResults();
       if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
+      loadGenerated();
       const hash = location.hash;
       const draftId = Number(hash.match(/^#bai-(\d+)$/)?.[1]);
       const savedResult = hash.startsWith('#ket-qua-') ? results().find(item => item.id === hash.slice(9)) : null;
