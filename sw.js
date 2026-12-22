@@ -1,5 +1,5 @@
 // Cho app mở được khi mất mạng. Trang và đề: ưu tiên bản mới trên mạng; thư viện: dùng bản đã lưu.
-const CACHE = 'on-tap-12-v7';
+const CACHE = 'on-tap-12-v8';
 const PAGES = ['./', 'de-them.js', 'cau-hinh.js', 'doi-so.js'];
 const ASSETS = ['mathjax/tex-mml-chtml.js', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/lexend-latin-wght-normal.woff2', 'fonts/lexend-vietnamese-wght-normal.woff2',

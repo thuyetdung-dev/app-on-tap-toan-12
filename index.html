@@ -512,6 +512,14 @@
     .renew h2 { margin: 0 0 4px; font-size: 22px; }
     .renew p { margin: 0; color: var(--muted); max-width: 62ch; line-height: 1.55; }
     .renew-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .renew-chapters { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid #e3dff3; }
+    .renew-chapters h3 { margin: 0 0 10px; font-size: 17px; }
+    .renew-chapters h3 span { margin-left: 6px; color: var(--muted); font-size: 14px; font-weight: 400; }
+    .renew-chapters > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .renew-chapters button { display: grid; gap: 2px; min-height: 58px; padding: 9px 14px; text-align: left; font: inherit; color: inherit; background: #f7f5fe; border: 1px solid #cfc9ea; border-radius: 8px; cursor: pointer; }
+    .renew-chapters button:hover { border-color: #5a2cc4; }
+    .renew-chapters button strong { color: #321176; }
+    .renew-chapters button span { color: var(--muted); font-size: 14px; line-height: 1.35; }
     .renew .tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .tile { display: grid; gap: 12px; align-content: space-between; min-height: 132px; padding: 16px; text-align: left; color: var(--ink); background: var(--surface); border: 1px solid #cfc9ea; border-radius: 10px; }
     .tile:hover { border-color: var(--accent); background: #fbfaff; }
@@ -697,6 +705,7 @@
       .shelf:first-child .tile-name { font-size: 17px; }
       .tile { min-height: 118px; padding: 13px; }
       .renew { grid-template-columns: minmax(0, 1fr); margin-top: 26px; padding: 16px; }
+      .renew-chapters > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .renew .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .shelf:first-child .ticks { flex-wrap: wrap; }
       .shelf:first-child .ticks i { flex: 0 0 5px; }
@@ -991,13 +1000,15 @@
       }
 
       // ---------- đề đổi số ----------
-      // Mỗi đề đã bắt đầu làm được giữ trên máy để xem lại và đưa vào sổ câu sai; giữ 12 đề gần nhất.
-      const generatedExams = () => (read('doi-so') || []).filter(exam => exam?.doiSo && exam.questions?.length === 22);
+      const CHAPTERS = [['I', 'Đạo hàm, khảo sát hàm số'], ['II', 'Vectơ trong không gian'], ['III', 'Mẫu số liệu ghép nhóm'],
+        ['IV', 'Nguyên hàm, tích phân'], ['V', 'Tọa độ trong không gian'], ['VI', 'Xác suất có điều kiện']];
+      // Mỗi đề đã bắt đầu làm được giữ trên máy để xem lại và đưa vào sổ câu sai; giữ 20 đề gần nhất.
+      const generatedExams = () => (read('doi-so') || []).filter(exam => exam?.doiSo && exam.questions?.length);
       const loadGenerated = () => generatedExams().forEach(exam => examsById.set(exam.id, exam));
 
       function newGenerated(ky) {
         let id;
-        do { id = (Number(ky) === 2 ? 710000 : 700000) + 1000 + Math.floor(Math.random() * 9000); } while (examsById.has(id));
+        do { id = 700000 + ((Number(ky) || 1) - 1) * 10000 + 1000 + Math.floor(Math.random() * 9000); } while (examsById.has(id));
         const exam = window.DoiSo?.de(id);
         if (!exam) return;
         examsById.set(id, exam);
@@ -1006,8 +1017,8 @@
 
       function keepGenerated(exam) {
         const kept = generatedExams().filter(item => item.id !== exam.id);
-        write('doi-so', [exam, ...kept].slice(0, 12));
-        kept.slice(11).forEach(item => { examsById.delete(item.id); write('draft:' + item.id, null); });
+        write('doi-so', [exam, ...kept].slice(0, 20));
+        kept.slice(19).forEach(item => { examsById.delete(item.id); write('draft:' + item.id, null); });
       }
 
       function listedExams() {
@@ -1333,6 +1344,8 @@
           ${window.DoiSo ? `<section class="renew" aria-labelledby="renew-title"><div><h2 id="renew-title">Đề đổi số</h2>
             <p>Cùng dạng, mỗi lần một bộ số mới. Câu sai được luyện lại với số khác, nên phải hiểu cách làm mới đúng.</p></div>
             <div class="renew-actions"><button class="btn primary" data-action="new-numbers" data-ky="1">Tạo đề học kỳ 1</button><button class="btn primary" data-action="new-numbers" data-ky="2">Tạo đề học kỳ 2</button></div>
+            <div class="renew-chapters"><h3>Theo chương <span>17 câu, 45 phút</span></h3><div>${CHAPTERS.map(([roman, name], i) =>
+              `<button data-action="new-numbers" data-ky="${i + 3}"><strong>Chương ${roman}</strong><span>${name}</span></button>`).join('')}</div></div>
             ${generated.length ? `<div class="tiles">${generated.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div>` : ''}</section>` : ''}
           <div class="shelves" id="bo-de">${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
           ${listed.length ? '' : '<p class="panel muted">Danh sách đề đang trống. Mở mục Cho thầy cô, vào Quản lý đề để khôi phục.</p>'}`, {top, focus});
@@ -1516,7 +1529,7 @@
           <button class="back" data-action="home">‹ Bộ đề</button>
           <section class="panel">
             <h1>${esc(shortTitle(activeExam))}</h1>
-            <p class="muted">${esc(shelfTitle(activeExam))}. Đề có 22 câu, chấm theo thang điểm 10.</p>
+            <p class="muted">${esc(shelfTitle(activeExam))}. ${activeExam.heSo ? 'Mỗi câu trắc nghiệm 0,25 điểm, câu đúng/sai tối đa 2 điểm, câu trả lời ngắn 1 điểm.' : 'Đề có 22 câu, chấm theo thang điểm 10.'}</p>
             <form id="exam-setup">
               <fieldset><legend>Học sinh</legend><div class="student-fields">
                 <label>Họ và tên<input name="student" autocomplete="name" maxlength="50" required value="${esc(student().name)}"></label>
@@ -1537,7 +1550,7 @@
               </div></fieldset>` : ''}
               <fieldset id="time-options" hidden><legend>Thời gian làm bài</legend>
                 <div class="choices time-choices">${[45, 60, 90].map(minutes =>
-                  `<label class="choice"><input type="radio" name="minutes" value="${minutes}"${minutes === 90 ? ' checked' : ''}><strong>${minutes} phút</strong></label>`).join('')}</div>
+                  `<label class="choice"><input type="radio" name="minutes" value="${minutes}"${minutes === (activeExam.phut || 90) ? ' checked' : ''}><strong>${minutes} phút</strong></label>`).join('')}</div>
                 <p class="solution-hint">Hết giờ, hệ thống chấm các đáp án đã lưu.</p>
               </fieldset>
               ${notice()}
@@ -1571,7 +1584,7 @@
         const data = grade(activeExam, result.answers);
         const numbers = test => data.detail.flatMap((item, i) => test(item) ? [i + 1] : []);
         write('outbox', [...(read('outbox') || []), {
-          id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.doiSo ? (activeExam.ky === 2 ? 'Đề đổi số HK2' : 'Đề đổi số') : shortTitle(activeExam), thi: result.mode === 'timed',
+          id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.doiSo ? (activeExam.ky > 2 ? 'Đề đổi số ' + activeExam.title.match(/Chương [IV]+/)[0] : activeExam.ky === 2 ? 'Đề đổi số HK2' : 'Đề đổi số') : shortTitle(activeExam), thi: result.mode === 'timed',
           diem: data.total, p1: data.per[0], p2: data.per[1], p3: data.per[2],
           phut: Math.max(1, Math.round((result.finishedAt - result.startedAt) / 60000)),
           sai: numbers(item => item.attempted && !item.correct), trong: numbers(item => !item.attempted)
@@ -1612,6 +1625,7 @@
 
       function grade(exam, answers) {
         const per = [0, 0, 0];
+        const scale = exam.heSo || 1;
         const detail = exam.questions.map((question, index) => {
           const value = answers[index];
           let points = 0;
@@ -1623,10 +1637,10 @@
           } else if (question.part === 2) {
             rightCount = question.ans.filter((expected, i) => value?.[i] === expected).length;
             correct = rightCount === 4;
-            points = tfPoints[rightCount];
+            points = tfPoints[rightCount] * scale;
           } else {
             correct = answered(question, value) && Number(value.replace(',', '.')) === Number(question.ans.replace(',', '.'));
-            points = correct ? .5 : 0;
+            points = correct ? .5 * scale : 0;
           }
           per[question.part - 1] += points;
           return {points, rightCount, correct, complete: answered(question, value), attempted: attempted(question, value)};
@@ -2078,7 +2092,7 @@
             <div class="meter"><div style="width:${Math.round(data.per[i] / limits[i] * 100)}%"></div></div></div>`).join('')}</div>
           <div class="actions"><button class="btn primary" data-action="card" data-id="${esc(result.id)}">${collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
           ${wrongHere.length ? `<button class="btn secondary" data-action="drill" data-id="${activeExam.id}">Luyện lại ${Math.min(DRILL_SIZE, wrongHere.length)} câu sai</button>` : ''}
-          ${activeExam.doiSo ? '<button class="btn secondary" data-action="new-numbers" data-ky="${activeExam.ky || 1}">Tạo đề số khác</button>' : ''}
+          ${activeExam.doiSo ? `<button class="btn secondary" data-action="new-numbers" data-ky="${activeExam.ky || 1}">Tạo đề số khác</button>` : ''}
           <button class="btn secondary" data-action="setup" data-id="${activeExam.id}">Làm lại đề</button>
           <button class="btn secondary" data-action="home">Chọn đề khác</button></div>
           ${notice()}
@@ -2352,7 +2366,8 @@
         const questions = Array.isArray(exam.questions) ? exam.questions : [];
         const counts = [0, 0, 0];
         const reportExam = (level, message) => issues.push({level, message, index: null});
-        if (questions.length !== 22) reportExam('error', 'Đề cần đủ 22 câu.');
+        const needed = exam.heSo ? 17 : 22;
+        if (questions.length !== needed) reportExam('error', `Đề cần đủ ${needed} câu.`);
 
         questions.forEach((question, index) => {
           const report = (level, message) => issues.push({level, message, index});
@@ -2418,7 +2433,7 @@
           });
         });
         counts.forEach((count, i) => {
-          if (count !== expectedCounts[i]) reportExam('error', `Phần ${roman[i]} có ${count} câu, cần ${expectedCounts[i]} câu.`);
+          if (count !== (exam.heSo ? [12, 2, 3] : expectedCounts)[i]) reportExam('error', `Phần ${roman[i]} có ${count} câu, cần ${(exam.heSo ? [12, 2, 3] : expectedCounts)[i]} câu.`);
         });
         return issues;
       }
@@ -2787,7 +2802,7 @@
           return `<div class="pq"><div class="pq-body"><b>Câu ${index + 1}.</b> ${questionText(question)}${answer}</div>${lines ? '<div class="pline"></div>'.repeat(count) : ''}</div>`;
         };
         const keyText = question => question.part === 1 ? letters[question.ans] : question.part === 2 ? question.ans.map(value => value ? 'Đ' : 'S').join('') : question.ans;
-        printArea.innerHTML = `<h1>${esc(exam.title)}</h1><p class="print-sub">Môn Toán 12 · 22 câu<br>Họ và tên: ……………………………………………… Lớp: …………… Điểm: ……………</p>
+        printArea.innerHTML = `<h1>${esc(exam.title)}</h1><p class="print-sub">Môn Toán 12 · ${exam.questions.length} câu${exam.phut ? ` · ${exam.phut} phút` : ''}<br>Họ và tên: ……………………………………………… Lớp: …………… Điểm: ……………</p>
           ${parts.map((part, i) => `<h2>Phần ${roman[i]}. ${part}</h2>${exam.questions.map((question, index) => question.part === i + 1 ? questionHtml(question, index) : '').join('')}`).join('')}
           ${key ? `<div class="pkey"><h2>Đáp án</h2>${parts.map((part, i) => `<p><b>Phần ${roman[i]}.</b> ${exam.questions.map((question, index) => question.part === i + 1 ? `${index + 1}. ${esc(keyText(question))}` : '').filter(Boolean).join(' &nbsp;&nbsp; ')}</p>`).join('')}</div>` : ''}`;
         // MathJax cần đo chữ nên vùng in phải hiện trong lúc dựng công thức
