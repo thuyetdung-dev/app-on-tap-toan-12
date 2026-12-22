@@ -55,9 +55,10 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 
 ## Đề đổi số
 
-`doi-so.js` chứa 102 câu mẫu theo cú pháp của Xưởng Đề Đổi Số. Mỗi lần bấm nút, app sinh một đề với số mới và tự tính lại đáp án, lời giải:
+`doi-so.js` chứa 119 câu mẫu theo cú pháp của Xưởng Đề Đổi Số. Mỗi lần bấm nút, app sinh một đề với số mới và tự tính lại đáp án, lời giải:
 
 - Học kỳ 1, học kỳ 2: 12 - 4 - 6, 22 câu, 90 phút.
 - Chương I đến VI: 12 - 2 - 3, 17 câu, 45 phút. Điểm từng phần vẫn là 3 - 4 - 3: trắc nghiệm 0,25 điểm/câu, đúng/sai tối đa 2 điểm/câu, trả lời ngắn 1 điểm/câu.
+- Chương IV: mỗi vị trí có hai dạng, mỗi đề bốc ngẫu nhiên một dạng.
 
 Câu sai trong đề đổi số được luyện lại với số khác.

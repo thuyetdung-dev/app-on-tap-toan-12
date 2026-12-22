@@ -1795,17 +1795,201 @@ Có hai chiếc hộp, hộp I có $\tinh{a}$ quả bóng đỏ và $\tinh{b}$ q
 \pa
 \pa
 \pa Quả lấy ra là quả được chuyển sang và có màu đỏ: $P_1=\dfrac{1}{\tinh{c+d+1}}\cdot\dfrac{\tinh{a}}{\tinh{a+b}}$.<br/>Quả lấy ra là quả có sẵn của hộp II và có màu đỏ: $P_2=\dfrac{\tinh{c}}{\tinh{c+d+1}}$.<br/>Xác suất cần tìm là $\dfrac{P_1}{P_1+P_2}=\dfrac{\tinh{a}}{\tinh{a}+\tinh{a+b}\cdot\tinh{c}}=\dfrac{\tinh{a}}{\tinh{a+(a+b)*c}}\approx\tinh{pRound(r,2)}$.
+\cau
+\bien{k=2..5}
+\bien{a=2..7|?<>k}
+Trên $\mathbb{R}$, hàm số $F(x)=\tinh{a}\sin\tinh{k}x$ là một nguyên hàm của hàm số nào dưới đây?
+\pa $f(x)=\tinh{a*k}\cos\tinh{k}x$
+\pa $f(x)=-\tinh{a*k}\cos\tinh{k}x$
+\pa $f(x)=\tinh{a}\cos\tinh{k}x$
+\pa $f(x)=\tinh{pPhanSo(a,k)}\cos\tinh{k}x$
+\pa $F(x)$ là một nguyên hàm của $f(x)$ khi $F'(x)=f(x)$.<br/>$F'(x)=\tinh{a}\cdot\tinh{k}\cos\tinh{k}x=\tinh{a*k}\cos\tinh{k}x$.
+\cau
+\bien{a=-3..3|?<>0}
+\bien{b=-5..5|?<>0}
+\bien{c=-9..9|?<>0}
+Tìm $\displaystyle\int(\tinh{3*a}x^2\tinh{pHeSoXSign(2*b,'x')}\tinh{pHeSoSign(c)})\,dx$.
+\pa $\tinh{pHeSoX(a,'x^3')}\tinh{pHeSoXSign(b,'x^2')}\tinh{pHeSoXSign(c,'x')}+C$
+\pa $\tinh{6*a}x\tinh{pHeSoSign(2*b)}+C$
+\pa $\tinh{3*a}x^3\tinh{pHeSoXSign(2*b,'x^2')}\tinh{pHeSoXSign(c,'x')}+C$
+\pa $\tinh{pHeSoX(a,'x^3')}\tinh{pHeSoXSign(b,'x^2')}\tinh{pHeSoSign(c)}+C$
+\pa Lấy nguyên hàm từng hạng tử: $\tinh{3*a}\cdot\dfrac{x^3}{3}\tinh{pHeSoXSign(2*b,'')}\cdot\dfrac{x^2}{2}\tinh{pHeSoXSign(c,'x')}+C=\tinh{pHeSoX(a,'x^3')}\tinh{pHeSoXSign(b,'x^2')}\tinh{pHeSoXSign(c,'x')}+C$.
+\cau
+\bien{a=-3..3|?<>0}
+\bien{b=-7..7|?<>0}
+\bien{c=-9..9|?<>0}
+Cho hàm số $f(x)=\tinh{pHeSoX(a,'x^4')}\tinh{pHeSoXSign(b,'x')}\tinh{pHeSoSign(c)}$. Khi đó $\displaystyle\int f'(x)\,dx$ bằng
+\pa $\tinh{pHeSoX(a,'x^4')}\tinh{pHeSoXSign(b,'x')}+C$
+\pa $\tinh{4*a}x^3\tinh{pHeSoSign(b)}+C$
+\pa $\tinh{pPhanSoX(a,5,'x^5')}\tinh{pPhanSoXSign(b,2,'x^2')}\tinh{pHeSoXSign(c,'x')}+C$
+\pa $\tinh{12*a}x^2+C$
+\pa $f(x)$ là một nguyên hàm của $f'(x)$ nên $\displaystyle\int f'(x)\,dx=f(x)+C$. Số $\tinh{c}$ gộp vào hằng số $C$, vậy kết quả là $\tinh{pHeSoX(a,'x^4')}\tinh{pHeSoXSign(b,'x')}+C$.
+\cau
+\bien{m=-4..4|?<>0}
+\bien{b=2..9}
+Họ tất cả các nguyên hàm của hàm số $f(x)=x^2\tinh{pHeSoXSign(2*m,'x')}+\dfrac{\tinh{b}}{x}$ (với $x\ne 0$) là
+\pa $\dfrac{x^3}{3}\tinh{pHeSoXSign(m,'x^2')}+\tinh{b}\ln|x|+C$
+\pa $\dfrac{x^3}{3}\tinh{pHeSoXSign(2*m,'x^2')}+\tinh{b}\ln|x|+C$
+\pa $\dfrac{x^3}{3}\tinh{pHeSoXSign(m,'x^2')}-\dfrac{\tinh{b}}{x^2}+C$
+\pa $\dfrac{x^3}{3}\tinh{pHeSoXSign(-m,'x^2')}+\tinh{b}\ln|x|+C$
+\pa $\displaystyle\int x^2\,dx=\dfrac{x^3}{3}$; $\displaystyle\int\tinh{2*m}x\,dx=\tinh{pHeSoX(m,'x^2')}$; $\displaystyle\int\dfrac{\tinh{b}}{x}\,dx=\tinh{b}\ln|x|$ (chưa ghi hằng số). Cộng lại được kết quả.
+\cau
+\bien{k=2..9}
+Họ tất cả các nguyên hàm của hàm số $f(x)=e^{\tinh{k}x}$ là
+\pa $\dfrac{1}{\tinh{k}}e^{\tinh{k}x}+C$
+\pa $e^{\tinh{k}x}+C$
+\pa $\tinh{k}e^{\tinh{k}x}+C$
+\pa $\tinh{k}xe^{\tinh{k}x}+C$
+\pa Vì $\left(e^{\tinh{k}x}\right)'=\tinh{k}e^{\tinh{k}x}$ nên $\displaystyle\int e^{\tinh{k}x}\,dx=\dfrac{1}{\tinh{k}}e^{\tinh{k}x}+C$.
+\cau
+\bien{a=-3..2}
+\bien{b=a+2..a+6}
+\bien{k=-9..9|?<>0 and ?<>b-a and ?<>a-b}
+Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$, $F(x)$ là một nguyên hàm của $f(x)$ thỏa mãn $F(\tinh{b})=F(\tinh{a})\tinh{pHeSoSign(k)}$. Giá trị của $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx$ bằng
+\pa $\tinh{k}$
+\pa $\tinh{-k}$
+\pa $\tinh{b-a}$
+\pa $\tinh{k*(b-a)}$
+\pa $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx=F(\tinh{b})-F(\tinh{a})=\tinh{k}$.
+\cau
+\bien{a=-1..2}
+\bien{b=a+1..a+4}
+\bien{m=1..3}
+\bien{n=2..4}
+\bien{p=-6..8|?<>0}
+\bien{q=-6..8|?<>0 and ?<>p and m*?-n*p<>m*p-n*? and ?+p<>0}
+\bien{h=0|m*p-n*q<>p-q and m*p+n*q<>p-q and m*q-n*p<>p-q and m*q-n*p<>m*p+n*q}
+Cho $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx=\tinh{p}$ và $\displaystyle\int_{\tinh{a}}^{\tinh{b}}g(x)\,dx=\tinh{q}$. Khi đó $\displaystyle\int_{\tinh{a}}^{\tinh{b}}\left[\tinh{pHeSoX(m,'f(x)')}-\tinh{n}g(x)\right]dx$ bằng
+\pa $\tinh{m*p-n*q}$
+\pa $\tinh{m*p+n*q}$
+\pa $\tinh{p-q}$
+\pa $\tinh{m*q-n*p}$
+\pa Tích phân của hiệu bằng hiệu các tích phân, hệ số đưa ra ngoài: $\tinh{m}\cdot\tinh{if(p<0,'('+p+')',p)}-\tinh{n}\cdot\tinh{if(q<0,'('+q+')',q)}=\tinh{m*p-n*q}$.
+\cau
+\bien{p=1..2}
+\bien{q=p+1..p+2}
+\bien{k=1..3}
+\bien{n=q^3-p^3}
+Tích phân $\displaystyle\int_{\tinh{p^2}}^{\tinh{q^2}}\tinh{3*k}\sqrt{x}\,dx$ bằng
+\pa $\tinh{2*k*n}$
+\pa $\tinh{3*k*n}$
+\pa $\tinh{k*n}$
+\pa $\tinh{3*k*(q-p)}$
+\pa $\displaystyle\int\sqrt{x}\,dx=\dfrac{2}{3}x\sqrt{x}+C$.<br/>$\displaystyle\int_{\tinh{p^2}}^{\tinh{q^2}}\tinh{3*k}\sqrt{x}\,dx=\left.\tinh{2*k}x\sqrt{x}\right|_{\tinh{p^2}}^{\tinh{q^2}}=\tinh{2*k}(\tinh{q^3}-\tinh{p^3})=\tinh{2*k*n}$.
+\cau
+\bien{a=1;3;5;7}
+\bien{b=(a+1)/2..(a+1)/2+3|?<>a}
+\bien{n=a^2+(2*b-a)^2}
+Tích phân $\displaystyle\int_0^{\tinh{b}}|2x-\tinh{a}|\,dx$ bằng
+\pa $\tinh{pPhanSo(n,4)}$
+\pa $\tinh{b^2-a*b}$
+\pa $\tinh{pPhanSo((2*b-a)^2,4)}$
+\pa $\tinh{pPhanSo(n,2)}$
+\pa $2x-\tinh{a}=0\Leftrightarrow x=\dfrac{\tinh{a}}{2}\in[0;\tinh{b}]$ nên tách tích phân:<br/>$\displaystyle\int_0^{\frac{\tinh{a}}{2}}(\tinh{a}-2x)\,dx+\int_{\frac{\tinh{a}}{2}}^{\tinh{b}}(2x-\tinh{a})\,dx=\dfrac{\tinh{a^2}}{4}+\dfrac{\tinh{(2*b-a)^2}}{4}=\tinh{pPhanSo(n,4)}$.
+\cau
+\bien{a=1..6}
+\bien{b=1-a..5|?<>0}
+Gọi $(H)$ là hình phẳng giới hạn bởi đồ thị hàm số $y=\sqrt{x+\tinh{a}}$, trục hoành và hai đường thẳng $x=\tinh{-a}$, $x=\tinh{b}$. Thể tích $V$ của khối tròn xoay tạo thành khi quay $(H)$ quanh trục $Ox$ được tính bởi công thức nào?
+\pa $V=\pi\displaystyle\int_{\tinh{-a}}^{\tinh{b}}(x+\tinh{a})\,dx$
+\pa $V=\pi\displaystyle\int_{\tinh{-a}}^{\tinh{b}}\sqrt{x+\tinh{a}}\,dx$
+\pa $V=\pi^2\displaystyle\int_{\tinh{-a}}^{\tinh{b}}(x+\tinh{a})\,dx$
+\pa $V=\displaystyle\int_{\tinh{-a}}^{\tinh{b}}(x+\tinh{a})\,dx$
+\pa $V=\pi\displaystyle\int_{\tinh{-a}}^{\tinh{b}}y^2\,dx=\pi\int_{\tinh{-a}}^{\tinh{b}}\left(\sqrt{x+\tinh{a}}\right)^2dx=\pi\int_{\tinh{-a}}^{\tinh{b}}(x+\tinh{a})\,dx$.
+\cau
+\bien{k=1..5}
+\bien{h=k+1..k+4}
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^3\tinh{pHeSoXSign(-k^2,'x')}$, trục hoành và hai đường thẳng $x=0$, $x=\tinh{h}$ bằng
+\pa $\displaystyle\int_0^{\tinh{h}}\left|x^3\tinh{pHeSoXSign(-k^2,'x')}\right|dx$
+\pa $\pi\displaystyle\int_0^{\tinh{h}}\left|x^3\tinh{pHeSoXSign(-k^2,'x')}\right|dx$
+\pa $\displaystyle\int_0^{\tinh{h}}\left(x^3\tinh{pHeSoXSign(-k^2,'x')}\right)dx$
+\pa $\pi\displaystyle\int_0^{\tinh{h}}\left(x^3\tinh{pHeSoXSign(-k^2,'x')}\right)^2dx$
+\pa Diện tích là $S=\displaystyle\int_0^{\tinh{h}}|y|\,dx$. Không bỏ dấu giá trị tuyệt đối được vì $x^3\tinh{pHeSoXSign(-k^2,'x')}$ đổi dấu tại $x=\tinh{k}\in(0;\tinh{h})$.
+\cau
+\bien{n=3..8}
+\bien{b=1..6|?<>n}
+Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=\dfrac{x\tinh{pHeSoSign(b-n)}}{x+\tinh{b}}$, trục hoành và hai đường thẳng $x=\tinh{1-b}$, $x=\tinh{n-b}$ bằng
+\pa $\tinh{n}\ln\tinh{n}-\tinh{n-1}$
+\pa $\tinh{n-1}-\tinh{n}\ln\tinh{n}$
+\pa $\tinh{n}\ln\tinh{n}$
+\pa $\tinh{n+1}\ln\tinh{n}-\tinh{n}$
+\pa $y=1-\dfrac{\tinh{n}}{x+\tinh{b}}\le 0$ trên $[\tinh{1-b};\tinh{n-b}]$.<br/>$S=\displaystyle\int_{\tinh{1-b}}^{\tinh{n-b}}\left(\dfrac{\tinh{n}}{x+\tinh{b}}-1\right)dx=\left.\left(\tinh{n}\ln|x+\tinh{b}|-x\right)\right|_{\tinh{1-b}}^{\tinh{n-b}}=\tinh{n}\ln\tinh{n}-\tinh{n-1}$.
+\cau
+\bien{(v;a)={(10,2),(10,4),(10,5),(15,3),(15,5),(20,4),(20,5),(20,8),(20,10)}}
+\bien{s=v^2/(2*a)}
+\bien{w=-6..6|?<>0}
+\bien{d=Floor(v+s)+w}
+Một ô tô đang chạy với tốc độ $\tinh{v*3.6}$ km/h thì người lái phát hiện chướng ngại vật trên đường cách đó $\tinh{d}$ m. Người lái phản ứng mất $1$ giây (xe vẫn giữ nguyên tốc độ) rồi đạp phanh khẩn cấp. Từ lúc đạp phanh, ô tô chuyển động chậm dần đều với vận tốc $v(t)=-\tinh{a}t+\tinh{v}$ (m/s), $t$ tính bằng giây. Gọi $s(t)$ là quãng đường ô tô đi được trong $t$ giây kể từ lúc đạp phanh.
+\pa Đ@$s(t)=\tinh{pPhanSoX(-a,2,'t^2')}+\tinh{v}t$.@Đúng. $s(t)$ là nguyên hàm của $v(t)$ và $s(0)=0$.
+\pathay S@$s(t)=-\tinh{a}t^2+\tinh{v}t$.@Sai. $s(t)$ là nguyên hàm của $v(t)$ và $s(0)=0$ nên $s(t)=\tinh{pPhanSoX(-a,2,'t^2')}+\tinh{v}t$.
+\pa Đ@Kể từ lúc đạp phanh, ô tô dừng hẳn sau $\tinh{v/a}$ giây.@Đúng. $v(t)=0\Leftrightarrow t=\tinh{v/a}$.
+\pathay S@Kể từ lúc đạp phanh, ô tô dừng hẳn sau $\tinh{v/a+1}$ giây.@Sai. $v(t)=0\Leftrightarrow t=\tinh{v/a}$.
+\pa Đ@Quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn là $\tinh{s}$ m.@Đúng. $s\left(\tinh{v/a}\right)=\tinh{s}$.
+\pathay S@Quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn là $\tinh{2*s}$ m.@Sai. $s\left(\tinh{v/a}\right)=\tinh{s}$.
+\pa Đ@Ô tô \tinh{if(w<0,'va','không va')} vào chướng ngại vật.@Đúng. Tính cả $1$ giây phản ứng, ô tô đi được $\tinh{v}+\tinh{s}=\tinh{v+s}$ m, so với khoảng cách $\tinh{d}$ m.
+\pathay S@Ô tô \tinh{if(w<0,'không va','va')} vào chướng ngại vật.@Sai. Tính cả $1$ giây phản ứng, ô tô đi được $\tinh{v}+\tinh{s}=\tinh{v+s}$ m, so với khoảng cách $\tinh{d}$ m.
+\pa
+\cau
+\bien{m=1..5}
+\bien{p=1..3}
+\bien{q=1..m}
+\bien{n=2*p^3+3*m*p^2+3*m*q^2-2*q^3}
+\bien{k=2*p^3+3*m*p^2-3*m*q^2+2*q^3}
+Trong mặt phẳng tọa độ $Oxy$, cho hình phẳng $D$ giới hạn bởi đồ thị hàm số $y=x^2\tinh{pHeSoXSign(-m,'x')}$, trục hoành và hai đường thẳng $x=\tinh{-p}$, $x=\tinh{q}$. Gọi $S$ là diện tích của $D$.
+\pa Đ@$S=\displaystyle\int_{\tinh{-p}}^{\tinh{q}}\left|x^2\tinh{pHeSoXSign(-m,'x')}\right|dx$.@Đúng, theo công thức tính diện tích hình phẳng.
+\pathay S@$S=\displaystyle\int_{\tinh{-p}}^{\tinh{q}}\left(x^2\tinh{pHeSoXSign(-m,'x')}\right)dx$.@Sai. Hàm số đổi dấu tại $x=0$ nên phải có dấu giá trị tuyệt đối.
+\pa Đ@$S=\displaystyle\int_{\tinh{-p}}^{0}\left(x^2\tinh{pHeSoXSign(-m,'x')}\right)dx-\int_{0}^{\tinh{q}}\left(x^2\tinh{pHeSoXSign(-m,'x')}\right)dx$.@Đúng. $x^2\tinh{pHeSoXSign(-m,'x')}\ge 0$ trên $[\tinh{-p};0]$ và $\le 0$ trên $[0;\tinh{q}]$.
+\pathay S@$S=\displaystyle\int_{0}^{\tinh{q}}\left(x^2\tinh{pHeSoXSign(-m,'x')}\right)dx-\int_{\tinh{-p}}^{0}\left(x^2\tinh{pHeSoXSign(-m,'x')}\right)dx$.@Sai. $x^2\tinh{pHeSoXSign(-m,'x')}\ge 0$ trên $[\tinh{-p};0]$ và $\le 0$ trên $[0;\tinh{q}]$ nên phải lấy tích phân trên $[\tinh{-p};0]$ trừ tích phân trên $[0;\tinh{q}]$.
+\pa Đ@$S=\tinh{pPhanSo(n,6)}$.@Đúng. $S=\tinh{pPhanSo(2*p^3+3*m*p^2,6)}+\tinh{pPhanSo(3*m*q^2-2*q^3,6)}=\tinh{pPhanSo(n,6)}$.
+\pathay S@$S=\tinh{pPhanSo(k,6)}$.@Sai. $S=\tinh{pPhanSo(2*p^3+3*m*p^2,6)}+\tinh{pPhanSo(3*m*q^2-2*q^3,6)}=\tinh{pPhanSo(n,6)}$.
+\pa Đ@Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2\tinh{pHeSoXSign(-m,'x')}$ và trục hoành bằng $\tinh{pPhanSo(m^3,6)}$.@Đúng. $\displaystyle\int_0^{\tinh{m}}(\tinh{pHeSoX(m,'x')}-x^2)\,dx=\tinh{pPhanSo(m^3,6)}$.
+\pathay S@Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2\tinh{pHeSoXSign(-m,'x')}$ và trục hoành bằng $\tinh{pPhanSo(m^3,3)}$.@Sai. $\displaystyle\int_0^{\tinh{m}}(\tinh{pHeSoX(m,'x')}-x^2)\,dx=\tinh{pPhanSo(m^3,6)}$.
+\pa
+\cau
+\bien{n=3..6}
+\bien{i=1..4}
+\bien{j=1..9}
+\bien{h=i*n^2/10+j*n/20|?<10}
+Một cây được gieo từ hạt. Gọi $h(t)$ là chiều cao của cây (đơn vị: mét) sau $t$ năm, $h(0)=0$. Tốc độ tăng chiều cao của cây là $h'(t)=\tinh{2*i/10}t+\tinh{j/20}$ (mét/năm). Sau $\tinh{n}$ năm, cây cao bao nhiêu mét?
+\pa $\tinh{h}$
+\pa
+\pa
+\pa
+\pa $h(t)=\displaystyle\int\left(\tinh{2*i/10}t+\tinh{j/20}\right)dt=\tinh{i/10}t^2+\tinh{j/20}t+C$; $h(0)=0$ nên $C=0$.<br/>$h(\tinh{n})=\tinh{i/10}\cdot\tinh{n}^2+\tinh{j/20}\cdot\tinh{n}=\tinh{h}$ (m).
+\cau
+\bien{k=2..9}
+\bien{m=1..9}
+\bien{r=16..40}
+\bien{c=0.048*k+0.06*m+r/2|Abs(?*10-Floor(?*10)-0.5)>0.01}
+Chi phí (đơn vị: nghìn đồng) để làm ra mỗi sản phẩm của một xưởng bánh kẹo ở thời điểm $t$ được cho bởi $c(t)=\tinh{k/1000}t^2+\tinh{m/100}t+\tinh{r/2}$, trong đó $t$ tính theo tháng, $0\le t\le 12$. Chi phí trung bình cho mỗi sản phẩm trong một năm là $\dfrac{1}{12}\displaystyle\int_0^{12}c(t)\,dt$. Chi phí trung bình đó bằng bao nhiêu nghìn đồng (làm tròn kết quả đến hàng phần mười)?
+\pa $\tinh{pRound(c,1)}$
+\pa
+\pa
+\pa
+\pa $\displaystyle\int_0^{12}c(t)\,dt=\left.\left(\tinh{k/1000}\cdot\dfrac{t^3}{3}+\tinh{m/100}\cdot\dfrac{t^2}{2}+\tinh{r/2}t\right)\right|_0^{12}=\tinh{pRound(12*c,3)}$.<br/>Chia cho $12$ được $\tinh{pRound(c,3)}$, làm tròn thành $\tinh{pRound(c,1)}$ nghìn đồng.
+\cau
+\bien{n=8..14}
+\bien{w=2..5}
+\bien{p=10;12;15;20}
+\bien{s=w*n/6|Abs(?*100-Round(?*100,0))<0.000001}
+\bien{c=s*p/10|Abs(?*10-Round(?*10,0))<0.000001}
+Bác Năm làm một cánh cửa hình parabol có chiều cao từ mặt đất đến đỉnh là $\tinh{n/4}$ m, chiều rộng sát mặt đất là $\tinh{w}$ m. Giá làm cửa là $\tinh{p/10}$ triệu đồng mỗi mét vuông. Bác Năm phải trả bao nhiêu triệu đồng?
+\pa $\tinh{pRound(c,1)}$
+\pa
+\pa
+\pa
+\pa Chọn hệ trục có gốc ở trung điểm chân cửa, parabol có phương trình $y=\tinh{n/4}-ax^2$ và đi qua điểm $\left(\tinh{w/2};0\right)$.<br/>Diện tích cửa $S=2\displaystyle\int_0^{\tinh{w/2}}y\,dx=\dfrac{2}{3}\cdot\tinh{w}\cdot\tinh{n/4}=\tinh{s}$ (m²).<br/>Số tiền là $\tinh{s}\cdot\tinh{p/10}=\tinh{pRound(c,1)}$ (triệu đồng).
 `;
 const BAI = ["chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai2", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6", "chuong2_bai8", "chuong3_bai10", "chuong1_bai1", "chuong1_bai1", "chuong2_bai8", "chuong2_bai7", "chuong1_bai1", "chuong1_bai1", "chuong1_bai5", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6",
   "chuong4_bai11", "chuong4_bai12", "chuong4_bai12", "chuong4_bai12", "chuong4_bai13", "chuong5_bai14", "chuong5_bai15", "chuong5_bai16", "chuong5_bai17", "chuong5_bai17", "chuong6_bai18", "chuong6_bai18", "chuong4_bai13", "chuong5_bai14", "chuong5_bai15", "chuong6_bai18", "chuong4_bai11", "chuong4_bai13", "chuong5_bai14", "chuong5_bai17", "chuong6_bai19", "chuong6_bai18",
-  "chuong1_bai2", "chuong1_bai3", "chuong1_bai3", "chuong1_bai4", "chuong1_bai4", "chuong2_bai7", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6", "chuong2_bai6", "chuong2_bai8", "chuong2_bai8", "chuong2_bai8", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai9", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai9", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai12", "chuong4_bai13", "chuong4_bai13", "chuong4_bai11", "chuong4_bai12", "chuong5_bai14", "chuong5_bai14", "chuong5_bai14", "chuong5_bai15", "chuong5_bai15", "chuong5_bai15", "chuong5_bai17", "chuong5_bai15", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai19", "chuong6_bai19", "chuong6_bai18", "chuong6_bai19"];
-// Mỗi bộ là danh sách số thứ tự câu mẫu. Bộ 1, 2: học kỳ 1, 2 (22 câu, 90 phút). Bộ 3 đến 8: chương I đến VI (12 - 2 - 3, 45 phút).
+  "chuong1_bai2", "chuong1_bai3", "chuong1_bai3", "chuong1_bai4", "chuong1_bai4", "chuong2_bai7", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6", "chuong2_bai6", "chuong2_bai8", "chuong2_bai8", "chuong2_bai8", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai9", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai9", "chuong3_bai10", "chuong3_bai10", "chuong3_bai10", "chuong3_bai9", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai12", "chuong4_bai13", "chuong4_bai13", "chuong4_bai11", "chuong4_bai12", "chuong5_bai14", "chuong5_bai14", "chuong5_bai14", "chuong5_bai15", "chuong5_bai15", "chuong5_bai15", "chuong5_bai17", "chuong5_bai15", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai18", "chuong6_bai19", "chuong6_bai19", "chuong6_bai18", "chuong6_bai19",
+  "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai11", "chuong4_bai12", "chuong4_bai12", "chuong4_bai12", "chuong4_bai12", "chuong4_bai13", "chuong4_bai13", "chuong4_bai13", "chuong4_bai11", "chuong4_bai13", "chuong4_bai11", "chuong4_bai12", "chuong4_bai13"];
+// Mỗi bộ là danh sách số thứ tự câu mẫu; chỗ nào là [a, b] thì mỗi đề bốc ngẫu nhiên một dạng. Bộ 1, 2: học kỳ 1, 2 (22 câu, 90 phút). Bộ 3 đến 8: chương I đến VI (12 - 2 - 3, 45 phút).
 const day = (from, count) => Array.from({length: count}, (_, i) => from + i);
 const BO = [null, day(0, 22), day(22, 22),
   [0, 1, 2, 3, 4, 5, 6, 44, 45, 46, 47, 48, 12, 13, 16, 17, 18],
   [9, 52, 53, 8, 49, 51, 7, 10, 50, 54, 55, 56, 15, 14, 21, 20, 19],
   [57, 58, 59, 60, 61, 62, 63, 11, 64, 65, 66, 67, 68, 69, 72, 70, 71],
-  [22, 73, 74, 75, 76, 23, 24, 25, 77, 26, 78, 79, 80, 34, 38, 81, 39],
+  [[22, 102], [73, 103], [74, 104], [75, 105], [76, 106], [23, 107], [24, 108], [25, 109], [77, 110], [26, 111], [78, 112], [79, 113], [80, 114], [34, 115], [38, 116], [81, 117], [39, 118]],
   [27, 82, 83, 84, 28, 85, 86, 87, 29, 30, 31, 88, 35, 36, 40, 89, 41],
   [32, 33, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 37, 100, 43, 42, 101]];
 const LA_MA = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -1829,11 +2013,19 @@ function cau(index) {
   return null;
 }
 
+// Hai dạng quá giống nhau thì không cho vào cùng một đề: [đã có, tránh, thay bằng]
+const TRANH = [[114, 81, 117]];  // hai câu ô tô phanh
+
+function chonDang(bo) {
+  const chon = bo.map(x => Array.isArray(x) ? x[Math.floor(Math.random() * x.length)] : x);
+  return chon.map(x => (TRANH.find(([co, tranh]) => tranh === x && chon.includes(co)) || [0, 0, x])[2]);
+}
+
 // id = 700000 + (bộ - 1) * 10000 + số đề
 function de(id) {
   const ky = Math.floor((id - 700000) / 10000) + 1;
   const dem = [0, 0, 0];
-  const questions = BO[ky].map(cau);
+  const questions = chonDang(BO[ky]).map(cau);
   if (questions.some(q => !q)) return null;
   questions.forEach(q => { q.num = ++dem[q.part - 1]; });
   const exam = {id, ky, title: (ky === 1 ? 'Đề đổi số ' : ky === 2 ? 'Đề đổi số HK2 ' : `Đề Chương ${LA_MA[ky - 3]} số `) + id % 10000,
