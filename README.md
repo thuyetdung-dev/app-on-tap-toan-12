@@ -14,11 +14,13 @@
 - Nút **A− / A+** đổi cỡ chữ câu hỏi. **In đề** có dòng chấm và bảng đáp án tùy chọn.
 - Sau lần mở đầu tiên, app dùng được khi mất mạng và cài được lên màn hình chính.
 
+Giao diện lấy từ lớp học: giấy ô ly, mực tím, bút đỏ chấm bài và ô tròn tô đáp án. Trang **Cho thầy cô** giải thích từng lựa chọn thiết kế, có phần thử tại chỗ và các bước tự làm app.
+
 Họ tên, bài làm và kết quả chỉ lưu trên trình duyệt đang dùng. Đáp án nằm trong trang nên điểm chỉ dùng để theo dõi việc ôn tập, không dùng làm điểm chính thức.
 
 ## Giáo viên: nạp đề mới
 
-1. Mở **Quản lý đề → Nạp đề mới**, chọn tệp `.tex` (`\begin{cau}` hoặc `\begin{ex}`) hay JSON V17, kèm các ảnh của đề.
+1. Mở **Cho thầy cô → Nạp đề mới**, chọn tệp `.tex` (`\begin{cau}` hoặc `\begin{ex}`) hay JSON V17, kèm các ảnh của đề.
 2. Bổ sung ảnh cho hình TikZ, sửa các lỗi được báo rồi bấm **Thêm vào bộ đề** và **Làm thử**.
 3. Bấm **Tải tệp de-them.js**, đưa tệp đó lên thư mục gốc của repo này (Add file → Upload files) rồi Commit.
 
@@ -32,4 +34,6 @@ Bảng biến thiên `tkz-tab` và hình MathViz được dựng tự động. �
 | `de-them.js` | Đề thầy nạp thêm |
 | `nap-de.js` | Bộ đọc `.tex` và JSON |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Dùng khi mất mạng, cài lên máy |
+| `icons/chia-se.png` | Ảnh hiện ra khi gửi link qua Zalo, Facebook |
+| `fonts/` | Phông Lexend (giấy phép OFL) |
 | `mathjax/` | Thư viện hiển thị công thức (MathJax 3.2.2, giấy phép Apache 2.0) |

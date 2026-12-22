@@ -1,7 +1,8 @@
 // Cho app mở được khi mất mạng. Trang và đề: ưu tiên bản mới trên mạng; thư viện: dùng bản đã lưu.
-const CACHE = 'on-tap-12-v1';
+const CACHE = 'on-tap-12-v2';
 const PAGES = ['./', 'de-them.js'];
 const ASSETS = ['mathjax/tex-mml-chtml.js', 'manifest.webmanifest', 'icons/icon-192.png',
+  'fonts/lexend-latin-wght-normal.woff2', 'fonts/lexend-vietnamese-wght-normal.woff2',
   'mathjax/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff',
   'mathjax/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff',
   'mathjax/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff',
@@ -39,9 +40,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
-  const font = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (url.origin !== location.origin && !font) return;
-  const library = font || /\/(mathjax|icons)\//.test(url.pathname);
+  if (url.origin !== location.origin) return;
+  const library = /\/(mathjax|icons|fonts)\//.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = request.mode === 'navigate' ? './' : request;
