@@ -706,6 +706,76 @@
       [data-screen="work"] .exam-bar h1 { font-size: 17px; }
       [data-screen="work"] .exam-footer { border: 0; background: none; padding-inline: 0; }
     }
+    /* ---------- Hai kiểu hiện đề ----------
+       Máy tính: đề bên trái, trả lời bên phải, trọn câu trong một màn hình.
+       Điện thoại: một cột, dải số câu ở trên, cuộn dọc. */
+    .view-switch { display: none; min-height: 40px; padding: 6px 12px; font-size: 14px; }
+    body:is([data-view="computer"], [data-wide]) .view-switch { display: inline-flex; align-items: center; }
+    @media screen {
+      body[data-view="computer"] #app:is([data-screen="work"], [data-screen="review"]) { width: min(1600px, calc(100% - 32px)); }
+      body[data-view="computer"]:has(#app[data-screen="work"]) .site-header { display: none; }
+      [data-view="computer"] #app[data-screen="work"] {
+        display: grid; gap: 10px; padding-block: 10px;
+        grid-template: "bar bar" auto "note note" auto "ask side" minmax(0, 1fr) "ask foot" auto / minmax(0, 1fr) 276px;
+      }
+      [data-view="computer"] [data-screen="work"] .exam-bar { grid-area: bar; padding: 4px 12px 4px 6px; }
+      [data-view="computer"] [data-screen="work"] .exam-bar h1 { font-size: 19px; }
+      [data-view="computer"] [data-screen="work"] > .notice { grid-area: note; margin: 0; }
+      [data-view="computer"] [data-screen="work"] .strip { display: none; }
+      [data-view="computer"] [data-screen="work"] .exam-layout { display: contents; }
+      [data-view="computer"] [data-screen="work"] .palette { grid-area: side; display: block; align-self: stretch; max-height: none; padding: 4px 14px 10px; }
+      [data-view="computer"] .palette-inner { gap: 7px; }
+      [data-view="computer"] .exam-layout .dot { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+      [data-view="computer"] .exam-layout .palette-part h3 { margin-top: 0; }
+      [data-view="computer"] [data-screen="work"] .exam-footer { grid-area: foot; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px; }
+      [data-view="computer"] .work-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      [data-view="computer"] .work-navigation .btn { padding-inline: 6px; }
+      [data-view="computer"] [data-screen="work"] .question { grid-area: ask; overflow: hidden; display: flex; flex-direction: column; padding: 10px 0 0; scrollbar-gutter: auto; }
+      [data-view="computer"] .question { font-size: calc(var(--fit, 19) * 1px); }
+      [data-view="computer"] .exam-layout .question-title { flex: none; margin: 0; padding: 0 20px 8px; flex-wrap: nowrap; }
+      [data-view="computer"] .question-heading { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: flex-end; gap: 14px; }
+      [data-view="computer"] .exam-layout .question-title h2 { margin: 0; font-size: 23px; white-space: nowrap; }
+      [data-view="computer"] .q-body { flex: 1 1 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+      [data-view="computer"] .question.wide-ask .q-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+      [data-view="computer"] .question.wide-ask .study-table :is(td, th) { padding-inline: 4px; }
+      [data-view="computer"] .q-ask .study-table table:not(.variation-table) { font-size: calc(1em * var(--table, 1)); }
+      [data-view="computer"] .q-ask, [data-view="computer"] .q-answer { min-width: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 20px; }
+      [data-view="computer"] .q-answer { border-left: 1px solid var(--line); background: #fcfbff; }
+      [data-view="computer"] .question-stem { margin: 0; }
+      [data-view="computer"] .exam-layout :is(.opts, .tf-sheet) { margin: 0; }
+      [data-view="computer"] .opts-paired { grid-template-columns: minmax(0, 1fr); }
+      [data-view="computer"] .opts-paired.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      [data-view="computer"] .exam-layout :is(.tf-options, .tf-head > div) { grid-template-columns: repeat(2, 58px); }
+      [data-view="computer"] .solution-controls { margin-top: 10px; }
+      [data-view="computer"] .solution-hint { margin: 0; }
+      [data-view="computer"] .study-media { margin-block: 10px 0; }
+      [data-view="computer"] .q-ask .study-media-content > :is(svg, img) { width: auto; max-width: 100%; height: var(--figure, auto); }
+      [data-view="computer"] .study-media .figure-preview { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+      [data-view="computer"] .question.tight .tf-row { padding-block: 4px; }
+      [data-view="computer"] .question.tight .option { min-height: 44px; padding-block: 4px; }
+      [data-view="computer"] .question.tight .tf-option { min-height: 36px; }
+      [data-view="computer"] .question.tight .variation-value { height: 48px; }
+      [data-view="computer"] .question.tight :is(.q-ask, .q-answer) { padding-block: 8px; }
+      [data-view="computer"] [data-screen="review"] .question { padding: 14px 0 0; overflow: hidden; }
+      [data-view="computer"] [data-screen="review"] .q-ask .study-media-content > :is(svg, img) { width: min(100%, 470px); height: auto; max-height: 46vh; }
+      [data-view="computer"] [data-screen="review"] .question-nav { margin: 0; padding: 12px 20px; }
+
+      @media (max-height: 700px) {
+        [data-view="computer"] [data-screen="work"] .palette .legend, [data-view="computer"] [data-screen="work"] .palette summary { display: none; }
+        [data-view="computer"] [data-screen="work"] .palette { padding-top: 12px; }
+      }
+
+      /* Chọn kiểu điện thoại khi đang ngồi máy tính */
+      [data-view="phone"][data-wide] #app:is([data-screen="work"], [data-screen="review"]) { width: min(600px, calc(100% - 32px)); }
+      [data-view="phone"][data-wide] .exam-layout { grid-template-columns: minmax(0, 1fr); }
+      [data-view="phone"][data-wide] :is(.palette, .question) { grid-column: 1; grid-row: auto; }
+      [data-view="phone"][data-wide] [data-screen="review"] .palette { position: static; }
+      [data-view="phone"][data-wide] [data-screen="work"] .palette { display: none; }
+      [data-view="phone"][data-wide] .strip { display: flex; flex: none; gap: 7px; padding: 5px 5px 7px; overflow-x: auto; scrollbar-width: thin; }
+      [data-view="phone"][data-wide] .strip-dot { flex: 0 0 38px; height: 38px; padding: 0; }
+      [data-view="phone"][data-wide] .result-summary { grid-template-columns: minmax(0, 1fr); }
+      [data-view="phone"][data-wide] .exam-bar .tag { display: none; }
+    }
     @media print {
       @page { size: A4; margin: 14mm 13mm; }
       body.printing { display: block !important; height: auto !important; overflow: visible !important; background: white; }
@@ -1021,6 +1091,7 @@
           await engine.startup.promise;
           if (!node.isConnected) return;
           await engine.typesetPromise([node]);
+          if (node.matches('.question')) fitQuestion();
           fitMath(node);
         }).catch(() => {});
       }
@@ -1418,6 +1489,12 @@
                 <label class="choice"><input type="radio" name="mode" value="timed">
                   <span><strong>Thi thử</strong><small>Có đồng hồ đếm ngược. Xem lời giải sau khi nộp bài.</small></span></label>
               </div></fieldset>
+              ${roomForComputer() ? `<fieldset><legend>Em đang dùng máy nào?</legend><div class="choices">
+                <label class="choice"><input type="radio" name="view" value="computer"${viewMode() === 'computer' ? ' checked' : ''}>
+                  <span><strong>Máy tính</strong><small>Đề bên trái, trả lời bên phải. Cả câu nằm trong một màn hình.</small></span></label>
+                <label class="choice"><input type="radio" name="view" value="phone"${viewMode() === 'phone' ? ' checked' : ''}>
+                  <span><strong>Điện thoại</strong><small>Một cột, chữ to. Cuộn xuống để xem hết câu dài.</small></span></label>
+              </div></fieldset>` : ''}
               <fieldset id="time-options" hidden><legend>Thời gian làm bài</legend>
                 <div class="choices time-choices">${[45, 60, 90].map(minutes =>
                   `<label class="choice"><input type="radio" name="minutes" value="${minutes}"${minutes === 90 ? ' checked' : ''}><strong>${minutes} phút</strong></label>`).join('')}</div>
@@ -1520,9 +1597,9 @@
       function work() {
         const timerHtml = attempt.deadline ? `<div class="clock" aria-label="Thời gian còn lại">${clockText(secondsLeft(attempt))}</div>` : '';
         display('work', `<div class="exam-bar"><button class="leave" data-action="home" aria-label="Về bộ đề, bài làm vẫn được lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><span class="tag">${attempt.drill ? 'Sổ câu sai' : modeText(attempt.mode)}</span><h1>${esc(attempt.drill ? activeExam.title : shortTitle(activeExam))}</h1></div>
-          <div class="bar-tools">${timerHtml}${textSizeTools()}</div></div>
+          <div class="bar-tools">${timerHtml}<button class="btn secondary view-switch" type="button" data-action="view">${viewMode() === 'computer' ? 'Kiểu điện thoại' : 'Kiểu máy tính'}</button>${textSizeTools()}</div></div>
           ${notice()}<div class="strip exam-layout-strip" role="group" aria-label="Chọn câu"></div><div class="exam-layout">
-            <details class="palette" ${paletteOpen ? 'open' : ''}><summary>Phiếu câu hỏi</summary><div class="palette-inner"></div></details>
+            <details class="palette" ${paletteOpen || viewMode() === 'computer' ? 'open' : ''}><summary>Phiếu câu hỏi</summary><div class="palette-inner"></div></details>
             <article class="question" aria-labelledby="active-question-title" tabindex="0"></article>
           </div>
           <div class="exam-footer" role="group" aria-label="Điều khiển bài làm">
@@ -1594,10 +1671,10 @@
           ${review ? `<span class="question-result ${result.correct ? 'correct' : result.complete ? 'wrong' : ''}">${result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'}${attempt.drill ? '' : ', +' + scoreText(result.points)}</span>` :
             `<button class="btn secondary" data-action="mark" aria-pressed="${marked}">${marked ? 'Đã đánh dấu' : 'Đánh dấu'}</button>`}
         </div>
-        <div class="question-copy question-stem">${questionText(question)}</div>
-        ${answerForm(question, value, review)}
+        <div class="q-body"><div class="q-ask"><div class="question-copy question-stem">${questionText(question)}</div></div>
+        <div class="q-answer">${answerForm(question, value, review)}
         <div class="solution-controls">${solutionControls(canSee, review)}</div>
-        <div class="solution-slot"></div>`;
+        <div class="solution-slot"></div></div></div>`;
         const navigation = `
           <button class="btn secondary" data-action="question" data-index="${previous ?? ''}"${previous === undefined ? ' disabled' : ''}>‹ Câu trước</button>
           <button class="btn secondary" data-action="question" data-index="${next ?? ''}"${next === undefined ? ' disabled' : ''}>Câu sau ›</button>`;
@@ -1607,6 +1684,7 @@
           app.querySelector('.work-navigation').innerHTML = navigation;
           node.scrollTop = 0;
         }
+        fitQuestion();
         prepareQuestionMedia(node.querySelector('.question-stem'));
         updateSolution(canSee && (review || solutionOpen));
         refreshMath(node);
@@ -1615,6 +1693,95 @@
           if (review) node.scrollIntoView({block: 'start'});
         }
       }
+
+      // ---------- kiểu máy tính / điện thoại ----------
+      const roomForComputer = () => window.innerWidth >= 1000 && window.innerHeight >= 480;
+
+      function viewMode() {
+        return roomForComputer() && read('view') !== 'phone' ? 'computer' : 'phone';
+      }
+
+      function applyView() {
+        document.body.dataset.view = viewMode();
+        document.body.toggleAttribute('data-wide', roomForComputer());
+        const palette = app.querySelector('.palette');
+        if (palette && viewMode() === 'computer') palette.open = true;
+        const button = app.querySelector('.view-switch');
+        if (button) button.textContent = viewMode() === 'computer' ? 'Kiểu điện thoại' : 'Kiểu máy tính';
+        if (screen === 'work') fitQuestion();
+      }
+
+      // Kiểu máy tính: chọn cỡ chữ và cỡ hình lớn nhất để trọn câu nằm trong màn hình, không phải cuộn.
+      // Em đã bấm A+ thì chữ không bị thu xuống quá mức em chọn; khi đó cột nào dài mới cuộn cột đó.
+      function fitQuestion() {
+        const node = app.querySelector('.question');
+        if (!node) return;
+        node.classList.remove('tight', 'wide-ask');
+        node.style.removeProperty('--table');
+        node.style.removeProperty('--fit');
+        node.style.removeProperty('--figure');
+        if (document.body.dataset.view !== 'computer') return;
+        const scale = textScales[textSizeIndex()];
+        // Màn hình cao thì chữ to hơn: khoảng 19px trên laptop, 23px trên màn hình lớn
+        const ideal = Math.round(2 * Math.min(23, Math.max(18, 12 + window.innerHeight / 88))) / 2 * scale;
+        node.style.setProperty('--fit', ideal);
+        if (screen !== 'work') return;
+        const ask = node.querySelector('.q-ask');
+        const answer = node.querySelector('.q-answer');
+        const slot = node.querySelector('.solution-slot');
+        const options = node.querySelector('.opts-paired');
+        const pictures = [...ask.querySelectorAll('.study-media-content > svg, .study-media-content > img')];
+        if (!ask || !answer) return;
+        slot.hidden = true;
+        // Hình không cao quá mức mà bề ngang cột cho phép
+        const widest = Math.min(...pictures.map(picture => {
+          const box = picture.viewBox?.baseVal;
+          const ratio = box?.width ? box.height / box.width : picture.naturalWidth ? picture.naturalHeight / picture.naturalWidth : 1;
+          if (picture.matches('img') && !picture.complete) picture.addEventListener('load', fitQuestion, {once: true});
+          return Math.floor(picture.parentElement.clientWidth * ratio);
+        }));
+        const over = column => column.scrollHeight - column.clientHeight;
+        // Bảng số liệu rộng: nới cột đề trước, còn thiếu mới thu chữ trong bảng
+        const tables = [...ask.querySelectorAll('.study-table .study-media-content')];
+        const squeezeTables = () => {
+          const spill = () => tables.some(item => item.scrollWidth > item.clientWidth + 1);
+          node.classList.remove('wide-ask');
+          node.style.removeProperty('--table');
+          if (!spill()) return;
+          node.classList.add('wide-ask');
+          for (let part = 1; part > .6 && spill(); part -= .04) node.style.setProperty('--table', part.toFixed(2));
+        };
+        const fits = smallest => {
+          squeezeTables();
+          options?.classList.remove('two');
+          node.style.removeProperty('--figure');
+          if (over(answer) > 0) options?.classList.add('two');
+          if (over(answer) > 0) return false;
+          if (!pictures.length) return over(ask) <= 0;
+          // Hình lấy phần cao còn lại của cột, tối đa 440px; ưu tiên hình cao từ 250px, câu dài thì từ 170px
+          node.style.setProperty('--figure', '0px');
+          const pad = getComputedStyle(ask);
+          const text = ask.firstElementChild.getBoundingClientRect().height + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom);
+          const height = Math.min(440, widest, Math.floor((ask.clientHeight - text) / pictures.length));
+          node.style.setProperty('--figure', Math.max(Math.min(smallest, widest), height) + 'px');
+          return over(ask) <= 0;
+        };
+        const grow = Math.max(1, scale);
+        const steps = [{least: 17, picture: 250}, {least: 16, picture: 215}, {least: 16, picture: 170}, {least: 15, picture: 170, tight: true}, {least: 14, picture: 150, tight: true}];
+        search: for (const {least, picture, tight = false} of steps) {
+          node.classList.toggle('tight', tight);
+          for (let size = ideal; size >= Math.min(ideal, least * grow); size -= .5) {
+            node.style.setProperty('--fit', size);
+            if (fits(picture)) break search;
+          }
+        }
+        slot.hidden = false;
+      }
+
+      window.addEventListener('resize', () => {
+        applyView();
+        if (screen === 'work') fitMath(app);
+      });
 
       function prepareQuestionMedia(node) {
         node.querySelectorAll('table:not(.variation-table)').forEach(table => {
@@ -1773,7 +1940,7 @@
           attempt.index = index;
           saveDraft();
           solutionOpen = false;
-          if (window.matchMedia('(max-width: 850px)').matches) app.querySelector('.palette').open = false;
+          if (viewMode() === 'phone') app.querySelector('.palette').open = false;
         }
         drawPalette();
         drawQuestion({focus: true});
@@ -1824,7 +1991,7 @@
         </section>`;
         display('review', `${summary}
         <section aria-labelledby="review-heading"><div class="section-head"><h2 id="review-heading">Xem lại từng câu</h2><div class="filters review-filters" role="group" aria-label="Lọc câu cần ôn"></div>${textSizeTools()}</div>
-        <div class="exam-layout"><details class="palette" ${paletteOpen ? 'open' : ''}><summary>Phiếu câu hỏi</summary><div class="palette-inner"></div></details><article class="question"></article></div></section>`);
+        <div class="exam-layout"><details class="palette" ${paletteOpen || viewMode() === 'computer' ? 'open' : ''}><summary>Phiếu câu hỏi</summary><div class="palette-inner"></div></details><article class="question"></article></div></section>`);
         updateReviewFilters();
         drawPalette();
         drawQuestion();
@@ -2290,6 +2457,7 @@
       function changeTextSize(step) {
         write('text-size', Math.min(textScales.length - 1, Math.max(0, textSizeIndex() + step)));
         applyTextSize();
+        fitQuestion();
         fitMath(app);
       }
 
@@ -2752,6 +2920,12 @@
           case 'drill': startDrill(id ? Number(id) : null); break;
           case 'card': showCard(id); break;
           case 'text-size': changeTextSize(Number(value)); break;
+          case 'view':
+            write('view', viewMode() === 'computer' ? 'phone' : 'computer');
+            applyView();
+            drawPalette();
+            drawQuestion();
+            break;
           case 'print': askPrint(Number(id)); break;
           case 'import': showImport(); break;
           case 'import-add': addImport(Number(index)); break;
@@ -2799,6 +2973,7 @@
             button.setAttribute('aria-expanded', String(solutionOpen));
             button.textContent = solutionOpen ? 'Ẩn lời giải' : 'Xem lời giải';
             updateSolution(solutionOpen);
+            if (solutionOpen && viewMode() === 'computer') button.scrollIntoView({block: 'start', behavior: 'smooth'});
             break;
           case 'review-filter': filterReview(value); break;
           case 'result': {
@@ -2840,6 +3015,7 @@
         if (!checkExam(activeExam).some(item => item.level === 'error')) {
           const tidy = value => String(value || '').trim().replace(/\s+/g, ' ');
           write('student', {name: tidy(form.get('student')), cls: tidy(form.get('class')).toUpperCase()});
+          if (form.get('view')) { write('view', form.get('view')); applyView(); }
           start(activeExam, form.get('mode'), Number(form.get('minutes')));
         }
       });
@@ -2874,6 +3050,7 @@
         }
       });
 
+      applyView();
       applyTextSize();
       if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 

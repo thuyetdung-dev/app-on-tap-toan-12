@@ -16,6 +16,8 @@
 
 Giao diện lấy từ lớp học: giấy ô ly, mực tím, bút đỏ chấm bài và ô tròn tô đáp án. Trang **Cho thầy cô** giải thích từng lựa chọn thiết kế, có phần thử tại chỗ và các bước tự làm app.
 
+Khi làm bài, app có hai kiểu hiện đề. **Máy tính:** đề bên trái, trả lời bên phải, cỡ chữ và hình tự chỉnh để trọn câu nằm trong một màn hình. **Điện thoại:** một cột, cuộn dọc. Màn hình rộng từ 1000px thì được chọn kiểu; hẹp hơn thì luôn dùng kiểu điện thoại.
+
 Họ tên, bài làm và kết quả chỉ lưu trên trình duyệt đang dùng. Đáp án nằm trong trang nên điểm chỉ dùng để theo dõi việc ôn tập, không dùng làm điểm chính thức.
 
 ## Giáo viên: nạp đề mới
