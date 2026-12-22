@@ -34,8 +34,21 @@ Bảng biến thiên `tkz-tab` và hình MathViz được dựng tự động. �
 |---|---|
 | `index.html` | Ứng dụng và 11 đề có sẵn |
 | `de-them.js` | Đề thầy nạp thêm |
+| `cau-hinh.js` | Địa chỉ nhận kết quả (Google Sheet) |
+| `google-sheet/Ma.gs` | Mã Google Apps Script ghi kết quả |
 | `nap-de.js` | Bộ đọc `.tex` và JSON |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Dùng khi mất mạng, cài lên máy |
 | `icons/chia-se.png` | Ảnh hiện ra khi gửi link qua Zalo, Facebook |
 | `fonts/` | Phông Lexend (giấy phép OFL) |
 | `mathjax/` | Thư viện hiển thị công thức (MathJax 3.2.2, giấy phép Apache 2.0) |
+
+## Ghi kết quả vào Google Sheet
+
+Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
+
+1. Mở https://script.google.com, tạo dự án mới, dán toàn bộ `google-sheet/Ma.gs`, lưu lại.
+2. Chọn hàm `batDau`, bấm **Chạy** và cấp quyền. Bảng tính "Kết quả Ôn tập Toán 12" xuất hiện trong Drive.
+3. **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Thực thi bằng: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*.
+4. Dán địa chỉ có đuôi `/exec` vào `cau-hinh.js`.
+
+Điểm chỉ được gửi khi học sinh đánh dấu đồng ý trước khi làm bài. Link điền sẵn lớp: `?lop=12A05`.
