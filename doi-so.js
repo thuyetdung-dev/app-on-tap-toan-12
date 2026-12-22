@@ -785,8 +785,293 @@ Ba lực cùng tác động vào một vật. Hai lực $\overrightarrow{F_1},\o
 \pa
 \pa
 \pa $|\overrightarrow{F_1}+\overrightarrow{F_2}|^2=\tinh{f}^2+\tinh{f}^2+2\cdot\tinh{f}\cdot\tinh{f}\cdot\cos 120^\circ=\tinh{f^2}$ nên $|\overrightarrow{F_1}+\overrightarrow{F_2}|=\tinh{f}$ N.<br/>$\overrightarrow{F_3}$ vuông góc với $\overrightarrow{F_1}+\overrightarrow{F_2}$ nên hợp lực có độ lớn $\sqrt{\tinh{f}^2+\tinh{g}^2}=\sqrt{\tinh{f^2+g^2}}\approx\tinh{pRoundFix(r,1)}$ N.
+\cau
+\bien{a=1..5}
+\bien{p=-6..9|?<>0 and ?<>1 and ?<>2}
+Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=e^x+\tinh{2*a}x$ thỏa mãn $F(0)=\tinh{p}$. Tìm $F(x)$.
+\pa $F(x)=e^x+\tinh{pHeSoX(a,'x^2')}\tinh{pHeSoSign(p-1)}$
+\pa $F(x)=e^x+\tinh{pHeSoX(a,'x^2')}\tinh{pHeSoSign(p)}$
+\pa $F(x)=e^x+\tinh{pHeSoX(a,'x^2')}\tinh{pHeSoSign(p+1)}$
+\pa $F(x)=e^x+\tinh{2*a}x^2\tinh{pHeSoSign(p-1)}$
+\pa $F(x)=\displaystyle\int(e^x+\tinh{2*a}x)\,dx=e^x+\tinh{pHeSoX(a,'x^2')}+C$.<br/>$F(0)=e^0+C=1+C=\tinh{p}\Rightarrow C=\tinh{p-1}$ (nhớ $e^0=1$).<br/>Vậy $F(x)=e^x+\tinh{pHeSoX(a,'x^2')}\tinh{pHeSoSign(p-1)}$.
+\cau
+\bien{a=-4..1}
+\bien{b=a+1..5}
+\bien{p=-9..12|?<>0}
+\bien{q=-9..12|?<>0 and ?<>p and ?+p<>0}
+Cho hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên $\mathbb{R}$. Biết $F(\tinh{b})=\tinh{p}$ và $F(\tinh{a})=\tinh{q}$. Tính $I=\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx$.
+\pa $I=\tinh{p-q}$
+\pa $I=\tinh{q-p}$
+\pa $I=\tinh{p+q}$
+\pa $I=\tinh{p*q}$
+\pa Theo định nghĩa tích phân, $I=F(\tinh{b})-F(\tinh{a})=\tinh{p}-\tinh{if(q<0,'('+q+')',q)}=\tinh{p-q}$.
+\cau
+\bien{a=-2..1}
+\bien{b=a+1..a+3}
+\bien{c=b+1..b+3}
+\bien{p=-8..12|?<>0}
+\bien{q=-8..12|?<>0 and ?<>p and ?+p<>0}
+Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$, có $\displaystyle\int_{\tinh{a}}^{\tinh{c}}f(x)\,dx=\tinh{p}$ và $\displaystyle\int_{\tinh{b}}^{\tinh{c}}f(x)\,dx=\tinh{q}$. Tích phân $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx$ bằng
+\pa $\tinh{p-q}$
+\pa $\tinh{p+q}$
+\pa $\tinh{q-p}$
+\pa $\tinh{p*q}$
+\pa $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx=\int_{\tinh{a}}^{\tinh{c}}f(x)\,dx-\int_{\tinh{b}}^{\tinh{c}}f(x)\,dx=\tinh{p}-\tinh{if(q<0,'('+q+')',q)}=\tinh{p-q}$.
+\cau
+\bien{a=-1..2}
+\bien{h=2..4}
+\bien{b=a+h}
+\bien{k=2..5}
+\bien{d=1..5}
+\bien{p=-6..8|?<>0}
+Nếu $\displaystyle\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx=\tinh{p}$ thì $\displaystyle\int_{\tinh{a}}^{\tinh{b}}\left[\tinh{k}f(x)+\tinh{d}\right]dx$ bằng
+\pa $\tinh{k*p+d*h}$
+\pa $\tinh{k*p+d}$
+\pa $\tinh{k*p}$
+\pa $\tinh{k*p-d*h}$
+\pa $\displaystyle\int_{\tinh{a}}^{\tinh{b}}\left[\tinh{k}f(x)+\tinh{d}\right]dx=\tinh{k}\int_{\tinh{a}}^{\tinh{b}}f(x)\,dx+\int_{\tinh{a}}^{\tinh{b}}\tinh{d}\,dx=\tinh{k}\cdot\tinh{if(p<0,'('+p+')',p)}+\tinh{d}\cdot\tinh{h}=\tinh{k*p+d*h}$.
+\cau
+\bien{a=1..4}
+\bien{h=1..3|?<>a or a>1}
+\bien{b=a+h}
+\bien{n=a^5+h^5}
+\bien{m=a^3+h^3|?*5<>n*3}
+Hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y=x^2-\tinh{2*a}x+\tinh{a^2}$, trục tung, trục hoành và đường thẳng $x=\tinh{b}$. Thể tích khối tròn xoay tạo thành khi quay $(H)$ quanh trục $Ox$ bằng
+\pa $\tinh{pPhanSo(n,5)}\pi$
+\pa $\tinh{pPhanSo(n,5)}$
+\pa $\tinh{pPhanSo(m,3)}\pi$
+\pa $\tinh{pPhanSo(m,3)}$
+\pa $y=x^2-\tinh{2*a}x+\tinh{a^2}=(x-\tinh{a})^2$.<br/>$V=\pi\displaystyle\int_0^{\tinh{b}}(x-\tinh{a})^4\,dx=\pi\cdot\left.\dfrac{(x-\tinh{a})^5}{5}\right|_0^{\tinh{b}}=\pi\cdot\dfrac{\tinh{h^5}-(\tinh{-a^5})}{5}=\tinh{pPhanSo(n,5)}\pi$.
+\cau
+\bien{(a;b;c;r)={(1,2,2,3),(2,1,2,3),(2,2,1,3),(1,-2,2,3),(2,-1,2,3),(2,-2,1,3),(2,3,6,7),(3,-2,6,7),(1,4,8,9)}}
+\bien{d=-12..12|?<>0}
+\bien{e=-12..12|?<>0 and ?<>d and Abs(?+d)<>Abs(?-d)}
+\bien{k=Abs(d-e)|?%r<>0}
+Trong không gian $Oxyz$, khoảng cách giữa hai mặt phẳng $(P):\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$ và $(Q):\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(e)}=0$ bằng
+\pa $\tinh{pPhanSo(k,r)}$
+\pa $\tinh{k}$
+\pa $\tinh{pPhanSo(k,r^2)}$
+\pa $\tinh{pPhanSo(k+1,r)}$
+\pa Hai mặt phẳng có cùng vectơ pháp tuyến $\overrightarrow{n}=(\tinh{a};\tinh{b};\tinh{c})$ và $\tinh{d}\ne\tinh{e}$ nên song song.<br/>$d((P),(Q))=\dfrac{|\tinh{d}-\tinh{if(e<0,'('+e+')',e)}|}{\sqrt{\tinh{a^2}+\tinh{b^2}+\tinh{c^2}}}=\dfrac{\tinh{k}}{\tinh{r}}\tinh{if(Ucln(k,r)>1,'='+pPhanSo(k,r),'')}$.
+\cau
+\bien{x=-5..5|?<>0}
+\bien{y=-5..5|?<>0}
+\bien{z=-5..5|?<>0}
+\bien{a=1..4}
+\bien{b=-5..5|?<>0 and ?<>y}
+\bien{c=-5..5|?<>0 and (x*b<>y*a or x*?<>z*a)}
+\bien{d=-9..9|?<>0}
+Trong không gian $Oxyz$, đường thẳng đi qua điểm $A(\tinh{x};\tinh{y};\tinh{z})$ và vuông góc với mặt phẳng $(P):\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$ có phương trình tham số là
+\pa $\left\{\begin{array}{l}x=\tinh{x}\tinh{pHeSoXSign(a,'t')}\\ y=\tinh{y}\tinh{pHeSoXSign(b,'t')}\\ z=\tinh{z}\tinh{pHeSoXSign(c,'t')}\end{array}\right.$
+\pa $\left\{\begin{array}{l}x=\tinh{a}\tinh{pHeSoXSign(x,'t')}\\ y=\tinh{b}\tinh{pHeSoXSign(y,'t')}\\ z=\tinh{c}\tinh{pHeSoXSign(z,'t')}\end{array}\right.$
+\pa $\left\{\begin{array}{l}x=\tinh{x}\tinh{pHeSoXSign(a,'t')}\\ y=\tinh{y}\tinh{pHeSoXSign(-b,'t')}\\ z=\tinh{z}\tinh{pHeSoXSign(c,'t')}\end{array}\right.$
+\pa $\left\{\begin{array}{l}x=\tinh{-x}\tinh{pHeSoXSign(a,'t')}\\ y=\tinh{-y}\tinh{pHeSoXSign(b,'t')}\\ z=\tinh{-z}\tinh{pHeSoXSign(c,'t')}\end{array}\right.$
+\pa Đường thẳng vuông góc với $(P)$ nên nhận vectơ pháp tuyến $\overrightarrow{n}=(\tinh{a};\tinh{b};\tinh{c})$ của $(P)$ làm vectơ chỉ phương.<br/>Đường thẳng đi qua $A(\tinh{x};\tinh{y};\tinh{z})$ nên có phương trình $x=\tinh{x}\tinh{pHeSoXSign(a,'t')}$; $y=\tinh{y}\tinh{pHeSoXSign(b,'t')}$; $z=\tinh{z}\tinh{pHeSoXSign(c,'t')}$.
+\cau
+\bien{(a;b;c;x;y;z;g;t;u;v)={(2,-1,-1,1,0,-1,30,3,6,2),(1,2,1,1,1,0,30,3,6,2),(2,1,-1,1,1,0,30,3,6,2),(1,-1,2,0,1,-1,30,3,6,2),(1,1,0,0,1,1,60,1,2,2),(1,0,-1,1,1,0,60,1,2,2),(1,-1,0,0,1,1,60,1,2,2),(2,1,1,1,2,-1,60,3,6,6),(1,1,2,2,-1,1,60,3,6,6),(2,1,2,1,1,0,45,4,9,2),(2,2,1,1,0,1,45,4,9,2),(1,-2,2,1,-1,0,45,4,9,2),(2,-1,2,0,-1,1,45,4,9,2)}}
+\bien{d=-9..9|?<>0}
+\bien{e=-9..9|?<>0}
+\bien{h=a*x+b*y+c*z}
+\bien{w=if(g=30,'\dfrac{\sqrt{3}}{2}',if(g=45,'\dfrac{\sqrt{2}}{2}','\dfrac{1}{2}'))}
+Trong không gian $Oxyz$, góc giữa hai mặt phẳng $(P):\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$ và $(Q):\tinh{if(x=0,'',pHeSoX(x,'x'))}\tinh{if(x=0,pHeSoX(y,'y'),pHeSoXSign(y,'y'))}\tinh{pHeSoXSign(z,'z')}\tinh{pHeSoSign(e)}=0$ bằng
+\pa $\tinh{g}^\circ$
+\pa $\tinh{if(g=30,60,30)}^\circ$
+\pa $\tinh{if(g=45,60,45)}^\circ$
+\pa $90^\circ$
+\pa Hai mặt phẳng có vectơ pháp tuyến $\overrightarrow{n_1}=(\tinh{a};\tinh{b};\tinh{c})$, $\overrightarrow{n_2}=(\tinh{x};\tinh{y};\tinh{z})$.<br/>$\cos((P),(Q))=\dfrac{|\overrightarrow{n_1}\cdot\overrightarrow{n_2}|}{|\overrightarrow{n_1}|\cdot|\overrightarrow{n_2}|}=\dfrac{|\tinh{h}|}{\sqrt{\tinh{u}}\cdot\sqrt{\tinh{v}}}=\tinh{w}$.<br/>Vậy góc giữa hai mặt phẳng bằng $\tinh{g}^\circ$.
+\cau
+\bien{a=-6..6|?<>0}
+\bien{b=-6..6|?<>0}
+\bien{c=-6..6|?<>0}
+\bien{r=2..7}
+Trong không gian $Oxyz$, mặt cầu tâm $I(\tinh{a};\tinh{b};\tinh{c})$ và đường kính bằng $\tinh{2*r}$ có phương trình là
+\pa $(x\tinh{pHeSoSign(-a)})^2+(y\tinh{pHeSoSign(-b)})^2+(z\tinh{pHeSoSign(-c)})^2=\tinh{r^2}$
+\pa $(x\tinh{pHeSoSign(-a)})^2+(y\tinh{pHeSoSign(-b)})^2+(z\tinh{pHeSoSign(-c)})^2=\tinh{4*r^2}$
+\pa $(x\tinh{pHeSoSign(a)})^2+(y\tinh{pHeSoSign(b)})^2+(z\tinh{pHeSoSign(c)})^2=\tinh{r^2}$
+\pa $(x\tinh{pHeSoSign(a)})^2+(y\tinh{pHeSoSign(b)})^2+(z\tinh{pHeSoSign(c)})^2=\tinh{4*r^2}$
+\pa Bán kính $R=\dfrac{\tinh{2*r}}{2}=\tinh{r}$ nên $R^2=\tinh{r^2}$ (đề cho đường kính, không phải bán kính).<br/>Phương trình mặt cầu: $(x\tinh{pHeSoSign(-a)})^2+(y\tinh{pHeSoSign(-b)})^2+(z\tinh{pHeSoSign(-c)})^2=\tinh{r^2}$.
+\cau
+\bien{a=1..3}
+\bien{b=-3..3|?<>0}
+\bien{c=-4..4|?<>0 and Ucln(a,Ucln(Abs(b),Abs(?)))=1}
+\bien{x=-4..4|?<>0}
+\bien{y=-4..4|?<>0}
+\bien{z=-4..4|?<>0}
+\bien{d=-(a*x+b*y+c*z)|?<>0}
+\bien{h=-(a*(x-a)+b*(y-b)+c*(z-c))|?<>0 and ?<>d}
+\bien{m=-(a*x+b*y-c*z)|?<>0}
+Trong không gian $Oxyz$, cho mặt cầu $(S)$ có tâm $I(\tinh{x-a};\tinh{y-b};\tinh{z-c})$ và đi qua điểm $A(\tinh{x};\tinh{y};\tinh{z})$. Mặt phẳng nào dưới đây tiếp xúc với $(S)$ tại $A$?
+\pa $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$
+\pa $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(h)}=0$
+\pa $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(-c,'z')}\tinh{pHeSoSign(m)}=0$
+\pa $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(-d)}=0$
+\pa Mặt phẳng tiếp xúc với $(S)$ tại $A$ thì đi qua $A$ và nhận $\overrightarrow{IA}=(\tinh{a};\tinh{b};\tinh{c})$ làm vectơ pháp tuyến.<br/>Phương trình: $\tinh{if(a=1,'',a)}(x\tinh{pHeSoSign(-x)})\tinh{if(b=1,'+',if(b=-1,'-',pHeSoSign(b)))}(y\tinh{pHeSoSign(-y)})\tinh{if(c=1,'+',if(c=-1,'-',pHeSoSign(c)))}(z\tinh{pHeSoSign(-z)})=0$, hay $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$.
+\cau
+\bien{a=3..7}
+\bien{b=2..6|?<>a}
+\bien{c=1..8|?*b<10*a and a*10+b*10-?*b<=100}
+\bien{h=0|a*c<10*b}
+Cho hai biến cố $A,B$ có xác suất $P(A)=\tinh{a/10}$; $P(B)=\tinh{b/10}$; $P(A\mid B)=\tinh{c/10}$. Tính xác suất $P(B\mid A)$.
+\pa $\tinh{pPhanSo(b*c,10*a)}$
+\pa $\tinh{pPhanSo(a*c,10*b)}$
+\pa $\tinh{pPhanSo(b*c,100)}$
+\pa $\tinh{pPhanSo(b,a+b)}$
+\pa $P(AB)=P(B)\cdot P(A\mid B)=\tinh{b/10}\cdot\tinh{c/10}=\tinh{b*c/100}$.<br/>$P(B\mid A)=\dfrac{P(AB)}{P(A)}=\dfrac{\tinh{b*c/100}}{\tinh{a/10}}=\tinh{pPhanSo(b*c,10*a)}$.
+\cau
+\bien{a=4..10}
+\bien{b=2..7|?<>a and ?<>a-1}
+Một hộp chứa $\tinh{a}$ viên bi trắng và $\tinh{b}$ viên bi đỏ. Lần lượt lấy ngẫu nhiên từng viên bi và không trả lại vào hộp. Biết lần thứ nhất lấy được bi trắng. Xác suất để lần thứ hai lấy được bi đỏ là
+\pa $\tinh{pPhanSo(b,a+b-1)}$
+\pa $\tinh{pPhanSo(b,a+b)}$
+\pa $\tinh{pPhanSo(b-1,a+b-1)}$
+\pa $\tinh{pPhanSo(a*b,(a+b)*(a+b-1))}$
+\pa Sau khi lấy ra một bi trắng, trong hộp còn $\tinh{a+b-1}$ viên bi, trong đó có $\tinh{b}$ bi đỏ.<br/>Xác suất cần tìm là $\dfrac{\tinh{b}}{\tinh{a+b-1}}\tinh{if(Ucln(b,a+b-1)>1,'='+pPhanSo(b,a+b-1),'')}$.
+\cau
+\bien{c=1..4}
+\bien{h=1..5}
+\bien{b=c+h}
+\bien{n=b^3-h^3}
+Cho parabol $(P):y=-x^2+\tinh{b}x$ và đường thẳng $d:y=\tinh{pHeSoX(c,'x')}$.
+\pa Đ@Đường thẳng $d$ cắt $(P)$ tại hai điểm $O(0;0)$ và $B(\tinh{h};\tinh{c*h})$.@Đúng, vì $-x^2+\tinh{b}x=\tinh{pHeSoX(c,'x')}\Leftrightarrow x=0$ hoặc $x=\tinh{h}$.
+\pathay S@Đường thẳng $d$ cắt $(P)$ tại hai điểm $O(0;0)$ và $B(\tinh{b};\tinh{c*b})$.@Sai, vì $-x^2+\tinh{b}x=\tinh{pHeSoX(c,'x')}\Leftrightarrow x=0$ hoặc $x=\tinh{h}$ nên $B(\tinh{h};\tinh{c*h})$.
+\pa Đ@Diện tích hình phẳng giới hạn bởi $(P)$ và trục hoành bằng $\tinh{pPhanSo(b^3,6)}$.@Đúng. $S=\displaystyle\int_0^{\tinh{b}}(-x^2+\tinh{b}x)\,dx=\tinh{pPhanSo(b^3,6)}$.
+\pathay S@Diện tích hình phẳng giới hạn bởi $(P)$ và trục hoành bằng $\tinh{pPhanSo(b^3,3)}$.@Sai. $S=\displaystyle\int_0^{\tinh{b}}(-x^2+\tinh{b}x)\,dx=\tinh{pPhanSo(b^3,6)}$.
+\pa Đ@Diện tích hình phẳng giới hạn bởi $(P)$ và $d$ bằng $\tinh{pPhanSo(h^3,6)}$.@Đúng. $S_1=\displaystyle\int_0^{\tinh{h}}(-x^2+\tinh{pHeSoX(h,'x')})\,dx=\tinh{pPhanSo(h^3,6)}$.
+\pathay S@Diện tích hình phẳng giới hạn bởi $(P)$ và $d$ bằng $\tinh{pPhanSo(b^3+h^3,6)}$.@Sai. $S_1=\displaystyle\int_0^{\tinh{h}}(-x^2+\tinh{pHeSoX(h,'x')})\,dx=\tinh{pPhanSo(h^3,6)}$.
+\pa Đ@Diện tích hình phẳng giới hạn bởi $(P)$, $d$ và trục hoành (phần nằm dưới $d$ và dưới $(P)$, phía trên trục hoành) bằng $\tinh{pPhanSo(n,6)}$.@Đúng. Lấy diện tích giới hạn bởi $(P)$ và trục hoành trừ diện tích giới hạn bởi $(P)$ và $d$: $\tinh{pPhanSo(b^3,6)}-\tinh{pPhanSo(h^3,6)}=\tinh{pPhanSo(n,6)}$.
+\pathay S@Diện tích hình phẳng giới hạn bởi $(P)$, $d$ và trục hoành (phần nằm dưới $d$ và dưới $(P)$, phía trên trục hoành) bằng $\tinh{pPhanSo(n,3)}$.@Sai. Diện tích đó bằng $\tinh{pPhanSo(b^3,6)}-\tinh{pPhanSo(h^3,6)}=\tinh{pPhanSo(n,6)}$.
+\pa
+\cau
+\bien{(a;b;c;r)={(1,-2,2,3),(2,-1,2,3),(2,1,-2,3),(1,2,-2,3),(2,-3,6,7),(3,2,-6,7)}}
+\bien{x=-4..4|?<>0}
+\bien{y=-4..4|?<>0}
+\bien{z=-4..4|?<>0}
+\bien{d=-9..9|?<>0}
+\bien{k=a*x+b*y+c*z+d|?<>0}
+\bien{u=-3..3}
+\bien{v=-3..3}
+\bien{w=-(a*u+b*v+d)/c|?=Floor(?) and Abs(?)<10}
+Trong không gian $Oxyz$, cho mặt phẳng $(P):\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$ và điểm $M(\tinh{x};\tinh{y};\tinh{z})$.
+\pa Đ@Vectơ $\overrightarrow{n}=(\tinh{a};\tinh{b};\tinh{c})$ là một vectơ pháp tuyến của $(P)$.@Đúng, tọa độ vectơ pháp tuyến là các hệ số của $x,y,z$.
+\pathay S@Vectơ $\overrightarrow{n}=(\tinh{a};\tinh{-b};\tinh{c})$ là một vectơ pháp tuyến của $(P)$.@Sai, một vectơ pháp tuyến của $(P)$ là $(\tinh{a};\tinh{b};\tinh{c})$.
+\pa Đ@Khoảng cách từ $M$ đến $(P)$ bằng $\tinh{pPhanSo(Abs(k),r)}$.@Đúng. $d(M,(P))=\dfrac{|\tinh{k}|}{\sqrt{\tinh{a^2}+\tinh{b^2}+\tinh{c^2}}}=\tinh{pPhanSo(Abs(k),r)}$.
+\pathay S@Khoảng cách từ $M$ đến $(P)$ bằng $\tinh{pPhanSo(Abs(k),r^2)}$.@Sai. $d(M,(P))=\dfrac{|\tinh{k}|}{\sqrt{\tinh{a^2}+\tinh{b^2}+\tinh{c^2}}}=\tinh{pPhanSo(Abs(k),r)}$.
+\pa Đ@Điểm $A(\tinh{u};\tinh{v};\tinh{w})$ thuộc $(P)$.@Đúng, vì thay tọa độ $A$ vào phương trình của $(P)$ được $0=0$.
+\pathay S@Điểm $A(\tinh{u};\tinh{v};\tinh{w+1})$ thuộc $(P)$.@Sai, vì thay tọa độ $A$ vào vế trái phương trình của $(P)$ được $\tinh{c}\ne 0$.
+\pa Đ@Đường thẳng đi qua $M$ và vuông góc với $(P)$ có phương trình tham số $x=\tinh{x}\tinh{pHeSoXSign(a,'t')}$; $y=\tinh{y}\tinh{pHeSoXSign(b,'t')}$; $z=\tinh{z}\tinh{pHeSoXSign(c,'t')}$.@Đúng, đường thẳng đi qua $M$ và nhận $(\tinh{a};\tinh{b};\tinh{c})$ làm vectơ chỉ phương.
+\pathay S@Đường thẳng đi qua $M$ và vuông góc với $(P)$ có phương trình tham số $x=\tinh{x}\tinh{pHeSoXSign(a,'t')}$; $y=\tinh{y}\tinh{pHeSoXSign(b,'t')}$; $z=\tinh{z}\tinh{pHeSoXSign(-c,'t')}$.@Sai, vectơ chỉ phương phải cùng phương với $(\tinh{a};\tinh{b};\tinh{c})$ nên $z=\tinh{z}\tinh{pHeSoXSign(c,'t')}$.
+\pa
+\cau
+\bien{(v;g)={(3,20),(6,40),(9,60)}}
+\bien{t=4..8}
+\bien{l=g*t}
+\bien{x=-60..60|?%10=0}
+\bien{y=-60..60|?%10=0 and ?<>0}
+\bien{z=10..40|?%10=0}
+\bien{s=60..t*60-60|?%30=0}
+\bien{q=v*s/9}
+\bien{e=-2..2|?<>0}
+Trong không gian $Oxyz$, đơn vị trên mỗi trục là mét và mặt phẳng $(Oxy)$ trùng với mặt đất. Một cabin cáp treo xuất phát từ điểm $A(\tinh{x};\tinh{y};\tinh{z})$ và chuyển động thẳng đều đến điểm $B(\tinh{x+8*l};\tinh{y-l};\tinh{z+4*l})$ với tốc độ $\tinh{v}$ m/s. Một camera giám sát đặt tại vị trí $C(\tinh{x+8*q+4*e};\tinh{y-q+4*e};\tinh{z+4*q-7*e})$.
+\pa S@Vectơ $\overrightarrow{u}=(8;1;4)$ là một vectơ chỉ phương của đường đi của cabin.@Sai. $\overrightarrow{AB}=(\tinh{8*l};\tinh{-l};\tinh{4*l})=\tinh{l}(8;-1;4)$.
+\pathay Đ@Vectơ $\overrightarrow{u}=(8;-1;4)$ là một vectơ chỉ phương của đường đi của cabin.@Đúng. $\overrightarrow{AB}=(\tinh{8*l};\tinh{-l};\tinh{4*l})=\tinh{l}(8;-1;4)$.
+\pa Đ@Thời gian cabin đi từ $A$ đến $B$ là $\tinh{t}$ phút.@Đúng. $AB=\tinh{l}\cdot 9=\tinh{9*l}$ m, thời gian là $\tinh{9*l}:\tinh{v}=\tinh{60*t}$ giây, bằng $\tinh{t}$ phút.
+\pathay S@Thời gian cabin đi từ $A$ đến $B$ là $\tinh{t+1}$ phút.@Sai. $AB=\tinh{l}\cdot 9=\tinh{9*l}$ m, thời gian là $\tinh{9*l}:\tinh{v}=\tinh{60*t}$ giây, bằng $\tinh{t}$ phút.
+\pa Đ@Sau khi rời $A$ được $1$ phút, cabin cách mặt đất $\tinh{z+4*g}$ m.@Đúng. Sau $60$ giây cabin đi được $\tinh{60*v}$ m, đến điểm có cao độ $\tinh{z}+4\cdot\tinh{g}=\tinh{z+4*g}$.
+\pathay S@Sau khi rời $A$ được $1$ phút, cabin cách mặt đất $\tinh{4*g}$ m.@Sai. Sau $60$ giây cabin đến điểm có cao độ $\tinh{z}+4\cdot\tinh{g}=\tinh{z+4*g}$, chưa cộng độ cao ban đầu là thiếu.
+\pa Đ@Khoảng cách ngắn nhất từ cabin đến camera là $\tinh{9*Abs(e)}$ m, đạt được sau $\tinh{s}$ giây kể từ lúc xuất phát.@Đúng. Hình chiếu của $C$ trên $AB$ là $H(\tinh{x+8*q};\tinh{y-q};\tinh{z+4*q})$, $CH=\tinh{9*Abs(e)}$ m, $AH=\tinh{9*q}$ m nên thời gian là $\tinh{9*q}:\tinh{v}=\tinh{s}$ giây.
+\pathay S@Khoảng cách ngắn nhất từ cabin đến camera là $\tinh{9*Abs(e)+3}$ m.@Sai. Hình chiếu của $C$ trên $AB$ là $H(\tinh{x+8*q};\tinh{y-q};\tinh{z+4*q})$ nên khoảng cách ngắn nhất là $CH=\tinh{9*Abs(e)}$ m.
+\pa
+\cau
+\bien{x=4..10}
+\bien{d=3..9|?<>x}
+\bien{n=x+d}
+Một hộp có $\tinh{x}$ viên bi xanh và $\tinh{d}$ viên bi đỏ cùng kích thước và khối lượng. Bạn Hùng lấy ngẫu nhiên một viên bi, không trả lại. Sau đó bạn Nam lấy ngẫu nhiên một viên trong số bi còn lại. Gọi $A$ là biến cố "Hùng lấy được bi đỏ", $B$ là biến cố "Nam lấy được bi xanh".
+\pa S@Số phần tử của không gian mẫu là $n(\Omega)=\tinh{n^2}$.@Sai. Hùng không trả lại bi nên $n(\Omega)=\tinh{n}\cdot\tinh{n-1}=\tinh{n*(n-1)}$.
+\pathay Đ@Số phần tử của không gian mẫu là $n(\Omega)=\tinh{n*(n-1)}$.@Đúng. Hùng có $\tinh{n}$ cách lấy, Nam có $\tinh{n-1}$ cách lấy.
+\pa S@$P(B)=\tinh{pPhanSo(x,n-1)}$.@Sai. $P(B)=P(A)P(B\mid A)+P(\overline{A})P(B\mid\overline{A})=\dfrac{\tinh{d}\cdot\tinh{x}+\tinh{x}\cdot\tinh{x-1}}{\tinh{n}\cdot\tinh{n-1}}=\tinh{pPhanSo(x,n)}$.
+\pathay Đ@$P(B)=\tinh{pPhanSo(x,n)}$.@Đúng. $P(B)=P(A)P(B\mid A)+P(\overline{A})P(B\mid\overline{A})=\dfrac{\tinh{d}\cdot\tinh{x}+\tinh{x}\cdot\tinh{x-1}}{\tinh{n}\cdot\tinh{n-1}}=\tinh{pPhanSo(x,n)}$.
+\pa Đ@$P(AB)=\tinh{pPhanSo(d*x,n*(n-1))}$.@Đúng. $P(AB)=P(A)\cdot P(B\mid A)=\dfrac{\tinh{d}}{\tinh{n}}\cdot\dfrac{\tinh{x}}{\tinh{n-1}}$.
+\pathay S@$P(AB)=\tinh{pPhanSo(d*x,n^2)}$.@Sai. $P(AB)=P(A)\cdot P(B\mid A)=\dfrac{\tinh{d}}{\tinh{n}}\cdot\dfrac{\tinh{x}}{\tinh{n-1}}=\tinh{pPhanSo(d*x,n*(n-1))}$.
+\pa Đ@$P(A\mid B)=\tinh{pPhanSo(d,n-1)}$.@Đúng. $P(A\mid B)=\dfrac{P(AB)}{P(B)}=\tinh{pPhanSo(d,n-1)}$.
+\pathay S@$P(A\mid B)=\tinh{pPhanSo(d,n)}$.@Sai. $P(A\mid B)=\dfrac{P(AB)}{P(B)}=\tinh{pPhanSo(d,n-1)}$.
+\pa
+\cau
+\bien{a=5..15}
+\bien{x=8..25}
+\bien{h=5..10|?<>x and ?%5=0}
+\bien{r=8000..15000|?%1000=0}
+Chủ một trung tâm thương mại muốn tăng giá cho thuê mỗi gian hàng thêm $x$ (triệu đồng), $x\ge 0$. Tốc độ thay đổi doanh thu từ các gian hàng được biểu diễn bởi hàm số $T'(x)=-\tinh{2*a}x+\tinh{2*a*x}$, trong đó $T'(x)$ tính bằng triệu đồng. Biết rằng nếu tăng giá mỗi gian hàng thêm $\tinh{h}$ triệu đồng thì doanh thu là $\tinh{r}$ triệu đồng. Phải tăng giá mỗi gian hàng thêm bao nhiêu triệu đồng để doanh thu cao nhất?
+\pa $\tinh{x}$
+\pa
+\pa
+\pa
+\pa $T'(x)=0\Leftrightarrow x=\tinh{x}$; $T'(x)>0$ khi $x<\tinh{x}$ và $T'(x)<0$ khi $x>\tinh{x}$.<br/>Vậy $T(x)$ lớn nhất khi $x=\tinh{x}$, tức là tăng thêm $\tinh{x}$ triệu đồng mỗi gian hàng. (Dữ kiện doanh thu chỉ cần khi tính $T(x)$ cụ thể.)
+\cau
+\bien{w=2..8}
+\bien{n=5..24|?%4<>0 or w%2=0}
+\bien{s=w*n/6|?*10=Floor(?*10) and ?<100}
+Cửa vòm của một tòa nhà có dạng parabol với đỉnh $I\left(0;\tinh{pPhanSo(n,4)}\right)$ và đi qua hai điểm $A\left(\tinh{pPhanSo(-w,2)};0\right)$, $B\left(\tinh{pPhanSo(w,2)};0\right)$ trong hệ tọa độ $Oxy$ (đơn vị: mét). Tính diện tích kính cần lắp, tính theo mét vuông và bỏ qua khung cửa.
+\pa $\tinh{pRound(s,1)}$
+\pa
+\pa
+\pa
+\pa Parabol có dạng $y=ax^2+\tinh{pPhanSo(n,4)}$ và đi qua $B$ nên $y=\tinh{pPhanSo(n,4)}\tinh{pPhanSoXSign(-n,w^2,'x^2')}$.<br/>Diện tích $S=2\displaystyle\int_0^{\tinh{pPhanSo(w,2)}}y\,dx=\dfrac{2}{3}\cdot\tinh{w}\cdot\tinh{pPhanSo(n,4)}=\tinh{pRound(s,1)}$ (m²).
+\cau
+\bien{(a;b;c;p;q;r;u;v;w)={(1,2,2,2,-1,0,0,1,-1),(2,1,2,1,-2,0,0,2,-1),(2,-2,1,1,1,0,0,1,2)}}
+\bien{x=-3..3}
+\bien{y=-3..3}
+\bien{z=-3..3}
+\bien{k=1..2}
+\bien{x1=-6..6}
+\bien{y1=-6..6}
+\bien{z1=-6..9}
+\bien{d=-(a*x+b*y+c*z)}
+\bien{h=a*x1+b*y1+c*z1+d|?<>0 and ?%3=0 and Abs(?)<=36}
+Trong không gian $Oxyz$, cho tứ diện $ABCD$ có $A(\tinh{x1};\tinh{y1};\tinh{z1})$, $B(\tinh{x};\tinh{y};\tinh{z})$, $C(\tinh{x+k*p};\tinh{y+k*q};\tinh{z+k*r})$, $D(\tinh{x+u};\tinh{y+v};\tinh{z+w})$. Tính khoảng cách từ điểm $A$ đến mặt phẳng $(BCD)$.
+\pa $\tinh{Abs(h)/3}$
+\pa
+\pa
+\pa
+\pa $\overrightarrow{BC}=(\tinh{k*p};\tinh{k*q};\tinh{k*r})$, $\overrightarrow{BD}=(\tinh{u};\tinh{v};\tinh{w})$, $[\overrightarrow{BC},\overrightarrow{BD}]=(\tinh{k*a};\tinh{k*b};\tinh{k*c})$.<br/>Mặt phẳng $(BCD)$ có vectơ pháp tuyến $(\tinh{a};\tinh{b};\tinh{c})$, phương trình $\tinh{pHeSoX(a,'x')}\tinh{pHeSoXSign(b,'y')}\tinh{pHeSoXSign(c,'z')}\tinh{pHeSoSign(d)}=0$.<br/>$d(A,(BCD))=\dfrac{|\tinh{h}|}{\sqrt{\tinh{a^2}+\tinh{b^2}+\tinh{c^2}}}=\tinh{Abs(h)/3}$.
+\cau
+\bien{a=-5..5|?<>0}
+\bien{b=-5..5|?<>0}
+\bien{c=-5..5|?<>0}
+\bien{r=2..9}
+\bien{d=a^2+b^2+c^2-r^2|?<>0}
+Khi gắn hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục tính theo kilômét) vào không gian, vùng phủ sóng của một trạm phát sóng điện thoại là một khối cầu có mặt cầu tương ứng $(S):x^2+y^2+z^2\tinh{pHeSoXSign(-2*a,'x')}\tinh{pHeSoXSign(-2*b,'y')}\tinh{pHeSoXSign(-2*c,'z')}\tinh{pHeSoSign(d)}=0$. Khoảng cách xa nhất giữa hai điểm thuộc vùng phủ sóng là bao nhiêu kilômét?
+\pa $\tinh{2*r}$
+\pa
+\pa
+\pa
+\pa $(S)$ có tâm $I(\tinh{a};\tinh{b};\tinh{c})$, bán kính $R=\sqrt{\tinh{a^2}+\tinh{b^2}+\tinh{c^2}-\tinh{if(d<0,'('+d+')',d)}}=\sqrt{\tinh{r^2}}=\tinh{r}$.<br/>Hai điểm xa nhau nhất thuộc khối cầu là hai đầu của một đường kính nên khoảng cách xa nhất là $2R=\tinh{2*r}$ km.
+\cau
+\bien{a=5..9}
+\bien{b=6..9}
+\bien{c=1..5}
+\bien{m=a*b+(10-a)*c}
+\bien{r=a*b/m|Abs(?*1000-Round(?*1000,0))>0.02}
+Bạn Minh làm hai bài tập kế tiếp. Xác suất Minh làm đúng bài thứ nhất là $\tinh{a/10}$. Nếu làm đúng bài thứ nhất thì khả năng làm đúng bài thứ hai là $\tinh{b/10}$; nếu làm sai bài thứ nhất thì khả năng làm đúng bài thứ hai là $\tinh{c/10}$. Tính xác suất để Minh làm đúng bài thứ nhất, biết rằng Minh làm đúng bài thứ hai (làm tròn kết quả đến hàng phần trăm).
+\pa $\tinh{pRound(r,2)}$
+\pa
+\pa
+\pa
+\pa Gọi $A$: "đúng bài thứ nhất", $B$: "đúng bài thứ hai".<br/>$P(B)=P(A)P(B\mid A)+P(\overline{A})P(B\mid\overline{A})=\tinh{a/10}\cdot\tinh{b/10}+\tinh{(10-a)/10}\cdot\tinh{c/10}=\tinh{m/100}$.<br/>Theo công thức Bayes, $P(A\mid B)=\dfrac{\tinh{a/10}\cdot\tinh{b/10}}{\tinh{m/100}}\approx\tinh{pRound(r,2)}$.
+\cau
+\bien{a=6..9}
+\bien{b=4..8}
+\bien{c=2..5}
+\bien{s=100-a*b*c/10}
+Một cuộc thi được tổ chức theo ba vòng. Vòng I lấy $\tinh{10*a}\%$ thí sinh vào vòng II. Vòng II lấy $\tinh{10*b}\%$ thí sinh vào vòng III. Vòng III lấy $\tinh{10*c}\%$ thí sinh để trao giải. Chọn ngẫu nhiên một thí sinh dự thi. Xác suất để chọn được thí sinh không đạt giải là $a\%$. Giá trị của $a$ bằng bao nhiêu?
+\pa $\tinh{pRound(s,1)}$
+\pa
+\pa
+\pa
+\pa Xác suất thí sinh đạt giải (qua cả ba vòng) là $\tinh{a/10}\cdot\tinh{b/10}\cdot\tinh{c/10}=\tinh{a*b*c/1000}$.<br/>Xác suất không đạt giải là $1-\tinh{a*b*c/1000}=\tinh{1-a*b*c/1000}$, tức là $\tinh{pRound(s,1)}\%$. Vậy $a=\tinh{pRound(s,1)}$.
 `;
-const BAI = ["chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai2", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6", "chuong2_bai8", "chuong3_bai10", "chuong1_bai1", "chuong1_bai1", "chuong2_bai8", "chuong2_bai7", "chuong1_bai1", "chuong1_bai1", "chuong1_bai5", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6"];
+const BAI = ["chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai1", "chuong1_bai2", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6", "chuong2_bai8", "chuong3_bai10", "chuong1_bai1", "chuong1_bai1", "chuong2_bai8", "chuong2_bai7", "chuong1_bai1", "chuong1_bai1", "chuong1_bai5", "chuong2_bai8", "chuong2_bai7", "chuong2_bai6",
+  "chuong4_bai11", "chuong4_bai12", "chuong4_bai12", "chuong4_bai12", "chuong4_bai13", "chuong5_bai14", "chuong5_bai15", "chuong5_bai16", "chuong5_bai17", "chuong5_bai17", "chuong6_bai18", "chuong6_bai18", "chuong4_bai13", "chuong5_bai14", "chuong5_bai15", "chuong6_bai18", "chuong4_bai11", "chuong4_bai13", "chuong5_bai14", "chuong5_bai17", "chuong6_bai19", "chuong6_bai18"];
+const SO_CAU = 22;  // câu 0-21: học kỳ 1; câu 22-43: học kỳ 2
 let khung = null;
 
 function cau(index) {
@@ -809,10 +1094,11 @@ function cau(index) {
 
 function de(id) {
   const dem = [0, 0, 0];
-  const questions = BAI.map((_, i) => cau(i));
+  const ky = id >= 710000 ? 2 : 1;
+  const questions = Array.from({length: SO_CAU}, (_, i) => cau((ky - 1) * SO_CAU + i));
   if (questions.some(q => !q)) return null;
   questions.forEach(q => { q.num = ++dem[q.part - 1]; });
-  return {id, title: 'Đề đổi số ' + id % 10000, sub: 'Toán 12 · 90 phút · 22 câu', doiSo: true, questions};
+  return {id, ky, title: (ky === 2 ? 'Đề đổi số HK2 ' : 'Đề đổi số ') + id % 10000, sub: 'Toán 12 · 90 phút · 22 câu', doiSo: true, questions};
 }
 window.DoiSo = {cau, de};
 })();

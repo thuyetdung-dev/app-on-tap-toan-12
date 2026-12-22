@@ -55,4 +55,4 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 
 ## Đề đổi số
 
-`doi-so.js` chứa 22 câu mẫu theo cú pháp của Xưởng Đề Đổi Số. Mỗi lần bấm **Tạo đề mới**, app sinh một đề 12 - 4 - 6 với số mới và tự tính lại đáp án, lời giải. Câu sai trong đề đổi số được luyện lại với số khác.
+`doi-so.js` chứa 44 câu mẫu theo cú pháp của Xưởng Đề Đổi Số: 22 câu học kỳ 1 (Chương I đến III) và 22 câu học kỳ 2 (Chương IV đến VI). Mỗi lần bấm **Tạo đề học kỳ 1** hoặc **Tạo đề học kỳ 2**, app sinh một đề 12 - 4 - 6 với số mới và tự tính lại đáp án, lời giải. Câu sai trong đề đổi số được luyện lại với số khác.
