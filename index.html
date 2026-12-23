@@ -56,7 +56,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; }
-    button, input { font: inherit; }
+    button, input, textarea { font: inherit; } textarea { width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; resize:vertical; }
     button { cursor: pointer; }
     button:disabled { cursor: default; }
     a { color: var(--accent); }
@@ -908,6 +908,7 @@
   <script src="de-them.js"></script>
   <script src="cau-hinh.js"></script>
   <script src="doi-so.js"></script>
+  <script src="nguyen-ham.js?v=20261223"></script>
   <script>
     (() => {
       'use strict';
@@ -922,13 +923,13 @@
       const modal = document.querySelector('#confirm-dialog');
       const checkPreview = document.querySelector('#check-preview');
       const figureDialog = document.querySelector('#figure-dialog');
-      const parts = ['Trắc nghiệm', 'Đúng / Sai', 'Trả lời ngắn'];
-      const roman = ['I', 'II', 'III'];
-      const limits = [3, 4, 3];
+      const parts = ['Trắc nghiệm', 'Đúng / Sai', 'Trả lời ngắn', 'Nâng cao tự luận'];
+      const roman = ['I', 'II', 'III', 'IV'];
+      const limits = [3, 4, 3, 0];
       const expectedCounts = [12, 4, 6];
       const letters = ['A', 'B', 'C', 'D'];
       const tfPoints = [0, 0.10, 0.25, 0.50, 1];
-      const categories = {all: 'Tất cả', graduation: 'Tốt nghiệp THPT', semester: 'Cuối học kỳ'};
+      const categories = {all: 'Tất cả', graduation: 'Tốt nghiệp THPT', semester: 'Cuối học kỳ', topic: 'Chuyên đề Nguyên hàm'};
       const storagePrefix = 'pdl-toan12-v2:';
       const fallback = new Map();
       const selectedExamIds = new Set();
@@ -937,7 +938,7 @@
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char]);
       const scoreText = value => value.toFixed(2).replace('.', ',');
       const modeText = mode => mode === 'timed' ? 'Thi thử' : 'Tự luyện';
-      const categoryOf = exam => exam.cat === 'totnghiep' || (!exam.cat && exam.id <= 3) ? 'graduation' : 'semester';
+      const categoryOf = exam => exam.cat === 'chuyende' ? 'topic' : exam.cat === 'totnghiep' || (!exam.cat && exam.id <= 3) ? 'graduation' : 'semester';
       const secondsLeft = attempt => Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000));
       const clockText = seconds => [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
       const fmtDate = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'short'});
@@ -1317,7 +1318,7 @@
         const sentence = text => hello ? hello + text : text[0].toUpperCase() + text.slice(1);
         const newExam = (label, kind) => fresh ? `<button class="btn ${kind} big" data-action="setup" data-id="${fresh.id}">${label}</button>` : '';
         let title = 'Làm đề Toán 12, biết ngay mình sai ở đâu';
-        let lead = `${listed.length} đề đúng cấu trúc thi: 12 câu trắc nghiệm, 4 câu đúng/sai, 6 câu trả lời ngắn. Chấm ngay, có lời giải từng câu.`;
+        let lead = `${listed.filter(e=>e.cat!=='chuyende').length} đề đúng cấu trúc thi và 125 câu chuyên đề Nguyên hàm chia lượt ngắn. Chấm ngay, có lời giải từng câu.`;
         let actions = newExam('Làm thử một đề', 'primary') + '<a class="btn secondary big" href="#bo-de">Xem các đề</a>';
         if (saved) {
           const over = saved.deadline && secondsLeft(saved) === 0;
@@ -1333,7 +1334,7 @@
         }
         const shelf = (key, heading, note) => {
           const exams = listed.filter(exam => categoryOf(exam) === key);
-          return exams.length ? `<section class="shelf" aria-labelledby="shelf-${key}"><div class="shelf-head"><h2 id="shelf-${key}">${heading}</h2><p>${exams.length} đề, ${note}</p></div>
+          return exams.length ? `<section class="shelf" aria-labelledby="shelf-${key}"><div class="shelf-head"><h2 id="shelf-${key}">${heading}</h2><p>${exams.length} ${key==='topic'?'lượt luyện':'đề'}, ${note}</p></div>
             <div class="tiles">${exams.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div></section>` : '';
         };
         display('home', `<section class="hero${history.length || saved ? ' back-again' : ''}"><div class="frame hero-inner">
@@ -1347,7 +1348,7 @@
             <div class="renew-chapters"><h3>Theo chương <span>17 câu, 45 phút</span></h3><div>${CHAPTERS.map(([roman, name], i) =>
               `<button data-action="new-numbers" data-ky="${i + 3}"><strong>Chương ${roman}</strong><span>${name}</span></button>`).join('')}</div></div>
             ${generated.length ? `<div class="tiles">${generated.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div>` : ''}</section>` : ''}
-          <div class="shelves" id="bo-de">${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
+          <div class="shelves" id="bo-de">${shelf('topic', 'Khối 12 · Chuyên đề Nguyên hàm', '125 câu chia 11 lượt')}${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
           ${listed.length ? '' : '<p class="panel muted">Danh sách đề đang trống. Mở mục Cho thầy cô, vào Quản lý đề để khôi phục.</p>'}`, {top, focus});
         startGraph();
         if (anchor) app.querySelector('#bo-de').scrollIntoView();
@@ -1529,7 +1530,7 @@
           <button class="back" data-action="home">‹ Bộ đề</button>
           <section class="panel">
             <h1>${esc(shortTitle(activeExam))}</h1>
-            <p class="muted">${esc(shelfTitle(activeExam))}. ${activeExam.heSo ? 'Mỗi câu trắc nghiệm 0,25 điểm, câu đúng/sai tối đa 2 điểm, câu trả lời ngắn 1 điểm.' : 'Đề có 22 câu, chấm theo thang điểm 10.'}</p>
+            <p class="muted">${esc(shelfTitle(activeExam))}. ${activeExam.cat === 'chuyende' ? `${activeExam.questions.length} câu. ${activeExam.questions[0].part === 4 ? 'Tự luận: ghi bài làm rồi xem lời giải tự đối chiếu, không chấm tự động.' : 'Chấm tự động và quy về thang điểm 10.'}` : activeExam.heSo ? 'Mỗi câu trắc nghiệm 0,25 điểm, câu đúng/sai tối đa 2 điểm, câu trả lời ngắn 1 điểm.' : 'Đề có 22 câu, chấm theo thang điểm 10.'}</p>
             <form id="exam-setup">
               <fieldset><legend>Học sinh</legend><div class="student-fields">
                 <label>Họ và tên<input name="student" autocomplete="name" maxlength="50" required value="${esc(student().name)}"></label>
@@ -1549,8 +1550,8 @@
                   <span><strong>Điện thoại</strong><small>Một cột, chữ to. Cuộn xuống để xem hết câu dài.</small></span></label>
               </div></fieldset>` : ''}
               <fieldset id="time-options" hidden><legend>Thời gian làm bài</legend>
-                <div class="choices time-choices">${[45, 60, 90].map(minutes =>
-                  `<label class="choice"><input type="radio" name="minutes" value="${minutes}"${minutes === (activeExam.phut || 90) ? ' checked' : ''}><strong>${minutes} phút</strong></label>`).join('')}</div>
+                <div class="choices time-choices">${(activeExam.times || [45, 60, 90]).map(minutes =>
+                  `<label class="choice"><input type="radio" name="minutes" value="${minutes}"${minutes === (activeExam.defaultMinutes || activeExam.phut || 90) ? ' checked' : ''}><strong>${minutes} phút</strong></label>`).join('')}</div>
                 <p class="solution-hint">Hết giờ, hệ thống chấm các đáp án đã lưu.</p>
               </fieldset>
               ${notice()}
@@ -1567,6 +1568,7 @@
       }
 
       function answered(question, value) {
+        if (question.part === 4) return typeof value === 'string' && value.trim().length >= 2;
         if (question.part === 1) return Number.isInteger(value);
         if (question.part === 2) return Array.isArray(value) && value.length === 4 && value.every(v => typeof v === 'boolean');
         return typeof value === 'string' && /^-?(?:\d+(?:[,.]\d+)?|[,.]\d+)$/.test(value.trim());
@@ -1574,20 +1576,20 @@
 
       function attempted(question, value) {
         if (question.part === 2) return Array.isArray(value) && value.some(v => typeof v === 'boolean');
-        return question.part === 3 ? typeof value === 'string' && value.trim() !== '' : answered(question, value);
+        return question.part >= 3 ? typeof value === 'string' && value.trim() !== '' : answered(question, value);
       }
 
       // ---------- gửi kết quả về Google Sheet của thầy ----------
       // Chỉ chạy khi cau-hinh.js có địa chỉ và học sinh đã đánh dấu đồng ý trước khi làm bài.
       function queueResult(result) {
-        if (!collectUrl || !result.share || result.drill || !result.student?.name) return;
+        if (!collectUrl || !result.share || result.drill || !result.student?.name || activeExam.questions.some(q => q.part === 4)) return;
         const data = grade(activeExam, result.answers);
         const numbers = test => data.detail.flatMap((item, i) => test(item) ? [i + 1] : []);
         write('outbox', [...(read('outbox') || []), {
-          id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.doiSo ? (activeExam.ky > 2 ? 'Đề đổi số ' + activeExam.title.match(/Chương [IV]+/)[0] : activeExam.ky === 2 ? 'Đề đổi số HK2' : 'Đề đổi số') : shortTitle(activeExam), thi: result.mode === 'timed',
+          id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.cat === 'chuyende' ? activeExam.title : activeExam.doiSo ? (activeExam.ky > 2 ? 'Đề đổi số ' + activeExam.title.match(/Chương [IV]+/)[0] : activeExam.ky === 2 ? 'Đề đổi số HK2' : 'Đề đổi số') : shortTitle(activeExam), thi: result.mode === 'timed',
           diem: data.total, p1: data.per[0], p2: data.per[1], p3: data.per[2],
           phut: Math.max(1, Math.round((result.finishedAt - result.startedAt) / 60000)),
-          sai: numbers(item => item.attempted && !item.correct), trong: numbers(item => !item.attempted)
+          sai: numbers(item => item.attempted && item.correct === false), trong: numbers(item => !item.attempted)
         }].slice(-50));
       }
 
@@ -1624,28 +1626,19 @@
       window.addEventListener('online', sendResults);
 
       function grade(exam, answers) {
-        const per = [0, 0, 0];
-        const scale = exam.heSo || 1;
-        const detail = exam.questions.map((question, index) => {
-          const value = answers[index];
-          let points = 0;
-          let rightCount = null;
-          let correct;
-          if (question.part === 1) {
-            correct = value === question.ans;
-            points = correct ? .25 : 0;
-          } else if (question.part === 2) {
-            rightCount = question.ans.filter((expected, i) => value?.[i] === expected).length;
-            correct = rightCount === 4;
-            points = tfPoints[rightCount] * scale;
-          } else {
-            correct = answered(question, value) && Number(value.replace(',', '.')) === Number(question.ans.replace(',', '.'));
-            points = correct ? .5 * scale : 0;
-          }
-          per[question.part - 1] += points;
-          return {points, rightCount, correct, complete: answered(question, value), attempted: attempted(question, value)};
+        const per = [0, 0, 0, 0];
+        const rawDetail = exam.questions.map((question, index) => {
+          const value = answers[index]; let raw = 0, max = 0, rightCount = null, correct = false;
+          if (question.part === 1) { max = .25; correct = value === question.ans; raw = correct ? .25 : 0; }
+          else if (question.part === 2) { max = 1; rightCount = question.ans.filter((expected, i) => value?.[i] === expected).length; correct = rightCount === 4; raw = tfPoints[rightCount]; }
+          else if (question.part === 3) { max = .5; correct = answered(question, value) && Number(value.replace(',', '.')) === Number(question.ans.replace(',', '.')); raw = correct ? .5 : 0; }
+          else correct = null;
+          return {raw, max, rightCount, correct, complete: answered(question, value), attempted: attempted(question, value)};
         });
-        return {per, detail, total: Math.round(per.reduce((sum, points) => sum + points, 0) * 100) / 100};
+        const maxTotal = rawDetail.reduce((sum,item)=>sum+item.max,0);
+        const scale = exam.cat === 'chuyende' && maxTotal ? 10 / maxTotal : (exam.heSo || 1);
+        const detail = rawDetail.map((item,index)=>{const points=Math.round(item.raw*scale*100)/100;per[exam.questions[index].part-1]+=points;return {...item,points};});
+        return {per, detail, total: Math.round(detail.reduce((sum,item)=>sum+item.points,0)*100)/100};
       }
 
       function start(exam, mode, minutes) {
@@ -1713,7 +1706,7 @@
       }
 
       function reviewMatches(detail, filter) {
-        return filter === 'all' || (filter === 'wrong' && detail.attempted && !detail.correct) ||
+        return filter === 'all' || (filter === 'wrong' && detail.attempted && detail.correct === false) ||
           (filter === 'blank' && !detail.complete);
       }
 
@@ -1722,7 +1715,7 @@
         const marked = new Set(attempt.marked);
         const data = review ? grade(activeExam, attempt.answers) : null;
         const complete = activeExam.questions.filter((question, index) => answered(question, attempt.answers[index])).length;
-        const groups = parts.map((label, partIndex) =>
+        const groups = parts.map((label, partIndex) => !activeExam.questions.some(q=>q.part===partIndex+1) ? '' :
           `<section class="palette-part" aria-label="Phần ${roman[partIndex]}">
            <h3>Phần ${roman[partIndex]}: ${label}</h3><div class="question-numbers">${activeExam.questions.map((question, index) => {
              if (question.part !== partIndex + 1) return '';
@@ -1730,9 +1723,9 @@
              const done = answered(question, attempt.answers[index]);
              const result = data?.detail[index];
              const mark = marked.has(index);
-             const status = result ? (result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành') :
+             const status = result ? (result.correct === null ? (result.complete ? 'Đã tự đối chiếu' : 'Chưa làm') : result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành') :
                (done ? 'Đã trả lời' : 'Chưa hoàn thành');
-             const style = result ? (result.correct ? 'correct' : result.attempted ? 'wrong' : '') : (done ? 'done' : '');
+             const style = result ? (result.correct ? 'correct' : result.correct === false && result.attempted ? 'wrong' : result.complete ? 'done' : '') : (done ? 'done' : '');
              return `<button class="dot ${style}${mark ? ' marked' : ''}${result && !reviewMatches(result, reviewFilter) ? ' filtered-out' : ''}"
                 data-action="question" data-index="${index}" aria-current="${current}"
                 aria-label="Câu ${index + 1} · ${status}${mark ? ' · Đã đánh dấu' : ''}">${index + 1}${!review && mark ? '<span aria-hidden="true"> ★</span>' : ''}</button>`;
@@ -1770,7 +1763,7 @@
             <span class="question-section"><span>Phần ${roman[question.part - 1]}</span> ${parts[question.part - 1]}</span>
             <h2 id="active-question-title">Câu ${index + 1} <small>/ ${activeExam.questions.length}${question.source ? `, từ ${esc(question.source)}` : ''}</small></h2>
           </div>
-          ${review ? `<span class="question-result ${result.correct ? 'correct' : result.complete ? 'wrong' : ''}">${result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'}${attempt.drill ? '' : ', +' + scoreText(result.points)}</span>` :
+          ${review ? `<span class="question-result ${result.correct ? 'correct' : result.complete ? 'wrong' : ''}">${result.correct === null ? (result.complete ? 'Đã làm, tự đối chiếu' : 'Chưa làm') : result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'}${attempt.drill || result.correct === null ? '' : ', +' + scoreText(result.points)}</span>` :
             `<button class="btn secondary" data-action="mark" aria-pressed="${marked}">${marked ? 'Đã đánh dấu' : 'Đánh dấu'}</button>`}
         </div>
         <div class="q-body"><div class="q-ask"><div class="question-copy question-stem">${questionText(question)}</div></div>
@@ -1990,6 +1983,7 @@
                aria-pressed="${value?.[i] === choice}"${review || preview ? ' disabled' : ''}>${choice ? 'Đúng' : 'Sai'}</button>`).join('')}</div>
           </section>`).join('')}</div>`;
         }
+        if (question.part === 4) return `<div class="sa"><label for="essay-answer">Bài làm / ý tưởng của em</label><textarea id="essay-answer" rows="5" placeholder="Ghi cách làm hoặc kết quả, rồi mở lời giải để tự đối chiếu"${review || preview ? ' readonly' : ''}>${esc(value || '')}</textarea><p id="sa-help">Câu tự luận không chấm tự động.</p></div>`;
         return `<div class="sa"><label for="short-answer">Đáp số của em</label>
           <input id="short-answer" type="text" inputmode="text" autocomplete="off" spellcheck="false"
             aria-describedby="sa-help" maxlength="4" value="${esc(value || '')}"${review || preview ? ' readonly' : ''}>
@@ -2011,7 +2005,7 @@
         let key = question.ans;
         if (question.part === 1) key = letters[key];
         if (question.part === 2) key = key.map((right, i) => `${'abcd'[i]}) ${right ? 'Đúng' : 'Sai'}`).join(' · ');
-        slot.innerHTML = `<div class="solution"><strong class="solution-key">Đáp án: ${esc(key).replace(/^-/, '−')}</strong><div><strong>Lời giải.</strong> ${renderMathHtml(question.sol)}</div></div>`;
+        slot.innerHTML = `<div class="solution"><strong class="solution-key">Đáp án: ${question.part === 4 ? renderMathHtml(key) : esc(key).replace(/^-/, '−')}</strong><div><strong>Lời giải.</strong> ${renderMathHtml(question.sol)}</div></div>`;
         prepareQuestionMedia(slot);
         refreshMath(slot);
       }
@@ -2081,16 +2075,16 @@
         const correct = data.detail.filter(item => item.correct).length;
         const incomplete = data.detail.filter(item => !item.complete).length;
         const wrongHere = result.drill ? [] : wrongPool().filter(ref => ref.examId === result.examId);
+        const essay = activeExam.questions.some(q => q.part === 4);
         const summary = result.drill ? drillSummary(correct, wrongPool().length) : `<section class="panel result-summary">
-          ${scoreMark(scoreText(data.total))}
+          ${essay ? '<div class="score-mark"><strong>Tự đối chiếu</strong></div>' : scoreMark(scoreText(data.total))}
           <div class="result-info"><h1>${esc(shortTitle(activeExam))}</h1>
-            <p>${result.student?.name ? `<strong>${esc(result.student.name)}</strong>, lớp ${esc(result.student.cls)}. ` : ''}${modeText(result.mode)}, ${correct} trên ${activeExam.questions.length} câu đúng trọn vẹn.</p>
+            <p>${result.student?.name ? `<strong>${esc(result.student.name)}</strong>, lớp ${esc(result.student.cls)}. ` : ''}${modeText(result.mode)}, ${essay ? `${activeExam.questions.length-incomplete} trên ${activeExam.questions.length} câu đã ghi bài làm, không chấm tự động` : `${correct} trên ${activeExam.questions.length} câu đúng trọn vẹn`}.</p>
             ${incomplete ? `<p class="muted">${incomplete} câu chưa làm xong.${result.auto ? ' Hết giờ, bài đã được chấm.' : ''}</p>` : ''}
-            <p class="advice">${advice(data)}</p>
+            <p class="advice">${essay ? 'Hãy đối chiếu từng bước với lời giải mẫu và ghi lại chỗ còn vướng.' : activeExam.cat === 'chuyende' ? 'Xem lại các câu chưa đúng trong lời giải rồi làm lượt tiếp theo.' : advice(data)}</p>
             <p class="muted" role="status" data-sent>${sentText(result)}</p></div>
-          <div class="result-parts">${parts.map((part, i) => `<div><strong>${scoreText(data.per[i])} / ${limits[i]}</strong><span>${part}</span>
-            <div class="meter"><div style="width:${Math.round(data.per[i] / limits[i] * 100)}%"></div></div></div>`).join('')}</div>
-          <div class="actions"><button class="btn primary" data-action="card" data-id="${esc(result.id)}">${collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
+          <div class="result-parts">${parts.map((part, i) => activeExam.questions.some(q=>q.part===i+1) ? `<div><strong>${i===3?'Tự đối chiếu':scoreText(data.per[i])+' đ'}</strong><span>${part}</span><div class="meter"><div style="width:${i===3?100:Math.round(data.per[i]/(activeExam.cat==='chuyende'?10:limits[i])*100)}%"></div></div></div>` : '').join('')}</div>
+          <div class="actions"><button class="btn primary" data-action="card" data-id="${esc(result.id)}">${essay ? 'Xem lời giải tự đối chiếu' : collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
           ${wrongHere.length ? `<button class="btn secondary" data-action="drill" data-id="${activeExam.id}">Luyện lại ${Math.min(DRILL_SIZE, wrongHere.length)} câu sai</button>` : ''}
           ${activeExam.doiSo ? `<button class="btn secondary" data-action="new-numbers" data-ky="${activeExam.ky || 1}">Tạo đề số khác</button>` : ''}
           <button class="btn secondary" data-action="setup" data-id="${activeExam.id}">Làm lại đề</button>
@@ -2364,14 +2358,15 @@
       function checkExam(exam) {
         const issues = [];
         const questions = Array.isArray(exam.questions) ? exam.questions : [];
-        const counts = [0, 0, 0];
+        const counts = [0, 0, 0, 0];
         const reportExam = (level, message) => issues.push({level, message, index: null});
         const needed = exam.heSo ? 17 : 22;
-        if (questions.length !== needed) reportExam('error', `Đề cần đủ ${needed} câu.`);
+        if (exam.cat !== 'chuyende' && questions.length !== needed) reportExam('error', `Đề cần đủ ${needed} câu.`);
+        if (!questions.length) reportExam('error', 'Lượt luyện chưa có câu hỏi.');
 
         questions.forEach((question, index) => {
           const report = (level, message) => issues.push({level, message, index});
-          if (!question || ![1, 2, 3].includes(question.part)) {
+          if (!question || ![1, 2, 3, 4].includes(question.part)) {
             report('error', 'Câu hỏi thiếu loại câu hợp lệ.');
             return;
           }
@@ -2382,7 +2377,7 @@
           const options = Array.isArray(question.opts) ? question.opts : [];
           if (!hasText(question.text)) report('error', 'Câu hỏi thiếu nội dung.');
           if (!hasText(question.sol)) report('review', 'Câu hỏi chưa có lời giải.');
-          if (question.part !== 3 && (options.length !== 4 || !options.every(hasText))) {
+          if (question.part <= 2 && (options.length !== 4 || !options.every(hasText))) {
             report('error', 'Cần đủ bốn phương án hoặc bốn phát biểu có nội dung.');
           }
           if (question.part === 1 && (!Number.isInteger(question.ans) || question.ans < 0 || question.ans > 3)) {
@@ -2432,7 +2427,7 @@
             }
           });
         });
-        counts.forEach((count, i) => {
+        if (exam.cat !== 'chuyende') counts.slice(0,3).forEach((count, i) => {
           if (count !== (exam.heSo ? [12, 2, 3] : expectedCounts)[i]) reportExam('error', `Phần ${roman[i]} có ${count} câu, cần ${(exam.heSo ? [12, 2, 3] : expectedCounts)[i]} câu.`);
         });
         return issues;
@@ -2588,7 +2583,7 @@
           if (seen.has(result.examId) || removed.has(result.examId)) continue;
           seen.add(result.examId);
           grade(examsById.get(result.examId), result.answers).detail.forEach((detail, index) => {
-            if (detail.attempted && !detail.correct && !(fixed[result.examId + ':' + index] > result.finishedAt)) {
+            if (detail.attempted && detail.correct === false && !(fixed[result.examId + ':' + index] > result.finishedAt)) {
               pool.push({examId: result.examId, index});
             }
           });
@@ -2645,7 +2640,7 @@
       // ---------- tiến bộ ----------
       function progressHtml(saved) {
         if (!saved.length) return '';
-        const graded = saved.map(item => ({item, data: grade(examsById.get(item.examId), item.answers)}))
+        const graded = saved.filter(item => !examsById.get(item.examId)?.questions.some(q=>q.part===4)).map(item => ({item, data: grade(examsById.get(item.examId), item.answers)}))
           .sort((a, b) => a.item.finishedAt - b.item.finishedAt);
         const scores = graded.map(entry => entry.data.total);
         const mean = scores.reduce((sum, score) => sum + score, 0) / scores.length;
@@ -2803,8 +2798,8 @@
         };
         const keyText = question => question.part === 1 ? letters[question.ans] : question.part === 2 ? question.ans.map(value => value ? 'Đ' : 'S').join('') : question.ans;
         printArea.innerHTML = `<h1>${esc(exam.title)}</h1><p class="print-sub">Môn Toán 12 · ${exam.questions.length} câu${exam.phut ? ` · ${exam.phut} phút` : ''}<br>Họ và tên: ……………………………………………… Lớp: …………… Điểm: ……………</p>
-          ${parts.map((part, i) => `<h2>Phần ${roman[i]}. ${part}</h2>${exam.questions.map((question, index) => question.part === i + 1 ? questionHtml(question, index) : '').join('')}`).join('')}
-          ${key ? `<div class="pkey"><h2>Đáp án</h2>${parts.map((part, i) => `<p><b>Phần ${roman[i]}.</b> ${exam.questions.map((question, index) => question.part === i + 1 ? `${index + 1}. ${esc(keyText(question))}` : '').filter(Boolean).join(' &nbsp;&nbsp; ')}</p>`).join('')}</div>` : ''}`;
+          ${parts.map((part, i) => exam.questions.some(q=>q.part===i+1) ? `<h2>Phần ${roman[i]}. ${part}</h2>${exam.questions.map((question, index) => question.part === i + 1 ? questionHtml(question, index) : '').join('')}` : '').join('')}
+          ${key ? `<div class="pkey"><h2>Đáp án</h2>${parts.map((part, i) => exam.questions.some(q=>q.part===i+1) ? `<p><b>Phần ${roman[i]}.</b> ${exam.questions.map((question, index) => question.part === i + 1 ? `${index + 1}. ${esc(keyText(question))}` : '').filter(Boolean).join(' &nbsp;&nbsp; ')}</p>` : '').join('')}</div>` : ''}`;
         // MathJax cần đo chữ nên vùng in phải hiện trong lúc dựng công thức
         printArea.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:18cm;font:12pt/1.5 "Times New Roman",serif';
         refreshMath(printArea);
@@ -3136,7 +3131,9 @@
         }
       });
       app.addEventListener('input', event => {
-        if (screen !== 'work' || event.target.id !== 'short-answer') return;
+        if (screen !== 'work') return;
+        if (event.target.id === 'essay-answer') { storeAnswer(attempt.index, event.target.value); return; }
+        if (event.target.id !== 'short-answer') return;
         const input = event.target;
         input.value = input.value.replace(/−/g, '-').replace(/[^0-9,.-]/g, '').slice(0, 4);
         storeAnswer(attempt.index, input.value);
