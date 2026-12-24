@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard giáo viên | Ôn tập Toán 12</title>
+<meta name="theme-color" content="#6038ba"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="giao-vien.css">
+<script defer src="giao-vien.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="icons/icon-192.png" alt=""><span><strong>Ôn tập Toán 12</strong><small>Thầy Dũng Toán PĐL</small></span></a><nav><a href="index.html">Bộ đề học sinh</a><a class="current" href="giao-vien.html">Dashboard giáo viên</a></nav></header>
+<main class="wrap">
+  <section class="intro"><div><div class="eyebrow">TỔ TOÁN · THPT PHAN ĐĂNG LƯU</div><h1>Dashboard giáo viên</h1><p>Theo dõi kết quả ôn tập, mức độ tham gia và những câu học sinh cần củng cố.</p></div><button class="button secondary" id="help">Hướng dẫn nhập dữ liệu</button></section>
+  <section class="data-panel">
+    <div class="source-head"><div><span id="sourceLabel" class="source-label">Dữ liệu minh họa</span><h2 id="sourceTitle">Khám phá báo cáo</h2><p id="sourceInfo">Dữ liệu giả lập, không phải kết quả học sinh thật.</p></div><div class="data-actions">
+      <button type="button" class="button primary" id="pickResults">Nhập CSV kết quả</button><input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" id="resultFile" hidden>
+      <button type="button" class="button secondary" id="pickRoster">Nhập danh sách lớp</button><input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" id="rosterFile" hidden>
+      <button class="button secondary" id="demo">Xem minh họa</button><button class="button quiet" id="clear">Xóa dữ liệu khỏi phiên</button>
+    </div></div>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <p class="privacy"><span aria-hidden="true">●</span> Tệp nhập chỉ được đọc trên thiết bị này, không gửi lên máy chủ. Dữ liệu tự mất khi tải lại trang.</p>
+  </section>
+  <section class="panel filters" aria-label="Bộ lọc">
+    <div class="section-title"><h2>Lọc kết quả</h2><button class="button quiet" id="reset">Bỏ lọc</button></div>
+    <div class="filtergrid"><label>Lớp<select id="classFilter"><option value="">Tất cả lớp</option></select></label><label>Đề / chuyên đề<select id="examFilter"><option value="">Tất cả đề</option></select></label><label>Cách làm<select id="modeFilter"><option value="">Tất cả</option><option>Tự luyện</option><option>Thi thử</option></select></label><label>Từ ngày<input id="from" type="date"></label><label>Đến ngày<input id="to" type="date"></label><label>Tìm học sinh<input id="search" type="search" placeholder="Nhập họ tên…"></label></div>
+    <div class="filter-footer"><span id="filterCount" role="status"></span><button class="button secondary" id="export">Xuất CSV theo bộ lọc</button><button class="button secondary" id="print">In báo cáo</button></div>
+  </section>
+  <section class="kpis" id="kpis" aria-label="Chỉ số tổng quan"></section>
+  <section class="charts">
+    <article class="panel"><div class="section-title"><div><h2>Phân bố điểm</h2><p>Số lượt nộp theo khoảng điểm</p></div><span class="tag">Thang 10</span></div><div id="distribution" class="bars"></div></article>
+    <article class="panel"><div class="section-title"><div><h2>Kết quả theo phần</h2><p>Tỷ lệ điểm đạt trên điểm tối đa tương ứng</p></div></div><div id="sections" class="bars"></div><p class="small">Chỉ tính đề 3–4–3 có dữ liệu điểm từng phần phù hợp. Không dùng mẫu chuyên đề để suy ra điểm tối đa.</p></article>
+  </section>
+  <section class="panel"><div class="section-title"><div><h2>So sánh theo lớp</h2><p>Số học sinh đã nộp, lượt luyện và điểm trung bình.</p></div></div><div class="table-scroll"><table><thead><tr><th>Lớp</th><th>Học sinh</th><th>Lượt nộp</th><th>Điểm TB</th><th>Điểm ≥ 5</th><th>Đã nộp / DS lớp</th></tr></thead><tbody id="classes"></tbody></table></div></section>
+  <section class="panel"><div class="section-title"><div><h2>Câu cần củng cố</h2><p>Phân tích câu sai và câu bỏ trống theo từng đề, tối đa 15 vị trí có nhiều vấn đề.</p></div><select id="issueSort" aria-label="Sắp xếp câu"><option value="issue">Sai + bỏ trống</option><option value="wrong">Tỷ lệ sai</option><option value="blank">Tỷ lệ bỏ trống</option></select></div><div class="table-scroll"><table><thead><tr><th>Đề / chương</th><th>Câu</th><th>Số lượt</th><th>Sai</th><th>Bỏ trống</th><th>Tỷ lệ cần ôn</th></tr></thead><tbody id="questions"></tbody></table></div><p class="small">Với đề đổi số, số câu là vị trí trong cấu trúc đề; không mặc định các phiên bản có nội dung giống nhau. Tỷ lệ tính trên các lượt nộp cùng tên đề trong bộ lọc.</p></section>
+  <section class="panel"><div class="section-title"><div><h2>Tiến độ từng học sinh</h2><p>Gộp theo lớp và họ tên; chọn tên để xem các lượt đã nộp.</p></div><select id="studentSort" aria-label="Sắp xếp học sinh"><option value="name">Theo lớp, tên</option><option value="high">Điểm cao → thấp</option><option value="low">Điểm thấp → cao</option><option value="attempts">Nhiều lượt nhất</option></select></div><div class="table-scroll"><table><thead><tr><th>Họ tên</th><th>Lớp</th><th>Lượt nộp</th><th>Số đề</th><th>Điểm TB</th><th>Cao nhất</th><th>Gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="students"></tbody></table></div><div id="studentPaging" class="paging"></div><p class="small">Nếu danh sách có hai học sinh trùng họ tên cùng lớp, hệ thống chưa thể phân biệt; nên sử dụng dữ liệu có định danh riêng ở bản phát triển sau.</p></section>
+  <section class="panel"><div class="section-title"><div><h2>Lịch sử nộp bài</h2><p>Chi tiết theo lượt, sắp xếp từ mới nhất.</p></div><button id="exportStudents" class="button secondary">Xuất tổng hợp học sinh</button></div><div class="table-scroll"><table><thead><tr><th>Nộp lúc</th><th>Lớp</th><th>Họ tên</th><th>Đề</th><th>Cách làm</th><th>Điểm</th><th>Phút</th><th>Câu sai</th><th>Bỏ trống</th></tr></thead><tbody id="attempts"></tbody></table></div><div id="attemptPaging" class="paging"></div></section>
+  <footer>Ôn tập Toán 12 · Tổ Toán THPT Phan Đăng Lưu. Báo cáo hỗ trợ tự luyện, không thay thế điểm kiểm tra chính thức.</footer>
+</main>
+<dialog id="helpDialog"><div class="section-title"><h2>Cách sử dụng Dashboard</h2><button data-close="helpDialog" class="button quiet">Đóng</button></div><ol><li>Mở Google Sheets của thầy, chọn trang <b>Kết quả</b>.</li><li>Chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv). Giữ hàng tiêu đề.</li><li>Bấm <b>Nhập CSV kết quả</b> và chọn tệp vừa tải. Không cần chia sẻ hoặc công khai bảng tính.</li><li>Để tính tỷ lệ tham gia, nạp thêm CSV danh sách lớp gồm hai cột <code>Lớp</code> và <code>Họ tên</code>. Không nạp thì Dashboard chỉ đếm học sinh đã nộp.</li><li>Chọn lớp, đề, thời gian và cách làm. Có thể xuất CSV hoặc in báo cáo đã lọc.</li></ol><div class="callout">CSV kết quả dùng các cột: Nộp lúc, Lớp, Họ tên, Đề, Cách làm, Điểm, Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Số phút, Câu sai, Câu bỏ trống, Mã lượt. Mã lượt có thể trống; bản ghi trùng mã được bỏ qua.</div><div class="data-actions"><button class="button secondary" id="sampleResults">Tải CSV minh họa</button><button class="button secondary" id="sampleRoster">Tải CSV danh sách mẫu</button></div></dialog>
+<dialog id="detailDialog"><div class="section-title"><h2 id="detailTitle"></h2><button data-close="detailDialog" class="button quiet">Đóng</button></div><div id="detailBody"></div></dialog>
+</body>
+</html>
