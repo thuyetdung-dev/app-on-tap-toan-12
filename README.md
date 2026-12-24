@@ -1,6 +1,6 @@
 # Ôn tập Toán 12 · Thầy Dũng Toán PĐL
 
-Ứng dụng ôn tập cho học sinh lớp 12 với 11 đề tốt nghiệp THPT và cuối học kỳ. Mỗi đề có 22 câu thuộc ba dạng: trắc nghiệm, đúng/sai và trả lời ngắn.
+Ứng dụng ôn tập cho học sinh lớp 12 với 12 đề tốt nghiệp THPT, giữa kỳ, cuối kỳ và 125 câu chuyên đề Nguyên hàm. Mỗi đề có 22 câu thuộc ba dạng: trắc nghiệm, đúng/sai và trả lời ngắn.
 
 [**Mở ứng dụng**](https://thuyetdung-dev.github.io/app-on-tap-toan-12/)
 
@@ -34,6 +34,9 @@ Bảng biến thiên `tkz-tab` và hình MathViz được dựng tự động. �
 |---|---|
 | `index.html` | Ứng dụng và 11 đề có sẵn |
 | `de-them.js` | Đề thầy nạp thêm |
+| `nguyen-ham.js` | Chuyên đề Nguyên hàm: 125 câu chia 11 lượt |
+| `giao-vien.html`, `.css`, `.js` | Dashboard giáo viên, đọc CSV tải từ Google Sheet |
+| `tests/` | Kiểm thử chấm điểm và dashboard |
 | `cau-hinh.js` | Địa chỉ nhận kết quả (Google Sheet) |
 | `google-sheet/Ma.gs` | Mã Google Apps Script ghi kết quả |
 | `nap-de.js` | Bộ đọc `.tex` và JSON |
@@ -51,6 +54,8 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 3. **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Thực thi bằng: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*.
 4. Dán địa chỉ có đuôi `/exec` vào `cau-hinh.js`.
 
+Khi `Ma.gs` thay đổi: dán lại mã mới, rồi **Triển khai → Quản lý các tùy chọn triển khai → Chỉnh sửa → Phiên bản mới**. Địa chỉ `/exec` giữ nguyên.
+
 Điểm chỉ được gửi khi học sinh đánh dấu đồng ý trước khi làm bài. Link điền sẵn lớp: `?lop=12A05`.
 
 ## Đề đổi số
@@ -62,3 +67,26 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 - Đề theo chương: mỗi vị trí có hai dạng, mỗi đề bốc ngẫu nhiên một dạng.
 
 Câu sai trong đề đổi số được luyện lại với số khác.
+
+## Bản nâng cấp 23/12/2026
+
+- Trang chủ tổng quan, lọc thư viện theo tên/mã đề (không dấu), nhóm đề và trạng thái.
+- Dùng một thanh cuộn trang ở chế độ điện thoại, giữ thanh điều khiển bài làm ở cuối màn hình.
+- Chấm đề theo chương theo đúng 3–4–3: chỉ nhân hệ số 2 cho phần II, III (bản cũ nhân cả phần I, tối đa 13 điểm).
+- Quy điểm chuyên đề theo thang 10, phân bổ làm tròn đến 0,01 điểm; tính tỷ lệ từng phần theo điểm tối đa thực tế.
+- Tự luận không chấm điểm; lịch sử và màn hình kết quả không ghi điểm 0 giả.
+- Không bỏ đề đổi số đang có bài làm hoặc kết quả còn được lưu khi sinh thêm đề.
+- Cache ngoại tuyến có thêm ngân hàng nguyên hàm và bộ nạp đề. Giữ tiền tố localStorage, mã đề, dữ liệu nguồn.
+- Hộp đồng ý gửi điểm mặc định bỏ chọn, kể cả truy cập bằng link có mã lớp.
+
+## Dashboard giáo viên (bản mới)
+Mở **Cho thầy cô → Dashboard giáo viên** hoặc `giao-vien.html`.
+
+- Dùng **Google Sheets → trang Kết quả → Tệp → Tải xuống → CSV**; nạp tệp bằng nút Nhập CSV kết quả. Không cần công khai Sheet, không có kết nối tự động và không sửa Apps Script.
+- Để đo tỷ lệ tham gia thật, nạp thêm danh sách lớp CSV có hai cột **Lớp, Họ tên**. Tỷ lệ = số học sinh có tên trong danh sách đã nộp / tổng số học sinh có tên trong danh sách sau khi lọc lớp và tên. Không dùng số lượt nộp làm mẫu số.
+- Có bộ lọc lớp, đề/chương, cách làm, ngày, tên; phân bố điểm; điểm trung bình theo lượt; câu sai/bỏ trống theo vị trí đề; tiến độ từng học sinh; tải CSV tổng hợp và in.
+- Dữ liệu xử lý tại trình duyệt, không gửi tới server, không lưu giữa các phiên và không đưa dữ liệu thật vào mã nguồn. Trang mở bằng dữ liệu giả lập có nhãn rõ ràng.
+- Các điểm cũ vượt 10 hoặc thiếu dữ liệu bắt buộc bị loại và báo số dòng; không tự quy đổi điểm cũ. Với trường hợp trùng họ tên cùng lớp chưa có mã học sinh, không phân biệt được. Đề đổi số chỉ phân tích theo vị trí câu trong đề cùng tên.
+- Không sử dụng kết quả tự luyện làm điểm kiểm tra chính thức. Bản xem thử riêng vẫn tắt gửi dữ liệu về Google Sheet.
+- Kiểm thử: `node tests/kiem-thu-dashboard.cjs` và `node tests/kiem-thu-cham-diem.cjs`.
+- Điểm đề theo chương đã gửi về Google Sheet bằng bản cũ có thể sai (tối đa tới 13), không tự sửa; cần rà soát riêng.
