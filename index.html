@@ -506,8 +506,10 @@
     .shelf-head h2 { margin: 0; font-size: 23px; }
     .shelf-head p { margin: 3px 0 0; font-size: 14.5px; color: var(--muted); }
     .tiles { display: grid; gap: 12px; }
-    .shelf:last-child .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .shelves:has(.shelf:only-child) { grid-template-columns: minmax(0, 1fr); }
+    .shelf-topic { grid-column: 1 / -1; }
+    .shelf-topic .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .shelf-semester .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shelves:not(:has(.shelf-graduation)), .shelves:not(:has(.shelf-semester)) { grid-template-columns: minmax(0, 1fr); }
     .renew { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-top: 34px; padding: 20px 22px; background: #fff; border: 1px solid #cfc9ea; border-left: 6px solid var(--mark); border-radius: 10px; }
     .renew h2 { margin: 0 0 4px; font-size: 22px; }
     .renew p { margin: 0; color: var(--muted); max-width: 62ch; line-height: 1.55; }
@@ -679,7 +681,7 @@
       .hero.back-again .graph, .hero.back-again::before { display: none; }
       .hero::before { mask-image: linear-gradient(transparent calc(var(--gy, 0px) - 2 * var(--o)), black var(--gy, 0px)); -webkit-mask-image: linear-gradient(transparent calc(var(--gy, 0px) - 2 * var(--o)), black var(--gy, 0px)); }
       .shelves { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 28px; }
-      .shelf:first-child .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shelf-graduation .tiles, .shelf-topic .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .idea { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       /* Khi làm bài: dải số câu luôn ở trước mắt, vuốt ngang */
       [data-screen="work"] .palette { display: none; }
@@ -700,15 +702,15 @@
       .hero { --o: calc((var(--vw) - 32px) / 20); }
       .hero .lead { font-size: 17px; }
       .hero-actions .btn { flex: 1 1 auto; }
-      .shelf .tiles, .shelf:last-child .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .shelf:first-child .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .shelf:first-child .tile-name { font-size: 17px; }
+      .shelf .tiles, .shelf-topic .tiles, .shelf-semester .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .shelf-graduation .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shelf-graduation .tile-name { font-size: 17px; }
       .tile { min-height: 118px; padding: 13px; }
       .renew { grid-template-columns: minmax(0, 1fr); margin-top: 26px; padding: 16px; }
       .renew-chapters > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .renew .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .shelf:first-child .ticks { flex-wrap: wrap; }
-      .shelf:first-child .ticks i { flex: 0 0 5px; }
+      .shelf-graduation .ticks { flex-wrap: wrap; }
+      .shelf-graduation .ticks i { flex: 0 0 5px; }
       .result-summary { grid-template-columns: minmax(0, 1fr); justify-items: start; }
       .score-mark { width: 220px; height: 150px; margin-inline: auto; }
       .result-info { width: 100%; }
@@ -908,7 +910,7 @@
   <script src="de-them.js"></script>
   <script src="cau-hinh.js"></script>
   <script src="doi-so.js"></script>
-  <script src="nguyen-ham.js?v=20261223"></script>
+  <script src="nguyen-ham.js"></script>
   <script>
     (() => {
       'use strict';
@@ -929,7 +931,7 @@
       const expectedCounts = [12, 4, 6];
       const letters = ['A', 'B', 'C', 'D'];
       const tfPoints = [0, 0.10, 0.25, 0.50, 1];
-      const categories = {all: 'Tất cả', graduation: 'Tốt nghiệp THPT', semester: 'Cuối học kỳ', topic: 'Chuyên đề Nguyên hàm'};
+      const categories = {all: 'Tất cả', graduation: 'Tốt nghiệp THPT', semester: 'Giữa kỳ, cuối kỳ', topic: 'Chuyên đề Nguyên hàm'};
       const storagePrefix = 'pdl-toan12-v2:';
       const fallback = new Map();
       const selectedExamIds = new Set();
@@ -939,6 +941,7 @@
       const scoreText = value => value.toFixed(2).replace('.', ',');
       const modeText = mode => mode === 'timed' ? 'Thi thử' : 'Tự luyện';
       const categoryOf = exam => exam.cat === 'chuyende' ? 'topic' : exam.cat === 'totnghiep' || (!exam.cat && exam.id <= 3) ? 'graduation' : 'semester';
+      const isEssay = exam => exam.questions.some(question => question.part === 4);  // tự luận: tự đối chiếu, không có điểm
       const secondsLeft = attempt => Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000));
       const clockText = seconds => [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
       const fmtDate = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'short'});
@@ -1288,12 +1291,12 @@
         const detail = best ? grade(exam, best.answers).detail : null;
         const done = saved ? exam.questions.filter((question, i) => answered(question, saved.answers[i])).length : 0;
         const state = saved ? `Đang làm, <b>${done}/${exam.questions.length}</b> câu` :
-          best ? `Cao nhất <b>${scoreText(grade(exam, best.answers).total)}</b>` : 'Chưa làm';
+          best && isEssay(exam) ? 'Đã làm, tự đối chiếu' : best ? `Cao nhất <b>${scoreText(grade(exam, best.answers).total)}</b>` : 'Chưa làm';
         const ticks = exam.questions.map((question, i) => {
           if (saved) return answered(question, saved.answers[i]) ? '<i class="full"></i>' : '<i></i>';
-          return !detail ? '<i></i>' : detail[i].correct ? '<i class="right"></i>' : detail[i].attempted ? '<i class="miss"></i>' : '<i></i>';
+          return !detail ? '<i></i>' : detail[i].correct ? '<i class="right"></i>' : detail[i].correct === null && detail[i].attempted ? '<i class="full"></i>' : detail[i].attempted ? '<i class="miss"></i>' : '<i></i>';
         }).join('');
-        const name = shortTitle(exam);
+        const name = shortTitle(exam).replace(/^Chuyên đề Nguyên hàm\s*·\s*/, '');
         return `<button class="tile" data-action="${saved ? 'resume' : 'setup'}" data-id="${exam.id}">
           <span class="tile-name${name.length > 14 ? ' long' : ''}">${esc(name)}</span>
           <span class="tile-foot"><span class="ticks" aria-hidden="true">${ticks}</span><span class="tile-state">${state}</span></span></button>`;
@@ -1318,7 +1321,8 @@
         const sentence = text => hello ? hello + text : text[0].toUpperCase() + text.slice(1);
         const newExam = (label, kind) => fresh ? `<button class="btn ${kind} big" data-action="setup" data-id="${fresh.id}">${label}</button>` : '';
         let title = 'Làm đề Toán 12, biết ngay mình sai ở đâu';
-        let lead = `${listed.filter(e=>e.cat!=='chuyende').length} đề đúng cấu trúc thi và 125 câu chuyên đề Nguyên hàm chia lượt ngắn. Chấm ngay, có lời giải từng câu.`;
+        const topicCount = listed.filter(exam => exam.cat === 'chuyende').reduce((sum, exam) => sum + exam.questions.length, 0);
+        let lead = `${listed.filter(exam => exam.cat !== 'chuyende').length} đề đúng cấu trúc thi${topicCount ? ` và ${topicCount} câu chuyên đề Nguyên hàm chia lượt ngắn` : ''}. Chấm ngay, có lời giải từng câu.`;
         let actions = newExam('Làm thử một đề', 'primary') + '<a class="btn secondary big" href="#bo-de">Xem các đề</a>';
         if (saved) {
           const over = saved.deadline && secondsLeft(saved) === 0;
@@ -1334,7 +1338,7 @@
         }
         const shelf = (key, heading, note) => {
           const exams = listed.filter(exam => categoryOf(exam) === key);
-          return exams.length ? `<section class="shelf" aria-labelledby="shelf-${key}"><div class="shelf-head"><h2 id="shelf-${key}">${heading}</h2><p>${exams.length} ${key==='topic'?'lượt luyện':'đề'}, ${note}</p></div>
+          return exams.length ? `<section class="shelf shelf-${key}" aria-labelledby="shelf-${key}"><div class="shelf-head"><h2 id="shelf-${key}">${heading}</h2><p>${exams.length} ${key==='topic'?'lượt luyện':'đề'}, ${note}</p></div>
             <div class="tiles">${exams.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div></section>` : '';
         };
         display('home', `<section class="hero${history.length || saved ? ' back-again' : ''}"><div class="frame hero-inner">
@@ -1348,7 +1352,7 @@
             <div class="renew-chapters"><h3>Theo chương <span>17 câu, 45 phút</span></h3><div>${CHAPTERS.map(([roman, name], i) =>
               `<button data-action="new-numbers" data-ky="${i + 3}"><strong>Chương ${roman}</strong><span>${name}</span></button>`).join('')}</div></div>
             ${generated.length ? `<div class="tiles">${generated.map(exam => examTile(exam, best.get(exam.id)?.item)).join('')}</div>` : ''}</section>` : ''}
-          <div class="shelves" id="bo-de">${shelf('topic', 'Khối 12 · Chuyên đề Nguyên hàm', '125 câu chia 11 lượt')}${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
+          <div class="shelves" id="bo-de">${shelf('topic', 'Khối 12 · Chuyên đề Nguyên hàm', topicCount + ' câu')}${shelf('graduation', categories.graduation, 'mức 9+')}${shelf('semester', categories.semester, 'mỗi đề 90 phút')}</div>
           ${listed.length ? '' : '<p class="panel muted">Danh sách đề đang trống. Mở mục Cho thầy cô, vào Quản lý đề để khôi phục.</p>'}`, {top, focus});
         startGraph();
         if (anchor) app.querySelector('#bo-de').scrollIntoView();
@@ -1589,6 +1593,7 @@
           id: result.id, ten: result.student.name, lop: result.student.cls, de: activeExam.cat === 'chuyende' ? activeExam.title : activeExam.doiSo ? (activeExam.ky > 2 ? 'Đề đổi số ' + activeExam.title.match(/Chương [IV]+/)[0] : activeExam.ky === 2 ? 'Đề đổi số HK2' : 'Đề đổi số') : shortTitle(activeExam), thi: result.mode === 'timed',
           diem: data.total, p1: data.per[0], p2: data.per[1], p3: data.per[2],
           phut: Math.max(1, Math.round((result.finishedAt - result.startedAt) / 60000)),
+          cd: activeExam.cat === 'chuyende',
           sai: numbers(item => item.attempted && item.correct === false), trong: numbers(item => !item.attempted)
         }].slice(-50));
       }
@@ -1603,6 +1608,7 @@
             const response = await fetch(collectUrl, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(item), signal: AbortSignal.timeout?.(40000)});
             const reply = await response.json();
             if (!reply.ok && !reply.bo) break;
+            if (!reply.ok && item.cd) continue;  // Ma.gs bản cũ chưa nhận điểm chuyên đề: giữ lại, gửi sau khi thầy cập nhật
             write('outbox', (read('outbox') || []).filter(other => other.id !== item.id));
             if (reply.ok) write('sent', [item.id, ...(read('sent') || [])].slice(0, 50));
           }
@@ -1615,7 +1621,7 @@
         if (!collectUrl || !result.share || result.drill) return '';
         if ((read('sent') || []).includes(result.id)) return 'Đã gửi điểm cho thầy Dũng.';
         if (!(read('outbox') || []).some(item => item.id === result.id)) return '';
-        return sending ? 'Đang gửi điểm cho thầy Dũng…' : 'Chưa gửi được điểm. App sẽ tự gửi lại khi có mạng.';
+        return sending ? 'Đang gửi điểm cho thầy Dũng…' : 'Chưa gửi được điểm. App sẽ tự gửi lại lần sau.';
       }
 
       function showSent() {
@@ -1637,8 +1643,10 @@
         });
         const maxTotal = rawDetail.reduce((sum,item)=>sum+item.max,0);
         const scale = exam.cat === 'chuyende' && maxTotal ? 10 / maxTotal : (exam.heSo || 1);
-        const detail = rawDetail.map((item,index)=>{const points=Math.round(item.raw*scale*100)/100;per[exam.questions[index].part-1]+=points;return {...item,points};});
-        return {per, detail, total: Math.round(detail.reduce((sum,item)=>sum+item.points,0)*100)/100};
+        const detail = rawDetail.map((item,index)=>{const points=item.raw*scale;per[exam.questions[index].part-1]+=points;return {...item,points};});
+        // Chỉ làm tròn ở tổng: làm tròn từng câu thì bài đúng hết thành 9,96 hoặc 10,01
+        const round = value => Math.round((value + 1e-9) * 100) / 100;
+        return {per: per.map(round), detail, total: round(detail.reduce((sum,item)=>sum+item.points,0))};
       }
 
       function start(exam, mode, minutes) {
@@ -1763,7 +1771,7 @@
             <span class="question-section"><span>Phần ${roman[question.part - 1]}</span> ${parts[question.part - 1]}</span>
             <h2 id="active-question-title">Câu ${index + 1} <small>/ ${activeExam.questions.length}${question.source ? `, từ ${esc(question.source)}` : ''}</small></h2>
           </div>
-          ${review ? `<span class="question-result ${result.correct ? 'correct' : result.complete ? 'wrong' : ''}">${result.correct === null ? (result.complete ? 'Đã làm, tự đối chiếu' : 'Chưa làm') : result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'}${attempt.drill || result.correct === null ? '' : ', +' + scoreText(result.points)}</span>` :
+          ${review ? `<span class="question-result ${result.correct ? 'correct' : result.correct === false && result.complete ? 'wrong' : ''}">${result.correct === null ? (result.complete ? 'Đã làm, tự đối chiếu' : 'Chưa làm') : result.correct ? 'Đúng' : result.complete ? 'Cần ôn lại' : 'Chưa hoàn thành'}${attempt.drill || result.correct === null ? '' : ', +' + scoreText(result.points)}</span>` :
             `<button class="btn secondary" data-action="mark" aria-pressed="${marked}">${marked ? 'Đã đánh dấu' : 'Đánh dấu'}</button>`}
         </div>
         <div class="q-body"><div class="q-ask"><div class="question-copy question-stem">${questionText(question)}</div></div>
@@ -2081,10 +2089,10 @@
           <div class="result-info"><h1>${esc(shortTitle(activeExam))}</h1>
             <p>${result.student?.name ? `<strong>${esc(result.student.name)}</strong>, lớp ${esc(result.student.cls)}. ` : ''}${modeText(result.mode)}, ${essay ? `${activeExam.questions.length-incomplete} trên ${activeExam.questions.length} câu đã ghi bài làm, không chấm tự động` : `${correct} trên ${activeExam.questions.length} câu đúng trọn vẹn`}.</p>
             ${incomplete ? `<p class="muted">${incomplete} câu chưa làm xong.${result.auto ? ' Hết giờ, bài đã được chấm.' : ''}</p>` : ''}
-            <p class="advice">${essay ? 'Hãy đối chiếu từng bước với lời giải mẫu và ghi lại chỗ còn vướng.' : activeExam.cat === 'chuyende' ? 'Xem lại các câu chưa đúng trong lời giải rồi làm lượt tiếp theo.' : advice(data)}</p>
+            <p class="advice">${essay ? 'Hãy đối chiếu từng bước với lời giải mẫu và ghi lại chỗ còn vướng.' : activeExam.cat === 'chuyende' ? correct === activeExam.questions.length ? 'Em làm đúng tất cả các câu. Làm lượt tiếp theo nhé.' : 'Xem lại các câu chưa đúng trong lời giải rồi làm lượt tiếp theo.' : advice(data)}</p>
             <p class="muted" role="status" data-sent>${sentText(result)}</p></div>
           <div class="result-parts">${parts.map((part, i) => activeExam.questions.some(q=>q.part===i+1) ? `<div><strong>${i===3?'Tự đối chiếu':scoreText(data.per[i])+' đ'}</strong><span>${part}</span><div class="meter"><div style="width:${i===3?100:Math.round(data.per[i]/(activeExam.cat==='chuyende'?10:limits[i])*100)}%"></div></div></div>` : '').join('')}</div>
-          <div class="actions"><button class="btn primary" data-action="card" data-id="${esc(result.id)}">${essay ? 'Xem lời giải tự đối chiếu' : collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
+          <div class="actions"><button class="btn primary" data-action="${essay ? 'to-review' : 'card'}" data-id="${esc(result.id)}">${essay ? 'Xem lời giải tự đối chiếu' : collectUrl && result.share ? 'Lưu phiếu kết quả' : 'Gửi kết quả cho thầy'}</button>
           ${wrongHere.length ? `<button class="btn secondary" data-action="drill" data-id="${activeExam.id}">Luyện lại ${Math.min(DRILL_SIZE, wrongHere.length)} câu sai</button>` : ''}
           ${activeExam.doiSo ? `<button class="btn secondary" data-action="new-numbers" data-ky="${activeExam.ky || 1}">Tạo đề số khác</button>` : ''}
           <button class="btn secondary" data-action="setup" data-id="${activeExam.id}">Làm lại đề</button>
@@ -2534,7 +2542,7 @@
             const exam = examsById.get(item.examId);
             return `<div class="history-row"><div><strong>${esc(shortTitle(exam))}</strong>
               <small>${modeText(item.mode)}, ${fmtDate.format(item.finishedAt)}</small></div>
-              <button class="btn secondary" data-action="result" data-id="${esc(item.id)}">${scoreText(grade(exam, item.answers).total)} điểm</button></div>`;
+              <button class="btn secondary" data-action="result" data-id="${esc(item.id)}">${isEssay(exam) ? 'Xem lại' : scoreText(grade(exam, item.answers).total) + ' điểm'}</button></div>`;
           }).join('') : '<p>Em chưa nộp bài nào. Làm xong một đề, điểm và biểu đồ sẽ hiện ở đây.</p><button class="btn primary" data-action="home">Chọn đề ôn tập</button>'}
         </section></div>`);
       }
@@ -2640,16 +2648,24 @@
       // ---------- tiến bộ ----------
       function progressHtml(saved) {
         if (!saved.length) return '';
-        const graded = saved.filter(item => !examsById.get(item.examId)?.questions.some(q=>q.part===4)).map(item => ({item, data: grade(examsById.get(item.examId), item.answers)}))
+        const graded = saved.filter(item => !isEssay(examsById.get(item.examId))).map(item => ({item, data: grade(examsById.get(item.examId), item.answers)}))
           .sort((a, b) => a.item.finishedAt - b.item.finishedAt);
+        if (!graded.length) return `<div class="stats"><div><strong>${saved.length}</strong><span>lượt tự luận đã nộp, tự đối chiếu</span></div></div>`;
         const scores = graded.map(entry => entry.data.total);
         const mean = scores.reduce((sum, score) => sum + score, 0) / scores.length;
         const recent = graded.slice(-15);
-        const share = limits.map((limit, i) => recent.reduce((sum, entry) => sum + entry.data.per[i], 0) / (recent.length * limit));
+        // Tỉ lệ = điểm đạt / điểm tối đa của đúng những câu thuộc phần đó; phần chưa làm thì không hiện
+        const share = parts.map((_, i) => {
+          let got = 0, full = 0;
+          recent.forEach(({item, data}) => examsById.get(item.examId).questions.forEach((question, index) => {
+            if (question.part === i + 1) { got += data.detail[index].raw; full += data.detail[index].max; }
+          }));
+          return full ? got / full : null;
+        });
         const x = i => recent.length === 1 ? 320 : 44 + i * 556 / (recent.length - 1);
         const y = score => 170 - score * 15;
         const dots = recent.map(({item, data}, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(data.total).toFixed(1)}" r="5" fill="${item.mode === 'timed' ? '#5a2cc4' : '#fff'}" stroke="#5a2cc4" stroke-width="2.5"><title>${esc(examsById.get(item.examId).title)}: ${scoreText(data.total)} điểm</title></circle>`).join('');
-        return `<div class="stats"><div><strong>${scores.length}</strong><span>lượt đã nộp</span></div>
+        return `<div class="stats"><div><strong>${scores.length}</strong><span>lượt đã chấm</span></div>
             <div><strong>${scoreText(scores.at(-1))}</strong><span>điểm gần nhất</span></div>
             <div><strong>${scoreText(Math.max(...scores))}</strong><span>điểm cao nhất</span></div>
             <div><strong>${scoreText(mean)}</strong><span>điểm trung bình</span></div></div>
@@ -2658,7 +2674,7 @@
               ${[0, 5, 10].map(v => `<line x1="34" y1="${y(v)}" x2="610" y2="${y(v)}" stroke="#dce4ef"/><text x="26" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#51617b">${v}</text>`).join('')}
               <polyline points="${recent.map((entry, i) => x(i).toFixed(1) + ',' + y(entry.data.total).toFixed(1)).join(' ')}" fill="none" stroke="#5a2cc4" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>
             <p class="solution-hint">Chấm đặc: Thi thử. Chấm rỗng: Tự luyện.</p></div>` : ''}
-          <div class="part-bars"><h2>Tỉ lệ điểm đạt theo phần</h2>${parts.map((part, i) =>
+          <div class="part-bars"><h2>Tỉ lệ điểm đạt theo phần</h2>${parts.map((part, i) => share[i] === null ? '' :
             `<div class="part-bar"><span>${part}</span><div><div style="width:${Math.round(share[i] * 100)}%"></div></div><b>${Math.round(share[i] * 100)}%</b></div>`).join('')}</div>`;
       }
 
@@ -2699,14 +2715,17 @@
         text(result.mode === 'timed' ? 'Thi thử, không xem được lời giải khi làm' : 'Tự luyện, được xem lời giải khi làm', 64, 584, 700, 27, result.mode === 'timed' ? '#12724c' : '#8a5a00', 'left', 520);
         c.save(); c.translate(592, 300); c.scale(1.62, 1.62); c.strokeStyle = '#cf2136'; c.lineWidth = 4.5; c.lineCap = 'round'; c.stroke(circle); c.restore();
         text(scoreText(data.total), 796, 484, 700, 134, '#cf2136', 'center', 330);
-        parts.forEach((part, i) => {
-          const x = 64 + i * 324;
+        const used = parts.map((_, i) => i).filter(i => exam.questions.some(question => question.part === i + 1));
+        used.forEach((i, column) => {
+          const part = parts[i];
+          const x = 64 + column * 324;
           box(x, 690, 304, 120, '#f3f0fd');
-          text(`${scoreText(data.per[i])} / ${limits[i]}`, x + 24, 746, 700, 38, '#1d1638', 'left', 260);
+          text(`${scoreText(data.per[i])} / ${exam.cat === 'chuyende' ? 10 : limits[i]}`, x + 24, 746, 700, 38, '#1d1638', 'left', 260);
           text(part, x + 24, 788, 500, 27, '#5a5474', 'left', 260);
         });
         let y = 872;
-        parts.forEach((part, partIndex) => {
+        used.forEach(partIndex => {
+          const part = parts[partIndex];
           text(part, 64, y, 700, 29, '#1d1638');
           y += 20;
           let column = 0;
@@ -2793,7 +2812,7 @@
           const count = Math.min(12, Math.max(question.part === 1 ? 2 : 4, Math.ceil(plainLength(question.sol) / 60) + 1));
           const answer = question.part === 1 ? `<div class="popts${optionClass(question.opts)}">${question.opts.map((option, i) => `<div><b>${letters[i]}.</b> ${renderMathHtml(option)}</div>`).join('')}</div>` :
             question.part === 2 ? `<table class="ptf"><tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>${question.opts.map((option, i) => `<tr><td>${'abcd'[i]}) ${renderMathHtml(option)}</td><td></td><td></td></tr>`).join('')}</table>` :
-            '<p style="margin:4pt 0">Đáp số: ………………………</p>';
+            question.part === 4 ? '' : '<p style="margin:4pt 0">Đáp số: ………………………</p>';
           return `<div class="pq"><div class="pq-body"><b>Câu ${index + 1}.</b> ${questionText(question)}${answer}</div>${lines ? '<div class="pline"></div>'.repeat(count) : ''}</div>`;
         };
         const keyText = question => question.part === 1 ? letters[question.ans] : question.part === 2 ? question.ans.map(value => value ? 'Đ' : 'S').join('') : question.ans;
@@ -3028,6 +3047,10 @@
             break;
           case 'drill': startDrill(id ? Number(id) : null); break;
           case 'card': showCard(id); break;
+          case 'to-review':
+            app.querySelector('#review-heading').scrollIntoView({block: 'start'});
+            focusHeading(app.querySelector('#review-heading'));
+            break;
           case 'text-size': changeTextSize(Number(value)); break;
           case 'view':
             write('view', viewMode() === 'computer' ? 'phone' : 'computer');

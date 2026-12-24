@@ -53,7 +53,9 @@ function docKetQua(noiDung) {
   var lop = chuanLop(d.lop);
   var de = gon(d.de, 80);
   if (!/^[\w-]{6,60}$/.test(ma) || !ten || !lop || !de) return null;
-  var diem = so(d.diem, 10), p1 = so(d.p1, 3), p2 = so(d.p2, 4), p3 = so(d.p3, 3), phut = so(d.phut, 100000);
+  // Lượt chuyên đề chỉ có một phần, quy về thang 10; đề thi thì ba phần 3 - 4 - 3
+  var cd = d.cd === true;
+  var diem = so(d.diem, 10), p1 = so(d.p1, cd ? 10 : 3), p2 = so(d.p2, cd ? 10 : 4), p3 = so(d.p3, cd ? 10 : 3), phut = so(d.phut, 100000);
   if ([diem, p1, p2, p3, phut].some(function (x) { return x === null; }) || Math.abs(p1 + p2 + p3 - diem) > 0.02) return null;
   return [new Date(), lop, ten, de, d.thi ? 'Thi thử' : 'Tự luyện', diem, p1, p2, p3, phut, cau(d.sai), cau(d.trong), 'L' + ma];
 }

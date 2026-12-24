@@ -1,6 +1,6 @@
 # Ôn tập Toán 12 · Thầy Dũng Toán PĐL
 
-Ứng dụng ôn tập cho học sinh lớp 12 với 11 đề tốt nghiệp THPT và cuối học kỳ. Mỗi đề có 22 câu thuộc ba dạng: trắc nghiệm, đúng/sai và trả lời ngắn.
+Ứng dụng ôn tập cho học sinh lớp 12 với 12 đề tốt nghiệp THPT, giữa kỳ, cuối kỳ và 125 câu chuyên đề Nguyên hàm. Mỗi đề có 22 câu thuộc ba dạng: trắc nghiệm, đúng/sai và trả lời ngắn.
 
 [**Mở ứng dụng**](https://thuyetdung-dev.github.io/app-on-tap-toan-12/)
 
@@ -34,6 +34,7 @@ Bảng biến thiên `tkz-tab` và hình MathViz được dựng tự động. �
 |---|---|
 | `index.html` | Ứng dụng và 11 đề có sẵn |
 | `de-them.js` | Đề thầy nạp thêm |
+| `nguyen-ham.js` | Chuyên đề Nguyên hàm: 125 câu chia 11 lượt |
 | `cau-hinh.js` | Địa chỉ nhận kết quả (Google Sheet) |
 | `google-sheet/Ma.gs` | Mã Google Apps Script ghi kết quả |
 | `nap-de.js` | Bộ đọc `.tex` và JSON |
@@ -50,6 +51,8 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 2. Chọn hàm `batDau`, bấm **Chạy** và cấp quyền. Bảng tính "Kết quả Ôn tập Toán 12" xuất hiện trong Drive.
 3. **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Thực thi bằng: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*.
 4. Dán địa chỉ có đuôi `/exec` vào `cau-hinh.js`.
+
+Khi `Ma.gs` thay đổi: dán lại mã mới, rồi **Triển khai → Quản lý các tùy chọn triển khai → Chỉnh sửa → Phiên bản mới**. Địa chỉ `/exec` giữ nguyên.
 
 Điểm chỉ được gửi khi học sinh đánh dấu đồng ý trước khi làm bài. Link điền sẵn lớp: `?lop=12A05`.
 
