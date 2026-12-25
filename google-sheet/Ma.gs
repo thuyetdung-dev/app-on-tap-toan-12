@@ -5,12 +5,30 @@
  */
 var TEN_BANG = 'Kết quả Ôn tập Toán 12';
 var TOI_DA = 20000;
+var SO_PHUT = 5; // hai trang tổng hợp được tính lại mỗi 5 phút (chỉ nhận 1, 5, 10, 15 hoặc 30)
 var COT = ['Nộp lúc', 'Lớp', 'Họ tên', 'Đề', 'Cách làm', 'Điểm', 'Trắc nghiệm', 'Đúng/Sai', 'Trả lời ngắn', 'Số phút', 'Câu sai', 'Câu bỏ trống', 'Mã lượt'];
 
-/** Chạy hàm này một lần để tạo bảng tính và cấp quyền. */
+/** Chạy hàm này một lần để tạo bảng tính, cấp quyền và đặt lịch tính tổng hợp. Chạy lại cũng không sao. */
 function batDau() {
   var bang = moBang();
+  datLich();
+  tongHop(bang);
   Logger.log('Đã sẵn sàng. Bảng kết quả của thầy: ' + bang.getUrl());
+}
+
+/** Đặt đúng một lịch tính tổng hợp, bỏ lịch cũ nếu có. */
+function datLich() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'capNhatDinhKy') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('capNhatDinhKy').timeBased().everyMinutes(SO_PHUT).create();
+  PropertiesService.getScriptProperties().setProperty('LICH', '1');
+}
+
+/** Lịch gọi hàm này. Chỉ tính lại khi có bài mới; bỏ dấu trước khi đọc để bài đến giữa chừng được tính ở lần sau. */
+function capNhatDinhKy() {
+  var kho = PropertiesService.getScriptProperties();
+  if (!kho.getProperty('CO_MOI')) return;
+  kho.deleteProperty('CO_MOI');
+  try { capNhat(); } catch (loi) { kho.setProperty('CO_MOI', '1'); throw loi; }
 }
 
 function doGet() {
@@ -26,12 +44,16 @@ function doPost(e) {
     var bang = moBang();
     var trang = bang.getSheetByName('Kết quả');
     var soDong = trang.getLastRow();
-    if (soDong > TOI_DA) return traLoi({ok: false, bo: true});
+    // Bảng đầy: không báo 'bo' để máy học sinh giữ bài lại, gửi sau khi thầy làm bảng mới
+    if (soDong > TOI_DA) return traLoi({ok: false, day: true});
     var ma = dong[COT.length - 1];
     var daCo = soDong > 1 && trang.getRange(2, COT.length, soDong - 1, 1).getValues().some(function (o) { return o[0] === ma; });
     if (!daCo) {
       trang.getRange(soDong + 1, 1, 1, COT.length).setValues([dong]);
-      tongHop(bang);
+      SpreadsheetApp.flush(); // ghi xong hẳn rồi mới nhường lượt cho bài sau
+      var kho = PropertiesService.getScriptProperties();
+      if (kho.getProperty('LICH')) kho.setProperty('CO_MOI', '1');
+      else tongHop(bang); // chưa chạy batDau để đặt lịch thì tính ngay như trước
     }
     return traLoi({ok: true});
   } catch (loi) {
