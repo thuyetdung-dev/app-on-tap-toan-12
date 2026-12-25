@@ -54,7 +54,9 @@ Tính năng này tắt cho đến khi `cau-hinh.js` có địa chỉ Google.
 3. **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**. Thực thi bằng: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*.
 4. Dán địa chỉ có đuôi `/exec` vào `cau-hinh.js`.
 
-Khi `Ma.gs` thay đổi: dán lại mã mới, rồi **Triển khai → Quản lý các tùy chọn triển khai → Chỉnh sửa → Phiên bản mới**. Địa chỉ `/exec` giữ nguyên.
+Khi `Ma.gs` thay đổi: dán lại mã mới, lưu, chạy lại hàm `batDau` và cấp quyền nếu được hỏi, rồi **Triển khai → Quản lý các tùy chọn triển khai → Chỉnh sửa → Phiên bản mới**. Địa chỉ `/exec` giữ nguyên.
+
+Bài nộp vào trang **Kết quả** ngay. Hai trang **Theo học sinh** và **Câu hay sai** cập nhật mỗi 5 phút; cần xem ngay thì chạy hàm `capNhat`. Bảng nhận tối đa 20.000 lượt; khi đầy, bài mới nằm chờ trên máy học sinh.
 
 Điểm chỉ được gửi khi học sinh đánh dấu đồng ý trước khi làm bài. Link điền sẵn lớp: `?lop=12A05`.
 
@@ -88,7 +90,7 @@ Mở **Cho thầy cô → Dashboard giáo viên** hoặc `giao-vien.html`.
 - Dữ liệu xử lý tại trình duyệt, không gửi tới server, không lưu giữa các phiên và không đưa dữ liệu thật vào mã nguồn. Trang mở bằng dữ liệu giả lập có nhãn rõ ràng.
 - Các điểm cũ vượt 10 hoặc thiếu dữ liệu bắt buộc bị loại và báo số dòng; không tự quy đổi điểm cũ. Với trường hợp trùng họ tên cùng lớp chưa có mã học sinh, không phân biệt được. Đề đổi số chỉ phân tích theo vị trí câu trong đề cùng tên.
 - Không sử dụng kết quả tự luyện làm điểm kiểm tra chính thức. Bản xem thử riêng vẫn tắt gửi dữ liệu về Google Sheet.
-- Kiểm thử: `node tests/kiem-thu-dashboard.cjs` và `node tests/kiem-thu-cham-diem.cjs`.
+- Kiểm thử: `node tests/kiem-thu-gui-diem.cjs`, `node tests/kiem-thu-dashboard.cjs` và `node tests/kiem-thu-cham-diem.cjs`.
 - Điểm đề theo chương đã gửi về Google Sheet bằng bản cũ có thể sai (tối đa tới 13), không tự sửa; cần rà soát riêng.
 
 ## Bản quyền
