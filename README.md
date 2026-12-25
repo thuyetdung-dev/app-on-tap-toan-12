@@ -90,3 +90,7 @@ Mở **Cho thầy cô → Dashboard giáo viên** hoặc `giao-vien.html`.
 - Không sử dụng kết quả tự luyện làm điểm kiểm tra chính thức. Bản xem thử riêng vẫn tắt gửi dữ liệu về Google Sheet.
 - Kiểm thử: `node tests/kiem-thu-dashboard.cjs` và `node tests/kiem-thu-cham-diem.cjs`.
 - Điểm đề theo chương đã gửi về Google Sheet bằng bản cũ có thể sai (tối đa tới 13), không tự sửa; cần rà soát riêng.
+
+## Bản quyền
+
+© 2026 Hồ Thuyết Dũng. Giữ mọi quyền. Không sao chép, phân phối hoặc bán lại mã nguồn, câu mẫu đổi số và lời giải khi chưa được đồng ý bằng văn bản. MathJax và phông chữ theo giấy phép riêng của từng gói.
