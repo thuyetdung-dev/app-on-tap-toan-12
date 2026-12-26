@@ -943,7 +943,7 @@ body {font-size:16px}
   <main class="frame" id="app"></main>
   <footer class="frame site-footer">
     <span>© 2026 Hồ Thuyết Dũng. Giữ mọi quyền.<br>Tổ Toán, THPT Phan Đăng Lưu, TP.HCM</span>
-    <a href="https://dinhcaotritue.com/">Hệ thống học liệu</a>
+    <span><a href="https://dinhcaotritue.com/gopy/?app=ontap12" target="_blank" rel="noopener">Góp ý và phản ánh sai sót</a><br><a href="https://dinhcaotritue.com/">Hệ thống học liệu</a></span>
   </footer>
   <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
     <form method="dialog">
@@ -2144,6 +2144,13 @@ body {font-size:16px}
         return `<button class="btn secondary" data-action="solution" aria-expanded="${solutionOpen}">${solutionOpen ? 'Ẩn lời giải' : 'Xem lời giải'}</button>`;
       }
 
+      // Mở trang "Góp ý và phản ánh sai sót", điền sẵn tên đề, số câu và phần đầu của đề bài.
+      function reportLink(question) {
+        const text = new DOMParser().parseFromString(question.text || '', 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+        const place = `${shortTitle(activeExam)}, câu ${activeExam.questions.indexOf(question) + 1}${question.source ? ` (${question.source})` : ''}`;
+        return 'https://dinhcaotritue.com/gopy/?app=ontap12&cau=' + encodeURIComponent(`${place}: ${text}`.slice(0, 300));
+      }
+
       function updateSolution(show) {
         const slot = app.querySelector('.solution-slot');
         window.MathJax?.typesetClear?.([slot]);
@@ -2152,7 +2159,8 @@ body {font-size:16px}
         let key = question.ans;
         if (question.part === 1) key = letters[key];
         if (question.part === 2) key = key.map((right, i) => `${'abcd'[i]}) ${right ? 'Đúng' : 'Sai'}`).join(' · ');
-        slot.innerHTML = `<div class="solution"><strong class="solution-key">Đáp án: ${question.part === 4 ? renderMathHtml(key) : esc(key).replace(/^-/, '−')}</strong><div><strong>Lời giải.</strong> ${renderMathHtml(question.sol)}</div></div>`;
+        slot.innerHTML = `<div class="solution"><strong class="solution-key">Đáp án: ${question.part === 4 ? renderMathHtml(key) : esc(key).replace(/^-/, '−')}</strong><div><strong>Lời giải.</strong> ${renderMathHtml(question.sol)}</div></div>
+          <p><a href="${esc(reportLink(question))}" target="_blank" rel="noopener">Báo sai sót câu này</a></p>`;
         prepareQuestionMedia(slot);
         refreshMath(slot);
       }
